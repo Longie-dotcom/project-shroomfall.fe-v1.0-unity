@@ -1,5 +1,5 @@
 ﻿using Assets.Service;
-using Assets.UI.Menu.SignIn;
+using Assets.UI.Screen.SignIn;
 using Assets.Utility;
 using System.Collections;
 using UnityEngine;
@@ -18,7 +18,7 @@ public class SignInBinder : ComponentBinder
     #region Properties
     public override string StepName
     {
-        get { return "Sign In UI"; }
+        get { return UILocalizationTable.Get("sign-in-binder.step-name"); }
     }
     #endregion
 

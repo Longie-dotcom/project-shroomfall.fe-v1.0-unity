@@ -1,5 +1,4 @@
 ﻿using Assets.State.Interface;
-using Assets.Utility;
 
 namespace Assets.State
 {
@@ -10,13 +9,9 @@ namespace Assets.State
 
         #region Properites
         public string Token { get; private set; }
-
         #endregion
 
-        public AuthState()
-        {
-
-        }
+        public AuthState() { }
 
         #region Methods
         public void Set(string token)
@@ -25,8 +20,6 @@ namespace Assets.State
                 return;
 
             Token = token;
-
-            HttpCaller.SetBearerToken(token);
         }
         #endregion
     }

@@ -4,7 +4,7 @@ public class EntityVisualView : VisualView
 {
     #region Attributes
     [Header("Renderers")]
-    [SerializeField] private SpriteRenderer skinRenderer;
+    [SerializeField] protected SpriteRenderer skinRenderer;
     #endregion
 
     #region Properties
@@ -16,13 +16,11 @@ public class EntityVisualView : VisualView
         
         Color skinColor)
     {
-        bodyParts.Clear();
+        ClearBodyParts();
 
         AddBodyPart(skinRenderer, skin);
 
         skinRenderer.color = skinColor;
-
-        animationTimer = 0f;
     }
     #endregion
 }

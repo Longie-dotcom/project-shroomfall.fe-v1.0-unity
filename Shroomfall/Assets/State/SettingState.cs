@@ -21,6 +21,8 @@ namespace Assets.State
 
         // Events
         public event Action<ISettingState> OnChanged;
+
+        public string CurrentLocale { get; private set; }
         #endregion
 
         #region Properites
@@ -70,6 +72,12 @@ namespace Assets.State
             }
 
             OnChanged?.Invoke(this);
+        }
+
+        public void SetCurrentLocale(
+            string locale)
+        {
+            CurrentLocale = locale;
         }
         #endregion
     }

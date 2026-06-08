@@ -1,8 +1,11 @@
-﻿using Assets.Service.Interface;
+﻿using Assets.LocalStorage;
 using Assets.Network.Interface.Command;
+using Assets.Service.Interface;
 using Assets.State;
-using System.Threading.Tasks;
 using Assets.State.Interface;
+using Assets.Utility;
+using Contract.DTO.Identity;
+using System.Threading.Tasks;
 
 namespace Assets.Service
 {
@@ -10,11 +13,12 @@ namespace Assets.Service
     {
         #region Attributes
         private readonly AuthState authState;
+        
+        public IAuthNetworkCommand authNetworkCommand;
         #endregion
 
         #region Properties
         public bool IsInitialized { get; private set; } = false;
-        public IAuthNetworkCommand AuthNetworkCommand { get; private set; }
         public IAuthState AuthState { get { return authState; } }
         #endregion
 
@@ -35,9 +39,10 @@ namespace Assets.Service
             return Task.CompletedTask;
         }
 
-        public void BindNetworkCommand(IAuthNetworkCommand command)
+        public void BindNetworkCommand(
+            IAuthNetworkCommand command)
         {
-            AuthNetworkCommand = command;
+            authNetworkCommand = command;
         }
 
         #region Senders
@@ -45,12 +50,11 @@ namespace Assets.Service
             string email, 
             string password)
         {
-            var result = await AuthNetworkCommand.Login(
+            var result = await authNetworkCommand.Login(
                 email, 
                 password);
 
-            // Parse claims
-            authState.Set(result.AccessToken);
+            ConfigToken(result);
         }
 
         public async Task Register(
@@ -59,19 +63,64 @@ namespace Assets.Service
             string fullName,
             string preferredLocale)
         {
-            var result = await AuthNetworkCommand.Register(
+            var result = await authNetworkCommand.Register(
                 email: email, 
                 password: password, 
                 fullName: fullName,
                 preferredLocale: preferredLocale);
 
-            // Parse claims
-            authState.Set(result.AccessToken);
+            ConfigToken(result);
+        }
+
+        public async Task<bool> Refresh(
+            TokenDTO cachedToken)
+        {
+            try
+            {
+                // Prime the HTTP client header with the old access token so the backend permits the call
+                HttpCaller.SetBearerToken(cachedToken.AccessToken);
+
+                var result = await authNetworkCommand.RefreshToken(cachedToken.RefreshToken);
+
+                ConfigToken(result);
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public async Task SteamAuth()
+        {
+            var result = await authNetworkCommand.SteamAuth();
+
+            ConfigToken(result);
+        }
+
+        public void ApplyCachedToken(
+            TokenDTO token)
+        {
+            ConfigToken(token);
         }
         #endregion
 
         #region Receivers
         #endregion
+
+        private void ConfigToken(
+            TokenDTO token)
+        {
+            // Persist token
+            SecureStorage.Save(token);
+            
+            // Configure http
+            HttpCaller.SetBearerToken(token.AccessToken);
+            
+            // Apply runtime
+            authState.Set(token.AccessToken);
+        }
         #endregion
     }
 }

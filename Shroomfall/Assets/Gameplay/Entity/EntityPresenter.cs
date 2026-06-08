@@ -1,70 +1,103 @@
-﻿using Assets.Service;
+﻿using Assets.Gameplay.Helper;
+using Assets.Service;
+using Contract.DTO.Runtime;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Assets.Gameplay.Entity
 {
-    public abstract class EntityPresenter
+    public class EntityPresenter : IDisposable
     {
         #region Attributes
-        protected readonly EntityService entityService;
-        protected readonly SettingService settingService;
-        protected readonly Dictionary<Guid, EntityView> entityViews = new();
+        private readonly EntityService entityService;
 
+        private readonly EntityViewFactory entityViewFactory;
+        private readonly EntityViewBinder entityViewBinder;
+
+        private readonly Dictionary<string, EntityView> entityViews = new();
         protected bool disposed = false;
         #endregion
 
         #region Properties
         #endregion
 
-        protected EntityPresenter(EntityService entityService, SettingService settingService)
+        public EntityPresenter(
+            EntityService entityService,
+            PlayerService playerService,
+
+            PlayerLocalView playerLocalPrefab,
+            PlayerView playerPrefab,
+            CreatureView creaturePrefab,
+            EntityView entityPrefab)
         {
             this.entityService = entityService;
-            this.settingService = settingService;
+
+            entityViewFactory = new EntityViewFactory(
+                playerService,
+                playerPrefab,
+                playerLocalPrefab,
+                creaturePrefab,
+                entityPrefab);
+
+            entityViewBinder = new EntityViewBinder(
+                playerService,
+                entityService);
+
+            Bind();
         }
 
         #region Methods
-        public void Initialize()
+        public void Dispose()
         {
-            foreach (var entity in GetExistingEntities())
-            {
-                SpawnEntity(entity);
-            }
-            
-            SubscribeEvents();
-        }
-
-        public virtual void Dispose()
-        {
+            if (disposed) return;
             disposed = true;
-            UnsubscribeEvents();
+
+            // Outbound
+            entityService.EntityState.OnEntityAdded -= SpawnEntity;
+            entityService.EntityState.OnEntityRemoved -= RemoveEntity;
+
             entityViews.Clear();
         }
 
-        public bool TryGetView(Guid id, out EntityView view)
+        private void Bind()
+        {
+            if (disposed)
+                throw new ObjectDisposedException(nameof(EntityPresenter));
+
+            // Outbound
+            entityService.EntityState.OnEntityAdded += SpawnEntity;
+            entityService.EntityState.OnEntityRemoved += RemoveEntity;
+        }
+
+        public bool TryGetView(string id, out EntityView view)
         {
             return entityViews.TryGetValue(id, out view);
         }
 
-        public EntityView GetView(Guid id)
+        private void SpawnEntity(
+            EntityRuntimeDTO runtime)
         {
-            if (!entityViews.TryGetValue(id, out var view))
-                throw new KeyNotFoundException($"Entity view not found for ID: {id}");
-            return view;
+            var view = entityViewFactory.Create(runtime);
+
+            entityViews[runtime.ID] = view;
+
+            entityViewBinder.Bind(view);
         }
 
-        // Derived classes provide the source of existing entities
-        protected abstract IEnumerable<EntityView> GetExistingEntities();
+        private void RemoveEntity(
+            string id,
+            EntityRuntimeDTO runtime)
+        {
+            if (!entityViews.TryGetValue(id, out var view))
+                return;
 
-        // Derived classes handle runtime event subscriptions
-        protected abstract void SubscribeEvents();
-        protected abstract void UnsubscribeEvents();
+            entityViewBinder.Unbind(view);
 
-        protected abstract void SpawnEntity(EntityView entity);
-        protected abstract void RemoveEntity(Guid id, EntityView entity);
+            GameObject.Destroy(view.gameObject);
 
-        protected abstract void BindView(EntityView view, EntityView entity);
-        protected abstract void UnbindView(EntityView view, EntityView entity);
+            entityViews.Remove(id);
+        }
         #endregion
     }
 }

@@ -10,8 +10,8 @@ namespace Assets.Network.Interface.Receiver
             EntityRuntimeDTO dto);
         void OnEntityDespawned(
             string id);
-        void OnEntityMoved(
-            EntityMovedDTO dto);
+        void OnEntityActed(
+            EntityActedDTO dto);
         void OnPlayerAppearanceChanged(
             PlayerAppearanceChangedDTO dto);
     }

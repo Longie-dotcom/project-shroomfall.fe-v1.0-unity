@@ -48,7 +48,6 @@ namespace Assets.UI.Common.Popup
 
             // Inbound
             popUpView.OnOkClicked -= OnOkClicked;
-            popUpView.OnCancelClicked -= OnCancelClicked;
 
             // Outbound
             uiService.UIState.OnPopUpRequested -= OnPopUpRequested;
@@ -61,28 +60,19 @@ namespace Assets.UI.Common.Popup
 
             // Inbound
             popUpView.OnOkClicked += OnOkClicked;
-            popUpView.OnCancelClicked += OnCancelClicked;
 
             // Outbound
             uiService.UIState.OnPopUpRequested += OnPopUpRequested;
         }
 
-        #region Buttons
         private void OnOkClicked()
         {
             current = null;
             popUpView.Hide();
         }
 
-        private void OnCancelClicked()
-        {
-            current = null;
-            popUpView.Hide();
-        }
-        #endregion
-
-        #region Outbound
-        private void OnPopUpRequested((PopUpType type, string message) request)
+        private void OnPopUpRequested(
+            (PopUpType type, string message) request)
         {
             current = new PopUpData(request.type, request.message);
 
@@ -97,13 +87,8 @@ namespace Assets.UI.Common.Popup
                 case PopUpType.Error:
                     popUpView.ShowError();
                     break;
-
-                case PopUpType.Question:
-                    popUpView.ShowQuestion();
-                    break;
             }
         }
-        #endregion
         #endregion
     }
 }

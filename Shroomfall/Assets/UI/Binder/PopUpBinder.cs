@@ -17,7 +17,7 @@ public class PopUpBinder : ComponentBinder
     #region Properties
     public override string StepName
     {
-        get { return "Popup UI"; }
+        get { return UILocalizationTable.Get("popup-binder.step-name"); }
     }
     #endregion
 

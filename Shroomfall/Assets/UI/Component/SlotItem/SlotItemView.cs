@@ -35,7 +35,7 @@ public class SlotItemView : MonoBehaviour,
     public void Bind(InventoryItemViewModel item, int slotIndex)
     {
         SlotIndex = slotIndex;
-        icon.sprite = item.Item.Icon;
+        icon.sprite = item.Item.icon;
         quantityText.text = item.Quantity > 1 ? item.Quantity.ToString() : "";
     }
 

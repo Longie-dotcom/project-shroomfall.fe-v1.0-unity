@@ -3,8 +3,8 @@ using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
 using Assets.Utility;
-using Contract.DTO.Common;
 using Contract.DTO.Game;
+using Contract.DTO.Runtime;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -14,11 +14,12 @@ namespace Assets.Service
     {
         #region Attributes
         private readonly PlayerState playerState;
+
+        private IPlayerNetworkCommand playerNetworkCommand;
         #endregion
 
         #region Properties
         public bool IsInitialized { get; private set; } = false;
-        public IPlayerNetworkCommand PlayerNetworkCommand { get; private set; }
         public IPlayerState PlayerState { get { return playerState; } }
         #endregion
 
@@ -42,7 +43,19 @@ namespace Assets.Service
         public void BindNetworkCommand(
             IPlayerNetworkCommand command)
         {
-            PlayerNetworkCommand = command;
+            playerNetworkCommand = command;
+        }
+
+        public void SetPlayerEntityID(
+            string playerInstanceId)
+        {
+            playerState.SetPlayerEntityID(playerInstanceId);
+        }
+
+        public void LoadPlayerData(
+            PlayerRuntimeDTO runtime)
+        {
+            playerState.LoadPlayerData(runtime);
         }
 
         public void UnloadPlayerData()
@@ -50,20 +63,20 @@ namespace Assets.Service
             playerState.UnloadPlayerData();
         }
 
+        #region Senders
         public async Task MoveAsync(
-            float x, 
-            float y)
+            Vector2 direction)
         {
             var dto = new MoveDTO
             {
-                X = x,
-                Y = y
+                X = direction.x,
+                Y = direction.y
             };
 
-            await PlayerNetworkCommand.Move(dto);
+            await playerNetworkCommand.Move(dto);
         }
 
-        public async Task UpdateAppearance(
+        public async Task UpdateAppearanceAsync(
             string skinId,
             Color skinColor,
             string hairId,
@@ -85,8 +98,17 @@ namespace Assets.Service
                 PantColor = ColorHelper.ToHSV(pantColor),
             };
 
-            await PlayerNetworkCommand.UpdateAppearance(dto);
+            await playerNetworkCommand.UpdateAppearance(dto);
         }
+
+        public async Task LogoutAsync()
+        {
+
+        }
+        #endregion
+
+        #region Receivers
+        #endregion
         #endregion
     }
 }

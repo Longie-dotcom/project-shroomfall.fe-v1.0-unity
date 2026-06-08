@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.rlabrecque.steamworks.net": {
-      "version": "file:C:/Users/ASROCK/Downloads/Steamworks.NET-master/Steamworks.NET-master/com.rlabrecque.steamworks.net",
+      "version": "file:Steamworks.NET-master/Steamworks.NET-master/com.rlabrecque.steamworks.net",
       "depth": 0,
       "source": "local",
       "dependencies": {}
@@ -194,6 +194,13 @@
     "com.unity.nuget.mono-cecil": {
       "version": "1.11.5",
       "depth": 3,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.nuget.newtonsoft-json": {
+      "version": "3.2.2",
+      "depth": 0,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Assets.Service;
 using Assets.Service.Interface;
 
 namespace Assets.Core
@@ -28,9 +27,6 @@ namespace Assets.Core
 
         public static async Task ShutdownAll()
         {
-            var gameService = Get<GameService>();
-            await gameService.PlayerLogout();
-
             foreach (var service in services.Values)
             {
                 await service.ShutdownAsync();

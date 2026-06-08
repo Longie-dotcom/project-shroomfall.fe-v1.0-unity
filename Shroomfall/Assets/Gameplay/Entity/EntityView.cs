@@ -1,12 +1,12 @@
-﻿using Assets.Data.Enum;
+﻿using Contract.Enum.EntityDomain;
 using System;
 using UnityEngine;
 
 public abstract class EntityView : MonoBehaviour
 {
     #region Attributes
-    [SerializeField]
-    private EntityVisualView visualView;
+    [SerializeField] private EntityVisualView visualView;
+    [SerializeField] private EntityAnimationController animationController;
     #endregion
 
     #region Properties
@@ -22,22 +22,16 @@ public abstract class EntityView : MonoBehaviour
         transform.position = startPosition;
     }
 
-    public void SetSpeed(
-        float moveSpeed)
-    {
-        visualView.SetSpeed(moveSpeed);
-    }
-
     public void SetDirection(
-        Vector2 dir)
+        EntityDirection dir)
     {
-        visualView.SetDirection(dir);
+        animationController.SetDirection(dir);
     }
 
     public void SetAction(
         EntityAction action)
     {
-        visualView.SetAction(action);
+        animationController.SetAction(action);
     }
 
     public virtual void ApplyPosition(

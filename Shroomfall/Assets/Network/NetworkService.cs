@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Assets.Network.Interface.Base;
 using Assets.Network.Interface.Receiver;
 using Assets.Service.Interface;
@@ -9,6 +6,9 @@ using Contract;
 using Contract.DTO.Game;
 using Contract.DTO.Runtime;
 using Microsoft.AspNetCore.SignalR.Client;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Assets.Network
 {
@@ -32,6 +32,8 @@ namespace Assets.Network
         public bool IsBinded { get; private set; } = false;
         public bool IsConnected { get; private set; } = false;
         public bool IsInitialized { get; private set; } = false;
+
+        public event Action OnDisconnected;
         #endregion
 
         public NetworkService() { }
@@ -62,7 +64,8 @@ namespace Assets.Network
             GameLogger.Warning(Channel.Network, "Network shut down");
         }
 
-        public async Task ConnectAsync(string accessToken)
+        public async Task ConnectAsync(
+            string accessToken)
         {
             if (string.IsNullOrEmpty(accessToken))
                 throw new InvalidOperationException("AccessToken missing");
@@ -97,6 +100,7 @@ namespace Assets.Network
             connection.Closed += ex =>
             {
                 IsConnected = false;
+                OnDisconnected?.Invoke();
                 GameLogger.Warning(Channel.Network, "Disconnected");
                 return Task.CompletedTask;
             };
@@ -170,11 +174,11 @@ namespace Assets.Network
                         dto, (r, d) => r.OnEntityDespawned(d));
                 });
 
-            connection.On<EntityMovedDTO>(
-                NetworkMethod.OnEntityMoved, dto =>
+            connection.On<EntityActedDTO>(
+                NetworkMethod.OnEntityActed, dto =>
                 {
-                    Dispatch<IEntityNetworkReceiver, EntityMovedDTO>(
-                        dto, (r, d) => r.OnEntityMoved(d));
+                    Dispatch<IEntityNetworkReceiver, EntityActedDTO>(
+                        dto, (r, d) => r.OnEntityActed(d));
                 });
 
             connection.On<PlayerAppearanceChangedDTO>(

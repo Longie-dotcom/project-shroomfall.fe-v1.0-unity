@@ -1,23 +1,25 @@
 ﻿using Assets.Network.NetworkException;
 using Assets.Service;
+using Assets.State;
 using Assets.UI.Enum;
 using Assets.Utility;
 using System;
+using System.Collections.Generic;
 
-namespace Assets.UI.Menu.SignUp
+namespace Assets.UI.Screen.SignUp
 {
     public class SignUpPresenter : IDisposable
     {
         #region Attributes
         private readonly UIService uiService;
         private readonly GameService gameService;
+        private readonly DefinitionService definitionService;
         private readonly SignUpView signUpView;
 
         private bool isEmailValid;
         private bool isPasswordValid;
         private bool isNameValid;
         private bool isPreferredLocaleValid;
-
         private string email;
         private string password;
         private string name;
@@ -32,13 +34,17 @@ namespace Assets.UI.Menu.SignUp
         public SignUpPresenter(
             UIService uiService,
             GameService gameService,
+            DefinitionService definitionService,
             SignUpView signUpView)
         {
             this.uiService = uiService;
             this.gameService = gameService;
+            this.definitionService = definitionService;
             this.signUpView = signUpView;
 
             Bind();
+
+            UpdateRegisterButton();
         }
 
         #region Methods
@@ -47,14 +53,17 @@ namespace Assets.UI.Menu.SignUp
             if (disposed) return;
             disposed = true;
 
+            // Outbound
+            uiService.UIState.OnUIStateChanged -= OnUIStateChanged;
+
             // Inbound
+            signUpView.OnBackClicked -= OnBackClicked;
             signUpView.OnSignUpClicked -= OnSignUpClicked;
 
             signUpView.OnEmailChanged -= OnEmailChanged;
             signUpView.OnPasswordChanged -= OnPasswordChanged;
             signUpView.OnNameChanged -= OnNameChanged;
-
-            // Outbound
+            signUpView.OnPreferredLocaleChanged -= OnPreferredLocaleChanged;
         }
 
         private void Bind()
@@ -62,33 +71,26 @@ namespace Assets.UI.Menu.SignUp
             if (disposed)
                 throw new ObjectDisposedException(nameof(SignUpPresenter));
 
+            // Outbound
+            uiService.UIState.OnUIStateChanged += OnUIStateChanged;
+
             // Inbound
+            signUpView.OnBackClicked += OnBackClicked;
             signUpView.OnSignUpClicked += OnSignUpClicked;
 
             signUpView.OnEmailChanged += OnEmailChanged;
             signUpView.OnPasswordChanged += OnPasswordChanged;
             signUpView.OnNameChanged += OnNameChanged;
-
-            // Outbound
+            signUpView.OnPreferredLocaleChanged += OnPreferredLocaleChanged;
         }
 
-        #region Buttons
         private void OnSignUpClicked()
         {
             AsyncHelper.Run(async () =>
             {
                 try
                 {
-                    // Request registration
                     await gameService.PlayerSignUp(email, password, name, preferredLocale);
-
-                    // Show success and return to login view
-                    uiService.ShowPopUp(
-                        PopUpType.Information,
-                        "Registration successful!"
-                    );
-
-                    gameService.PopPhase();
                 }
                 catch (AuthException ex)
                 {
@@ -106,40 +108,47 @@ namespace Assets.UI.Menu.SignUp
                 }
             });
         }
-        #endregion
 
-        #region Inputs
         private void OnEmailChanged(string v)
         {
             email = v;
-            ValidateEmail();
+
+            isEmailValid = !string.IsNullOrWhiteSpace(email) && email.Contains("@");
+            signUpView.SetEmailValid(isEmailValid);
+
             UpdateRegisterButton();
         }
 
         private void OnPasswordChanged(string v)
         {
             password = v;
-            ValidatePassword();
+            
+            isPasswordValid = !string.IsNullOrWhiteSpace(password) && password.Length >= 6;
+            signUpView.SetPasswordValid(isPasswordValid);
+
             UpdateRegisterButton();
         }
 
         private void OnNameChanged(string v)
         {
             name = v;
-            ValidateName();
+            
+            isNameValid = !string.IsNullOrWhiteSpace(name);
+            signUpView.SetNameValid(isNameValid);
+
             UpdateRegisterButton();
         }
 
         private void OnPreferredLocaleChanged(string v)
         {
             preferredLocale = v;
-            ValidatePreferredLocale();
+
+            isPreferredLocaleValid = !string.IsNullOrWhiteSpace(preferredLocale);
+            signUpView.SetPreferredLocaleValid(isPreferredLocaleValid);
+
             UpdateRegisterButton();
         }
-        #endregion
-        #endregion
 
-        #region Private Helpers
         private void UpdateRegisterButton()
         {
             bool canRegister =
@@ -148,31 +157,61 @@ namespace Assets.UI.Menu.SignUp
                 isNameValid &&
                 isPreferredLocaleValid;
 
-            signUpView.SetRegisterInteractable(canRegister);
+            signUpView.SetSignUpInteractable(canRegister);
         }
 
-        private void ValidateEmail()
+        private void OnUIStateChanged(UIState state)
         {
-            isEmailValid = !string.IsNullOrWhiteSpace(email) && email.Contains("@");
-            signUpView.SetEmailValid(isEmailValid);
+            signUpView.SetVisible(state.ShowSignUp);
+
+            if (state.ShowSignUp)
+            {
+                LoadLocales();
+            }
         }
 
-        private void ValidatePassword()
+        private void OnBackClicked()
         {
-            isPasswordValid = !string.IsNullOrWhiteSpace(password) && password.Length >= 6;
-            signUpView.SetPasswordValid(isPasswordValid);
+            gameService.PopPhase();
         }
 
-        private void ValidateName()
+        private void LoadLocales()
         {
-            isNameValid = !string.IsNullOrWhiteSpace(name);
-            signUpView.SetNameValid(isNameValid);
-        }
+            AsyncHelper.Run(async () =>
+            {
+                try
+                {
+                    var locales = await definitionService.FetchLocales();
 
-        private void ValidatePreferredLocale()
-        {
-            isPreferredLocaleValid = !string.IsNullOrWhiteSpace(preferredLocale);
-            signUpView.SetPreferredLocaleValid(isPreferredLocaleValid);
+                    var scrollValues = new List<ScrollValue>();
+
+                    foreach (var locale in locales.Locales)
+                    {
+                        scrollValues.Add(new ScrollValue
+                        {
+                            ID = locale.Code,
+                            Name = locale.Name
+                        });
+                    }
+
+                    signUpView.SetLocaleValues(scrollValues);
+
+                    // default select first
+                    if (scrollValues.Count > 0)
+                    {
+                        preferredLocale = scrollValues[0].ID;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    GameLogger.Error(Channel.Network, ex.Message);
+
+                    uiService.ShowPopUp(
+                        PopUpType.Error,
+                        "Failed to load languages."
+                    );
+                }
+            });
         }
         #endregion
     }

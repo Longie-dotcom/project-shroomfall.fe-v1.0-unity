@@ -54,12 +54,10 @@ namespace Assets.UI.HUD.HUDUtils
             uiService.UIState.OnUIStateChanged += hudUtilsView.HandleUIState;
         }
 
-        #region Buttons
         private void OnLogoutClicked()
         {
             AsyncHelper.Run(async () => await playerService.LogoutAsync());
         }
-        #endregion
         #endregion
     }
 }

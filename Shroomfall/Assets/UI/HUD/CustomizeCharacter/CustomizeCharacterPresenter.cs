@@ -1,8 +1,8 @@
-﻿using Assets.Data.Enum;
-using Assets.Service;
+﻿using Assets.Service;
 using Assets.UI.Enum;
 using Assets.Utility;
 using Contract.DTO.Runtime;
+using Contract.Enum.EntityDomain;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,7 +31,6 @@ namespace Assets.UI.HUD.CustomizeCharacter
     {
         #region Attributes
         private readonly UIService uiService;
-        private readonly GameService gameService;
         private readonly PlayerService playerService;
         private readonly CustomizeCharacterView customizeCharacterView;
 
@@ -53,7 +52,6 @@ namespace Assets.UI.HUD.CustomizeCharacter
 
         public CustomizeCharacterPresenter(
             UIService uiService,
-            GameService gameService,
             PlayerService playerService,
             CustomizeCharacterView customizeCharacterView,
 
@@ -64,7 +62,6 @@ namespace Assets.UI.HUD.CustomizeCharacter
             EntityPartCatalog skinCatalog)
         {
             this.uiService = uiService;
-            this.gameService = gameService;
             this.playerService = playerService;
             this.customizeCharacterView = customizeCharacterView;
 
@@ -136,7 +133,7 @@ namespace Assets.UI.HUD.CustomizeCharacter
                 try
                 {
                     // Request create appearance
-                    await playerService.UpdateAppearance(
+                    await playerService.UpdateAppearanceAsync(
                         preview.SkinID,
                         preview.SkinColor,
                         preview.HairID,
@@ -151,8 +148,6 @@ namespace Assets.UI.HUD.CustomizeCharacter
                         PopUpType.Information,
                         "Change character successful!"
                     );
-
-                    gameService.PopPhase();
                 }
                 catch (Exception)
                 {
@@ -238,7 +233,7 @@ namespace Assets.UI.HUD.CustomizeCharacter
         private void OnViewShown()
         {
             // Reload current player appearance
-            var appearance = playerService.PlayerState.PlayerRuntime.PlayerAppearance;
+            var appearance = playerService.PlayerState.Runtime.PlayerAppearance;
 
             // Clone preview
             original = FromAppearance(appearance);
@@ -264,12 +259,12 @@ namespace Assets.UI.HUD.CustomizeCharacter
         {
             var list = new List<ScrollValue>();
 
-            foreach (var descriptor in catalog.GetDescriptors())
+            foreach (var part in catalog.GetAll())
             {
                 list.Add(new ScrollValue
                 {
-                    ID = descriptor.ID,
-                    Name = descriptor.Name,
+                    ID = part.ID,
+                    Name = part.ID,
                 });
             }
 

@@ -12,12 +12,12 @@ public class HUDUtilsView : MonoBehaviour
     [SerializeField] private Button logoutButton;
     [SerializeField] private Button customizeCharacterButton;
     [SerializeField] private Button settingButton;
-    [SerializeField] private Button inventoryStorageButton;
+    [SerializeField] private Button inventoryViewButton;
 
     [Header("Panels")]
     [SerializeField] private CustomizeCharacterView customizeCharacterView;
     [SerializeField] private HUDSettingView settingView;
-    [SerializeField] private InventoryStorage inventoryStorage;
+    [SerializeField] private InventoryView inventoryView;
     #endregion
 
     #region Properties
@@ -30,7 +30,7 @@ public class HUDUtilsView : MonoBehaviour
         logoutButton.onClick.AddListener(() => OnLogoutClicked?.Invoke());
         customizeCharacterButton.onClick.AddListener(() => Open(customizeCharacterView, customizeCharacterButton));
         settingButton.onClick.AddListener(() => Open(settingView, settingButton));
-        inventoryStorageButton.onClick.AddListener(() => Open(inventoryStorage, inventoryStorageButton));
+        inventoryViewButton.onClick.AddListener(() => Open(inventoryView, inventoryViewButton));
     }
 
     void Start()
@@ -62,11 +62,11 @@ public class HUDUtilsView : MonoBehaviour
     {
         customizeCharacterView.gameObject.SetActive(false);
         settingView.gameObject.SetActive(false);
-        inventoryStorage.gameObject.SetActive(false);
+        inventoryView.gameObject.SetActive(false);
 
         customizeCharacterButton.interactable = true;
         settingButton.interactable = true;
-        inventoryStorageButton.interactable = true;
+        inventoryViewButton.interactable = true;
     }
 
     private void UpdateButtons(Button activeButton)
@@ -78,8 +78,8 @@ public class HUDUtilsView : MonoBehaviour
         settingButton.interactable =
             settingButton != activeButton;
 
-        inventoryStorageButton.interactable =
-            inventoryStorageButton != activeButton;
+        inventoryViewButton.interactable =
+            inventoryViewButton != activeButton;
     }
 
     private void ToggleHUD()
@@ -93,7 +93,7 @@ public class HUDUtilsView : MonoBehaviour
         }
         else
         {
-            Open(inventoryStorage, inventoryStorageButton);
+            Open(inventoryView, inventoryViewButton);
             SetButtonsVisible(true);
         }
     }
@@ -103,7 +103,7 @@ public class HUDUtilsView : MonoBehaviour
         logoutButton.gameObject.SetActive(visible);
         customizeCharacterButton.gameObject.SetActive(visible);
         settingButton.gameObject.SetActive(visible);
-        inventoryStorageButton.gameObject.SetActive(visible);
+        inventoryViewButton.gameObject.SetActive(visible);
     }
 
     private bool IsTyping()

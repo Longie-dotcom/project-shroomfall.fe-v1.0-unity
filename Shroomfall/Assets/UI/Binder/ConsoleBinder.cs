@@ -1,7 +1,6 @@
 ﻿using Assets.Service;
 using Assets.UI.HUD.Console;
 using Assets.Utility;
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -19,7 +18,7 @@ public class ConsoleBinder : ComponentBinder
     #region Properties
     public override string StepName
     {
-        get { return "HUD: Utils Console"; }
+        get { return UILocalizationTable.Get("console-binder.step-name"); }
     }
     #endregion
 

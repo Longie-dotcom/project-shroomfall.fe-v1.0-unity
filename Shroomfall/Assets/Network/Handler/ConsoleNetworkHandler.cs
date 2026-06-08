@@ -1,7 +1,6 @@
 ﻿using Assets.Network.Interface.Command;
 using Assets.Network.Interface.Receiver;
 using Assets.Service;
-using Contract;
 using Contract.DTO.Game;
 using System.Threading.Tasks;
 
@@ -20,16 +19,17 @@ namespace Assets.Network.Handler
         public string Group { get; private set; }
         #endregion
 
-        public ConsoleNetworkHandler() { }
-
         #region Methods
-        public void BindService(ConsoleService service, NetworkService network)
+        public void BindService(
+            ConsoleService service,
+            NetworkService network)
         {
             consoleService = service;
             sender.BindNetwork(network);
         }
 
-        public Task Chat(ChatDTO dto)
+        public Task Chat(
+            ChatDTO dto)
         {
             //return sender.Send(
             //    NetworkMethod.,
@@ -39,12 +39,14 @@ namespace Assets.Network.Handler
             return Task.CompletedTask;
         }
 
-        public void OnPlayerChatted(MessageChattedDTO dto)
+        public void OnPlayerChatted(
+            MessageChattedDTO dto)
         {
             consoleService.OnPlayerChatted(dto);
         }
 
-        public void OnPlayerEntityChatted(MessageChattedDTO dto)
+        public void OnPlayerEntityChatted(
+            MessageChattedDTO dto)
         {
             consoleService.OnPlayerEntityChatted(dto);
         }

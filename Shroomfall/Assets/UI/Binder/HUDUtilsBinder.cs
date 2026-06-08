@@ -18,7 +18,7 @@ public class HUDUtilsBinder : ComponentBinder
     #region Properties
     public override string StepName
     {
-        get { return "HUD: Utils UI"; }
+        get { return UILocalizationTable.Get("hud-utils-binder.step-name"); }
     }
     #endregion
 

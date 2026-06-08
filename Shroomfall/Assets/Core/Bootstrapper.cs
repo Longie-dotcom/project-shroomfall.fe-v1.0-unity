@@ -2,6 +2,7 @@ using Assets.Network;
 using Assets.Network.Handler;
 using Assets.Service;
 using Assets.Utility;
+using Steamworks;
 using System.Collections;
 using UnityEngine;
 
@@ -25,12 +26,24 @@ namespace Assets.Core
             // Make sure coroutine runner exists
             var runner = CoroutineRunner.Instance;
 
+            // Initialize Steam API
+            if (!SteamAPI.Init())
+                GameLogger.Info(
+                    Channel.System,
+                    "SteamAPI initialization failed, did you just turn off Steam? ;)");
+
+            GameLogger.Info(
+                Channel.System,
+                "SteamAPI initialization successfully.");
+
             // --- Instantiate services ---
             var authService = new AuthService();
             var consoleService = new ConsoleService();
+            var definitionService = new DefinitionService();
             var entityService = new EntityService();
             var gameService = new GameService();
             var playerService = new PlayerService();
+            var sessionService = new SessionService();
             var settingService = new SettingService();
             var uiService = new UIService();
             var networkService = new NetworkService();
@@ -39,9 +52,12 @@ namespace Assets.Core
                 Channel.System,
                 "Instantiate services successfully");
 
-            // --- Pre-session Auth (HTTP) ---
+            // --- Pre-network Auth (HTTP) ---
             var preAuthSession = new AuthNetworkHandler();
             authService.BindNetworkCommand(preAuthSession);
+
+            var preDefinitionSession = new DefinitionNetworkHandler();
+            definitionService.BindNetworkCommand(preDefinitionSession);
 
             GameLogger.Info(
                 Channel.System,
@@ -51,9 +67,11 @@ namespace Assets.Core
 
             ServiceLocator.Register<AuthService>(authService);
             ServiceLocator.Register<ConsoleService>(consoleService);
+            ServiceLocator.Register<DefinitionService>(definitionService);
             ServiceLocator.Register<EntityService>(entityService);
             ServiceLocator.Register<GameService>(gameService);
             ServiceLocator.Register<PlayerService>(playerService);
+            ServiceLocator.Register<SessionService>(sessionService);
             ServiceLocator.Register<SettingService>(settingService);
             ServiceLocator.Register<UIService>(uiService);
             ServiceLocator.Register<NetworkService>(networkService);
@@ -67,9 +85,11 @@ namespace Assets.Core
                 InitializeServices(
                     authService,
                     consoleService,
+                    definitionService,
                     entityService,
                     gameService,
                     playerService,
+                    sessionService,
                     settingService,
                     uiService,
                     networkService));
@@ -80,9 +100,11 @@ namespace Assets.Core
         private IEnumerator InitializeServices(
             AuthService authService,
             ConsoleService consoleService,
+            DefinitionService definitionService,
             EntityService entityService,
             GameService gameService,
             PlayerService playerService,
+            SessionService sessionService,
             SettingService settingService,
             UIService uiService,
             NetworkService networkService
@@ -90,9 +112,11 @@ namespace Assets.Core
         {
             yield return authService.InitializeAsync().AsCoroutine();
             yield return consoleService.InitializeAsync().AsCoroutine();
+            yield return definitionService.InitializeAsync().AsCoroutine();
             yield return entityService.InitializeAsync().AsCoroutine();
             yield return gameService.InitializeAsync().AsCoroutine();
             yield return playerService.InitializeAsync().AsCoroutine();
+            yield return sessionService.InitializeAsync().AsCoroutine();
             yield return settingService.InitializeAsync().AsCoroutine();
             yield return uiService.InitializeAsync().AsCoroutine();
             yield return networkService.InitializeAsync().AsCoroutine();
@@ -102,7 +126,7 @@ namespace Assets.Core
                 "All services initialized successfully");
 
             // --- Start game ---
-            gameService.StartGame();
+            yield return gameService.StartApplication();
         }
         #endregion
     }

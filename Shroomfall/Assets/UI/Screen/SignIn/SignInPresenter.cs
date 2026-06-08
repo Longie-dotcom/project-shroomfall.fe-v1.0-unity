@@ -1,10 +1,11 @@
 ﻿using Assets.Network.NetworkException;
 using Assets.Service;
+using Assets.State;
 using Assets.UI.Enum;
 using Assets.Utility;
 using System;
 
-namespace Assets.UI.Menu.SignIn
+namespace Assets.UI.Screen.SignIn
 {
     public class SignInPresenter : IDisposable
     {
@@ -13,6 +14,8 @@ namespace Assets.UI.Menu.SignIn
         private readonly GameService gameService;
         private readonly SignInView signInView;
 
+        private bool isEmailValid;
+        private bool isPasswordValid;
         private string email;
         private string password;
 
@@ -23,7 +26,7 @@ namespace Assets.UI.Menu.SignIn
         #endregion
 
         public SignInPresenter(
-            UIService uiService, 
+            UIService uiService,
             GameService gameService,
             SignInView signInView)
         {
@@ -32,6 +35,8 @@ namespace Assets.UI.Menu.SignIn
             this.signInView = signInView;
 
             Bind();
+
+            UpdateSignInButton();
         }
 
         #region Methods
@@ -40,13 +45,15 @@ namespace Assets.UI.Menu.SignIn
             if (disposed) return;
             disposed = true;
 
+            // Outbound
+            uiService.UIState.OnUIStateChanged -= OnUIStateChanged;
+
             // Inbound
+            signInView.OnBackClicked -= OnBackClicked;
             signInView.OnSignInClicked -= OnSignInClicked;
 
             signInView.OnEmailChanged -= OnEmailChanged;
             signInView.OnPasswordChanged -= OnPasswordChanged;
-
-            // Outbound
         }
 
         private void Bind()
@@ -54,24 +61,24 @@ namespace Assets.UI.Menu.SignIn
             if (disposed)
                 throw new ObjectDisposedException(nameof(SignInPresenter));
 
+            // Outbound
+            uiService.UIState.OnUIStateChanged += OnUIStateChanged;
+
             // Inbound
+            signInView.OnBackClicked += OnBackClicked;
             signInView.OnSignInClicked += OnSignInClicked;
 
             signInView.OnEmailChanged += OnEmailChanged;
             signInView.OnPasswordChanged += OnPasswordChanged;
-
-            // Outbound
         }
 
-        #region Buttons
         private void OnSignInClicked()
         {
             AsyncHelper.Run(async () =>
             {
                 try
                 {
-                    // Player sign in is a player life-cycle phase
-                    await gameService.PlayerLogin(email, password);
+                    await gameService.PlayerSignIn(email, password);
                 }
                 catch (AuthException ex)
                 {
@@ -89,19 +96,46 @@ namespace Assets.UI.Menu.SignIn
                 }
             });
         }
-        #endregion
 
-        #region Inputs
         private void OnEmailChanged(string v)
         {
             email = v;
+
+            isEmailValid = !string.IsNullOrWhiteSpace(email) && email.Contains("@");
+            signInView.SetEmailValid(isEmailValid);
+
+            UpdateSignInButton();
         }
 
         private void OnPasswordChanged(string v)
         {
             password = v;
+
+            isPasswordValid = !string.IsNullOrWhiteSpace(password);
+            signInView.SetPasswordValid(isPasswordValid);
+
+            UpdateSignInButton();
         }
-        #endregion
+
+        private void UpdateSignInButton()
+        {
+            bool canSignIn = 
+                isEmailValid && 
+                isPasswordValid;
+
+            signInView.SetSignInInteractable(canSignIn);
+        }
+
+        private void OnUIStateChanged(
+            UIState state)
+        {
+            signInView.SetVisible(state.ShowSignIn);
+        }
+
+        private void OnBackClicked()
+        {
+            gameService.PopPhase();
+        }
         #endregion
     }
 }

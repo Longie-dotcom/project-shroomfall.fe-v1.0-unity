@@ -10,6 +10,9 @@ public class SceneOrchestrator : MonoBehaviour
 {
     #region Attributes
     private GameService gameService;
+
+    private string currentScene;
+    private bool isLoading;
     #endregion
 
     #region Properties
@@ -34,15 +37,26 @@ public class SceneOrchestrator : MonoBehaviour
 
     private void OnRequestedNewScene(IGameState state)
     {
-        StopAllCoroutines();
+        if (isLoading)
+            return;
 
         switch (state.PendingPhase)
         {
-            case GamePhase.Menu:
+            case GamePhase.MainMenu:
+                if (currentScene == "LobbyScene")
+                {
+                    gameService.NotifySceneReady();
+                    return;
+                }
                 StartCoroutine(LoadLobby());
                 break;
 
             case GamePhase.InGame:
+                if (currentScene == "GameScene")
+                {
+                    gameService.NotifySceneReady();
+                    return;
+                }
                 StartCoroutine(LoadGame());
                 break;
         }
@@ -50,12 +64,22 @@ public class SceneOrchestrator : MonoBehaviour
 
     private IEnumerator LoadLobby()
     {
+        isLoading = true;
+
         yield return SceneManager.LoadSceneAsync("LobbyScene", LoadSceneMode.Single);
+
+        currentScene = "LobbyScene";
+        isLoading = false;
     }
 
     private IEnumerator LoadGame()
     {
+        isLoading = true;
+
         yield return SceneManager.LoadSceneAsync("GameScene", LoadSceneMode.Single);
+
+        currentScene = "GameScene";
+        isLoading = false;
     }
 
     private void OnDestroy()

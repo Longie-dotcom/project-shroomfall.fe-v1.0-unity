@@ -11,15 +11,17 @@ namespace Assets.State
         #endregion
 
         #region Properites
-        public bool ShowMenu { get; private set; }
+        public bool ShowMainMenu { get; private set; }
+        public bool ShowSessionRegistry { get; private set; }
+        public bool ShowSettingMenu { get; private set; }
+        public bool ShowSignIn { get; private set; }
+        public bool ShowSignUp { get; private set; }
         public bool ShowHUD { get; private set; }
         public bool ShowLoading { get; private set; }
+        public CursorType CurrentCursor { get; private set; }
 
         public event Action<UIState> OnUIStateChanged;
         public event Action<(PopUpType type, string message)> OnPopUpRequested;
-
-        public CursorType CurrentCursor { get; private set; }
-
         public event Action<CursorType> OnCursorChanged;
         #endregion
 
@@ -39,7 +41,11 @@ namespace Assets.State
         public void ApplyGameState(
             IGameState game)
         {
-            ShowMenu = game.Phase == GamePhase.Menu;
+            ShowMainMenu = game.Phase == GamePhase.MainMenu;
+            ShowSessionRegistry = game.Phase == GamePhase.SessionRegistry;
+            ShowSettingMenu = game.Phase == GamePhase.SettingMenu;
+            ShowSignIn = game.Phase == GamePhase.SignIn;
+            ShowSignUp = game.Phase == GamePhase.SignUp;
             ShowHUD = game.Phase == GamePhase.InGame;
             ShowLoading = game.Phase == GamePhase.Loading;
 

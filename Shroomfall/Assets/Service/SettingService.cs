@@ -1,11 +1,12 @@
-﻿using Assets.Network.Interface.Command;
+﻿using Assets.LocalStorage;
+using Assets.Network.Interface.Command;
 using Assets.Service.Enum;
 using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
+using Contract;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Assets.Service
 {
@@ -13,11 +14,12 @@ namespace Assets.Service
     {
         #region Attributes
         private readonly SettingState settingState;
+
+        private ISettingNetworkCommand settingNetworkCommand;
         #endregion
 
         #region Properties
         public bool IsInitialized { get; private set; } = false;
-        public ISettingNetworkCommand SettingNetworkCommand { get; private set; }
         public ISettingState SettingState { get { return settingState; } }
         #endregion
 
@@ -25,9 +27,27 @@ namespace Assets.Service
         {
             settingState = new SettingState();
             SetScreenPreset(ScreenPreset.Full);
+
+            var profile = UserProfileStorage.Load();
+
+            // Set the locale
+            if (profile != null && !string.IsNullOrEmpty(profile.PreferredLocale))
+            {
+                settingState.SetCurrentLocale(profile.PreferredLocale);
+            }
+            else
+            {
+                settingState.SetCurrentLocale(Constraint.DEFAULT_LOCALE);
+            }
         }
 
         #region Methods
+        public void BindNetworkCommand(
+            ISettingNetworkCommand command)
+        {
+            settingNetworkCommand = command;
+        }
+
         public Task InitializeAsync()
         {
             IsInitialized = true;
@@ -39,12 +59,8 @@ namespace Assets.Service
             return Task.CompletedTask;
         }
 
-        public void BindNetworkCommand(ISettingNetworkCommand command)
-        {
-            SettingNetworkCommand = command;
-        }
-
-        public void SetScreenPreset(ScreenPreset screenPreset)
+        public void SetScreenPreset(
+            ScreenPreset screenPreset)
         {
             settingState.SetScreenPreset(screenPreset);
 
@@ -59,11 +75,26 @@ namespace Assets.Service
             Canvas.ForceUpdateCanvases();
         }
 
-        #region Senders
-        #endregion
+        public async Task ChangeLocale(
+            string locale)
+        {
+            // Save to storage first
+            UserProfileStorage.Save(new UserProfileDTO
+            {
+                PreferredLocale = locale
+            });
 
-        #region Receivers
-        #endregion
+            // Change runtime
+            settingState.SetCurrentLocale(locale);
+
+            // Update preferred on server
+            await settingNetworkCommand.UpdatePreferredLocale(locale);
+        }
+
+        public string GetCurrentLocale()
+        {
+            return settingState.CurrentLocale;
+        }
         #endregion
     }
 }

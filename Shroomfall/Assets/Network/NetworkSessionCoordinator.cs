@@ -10,12 +10,15 @@ namespace Assets.Network
     public sealed class NetworkSessionCoordinator
     {
         #region Attributes
-        private readonly NetworkService network;
+        private readonly NetworkService networkService;
 
         private AuthNetworkHandler auth;
         private ConsoleNetworkHandler console;
+        private DefinitionNetworkHandler definition;
         private EntityNetworkHandler entity;
         private PlayerNetworkHandler player;
+        private SessionNetworkHandler session;
+        private SettingNetworkHandler setting;
         #endregion
 
         #region Properties
@@ -24,7 +27,7 @@ namespace Assets.Network
         public NetworkSessionCoordinator(
             NetworkService network)
         {
-            this.network = network;
+            networkService = network;
         }
 
         #region Methods
@@ -33,36 +36,54 @@ namespace Assets.Network
             // Get services (app-scoped)
             var authService = ServiceLocator.Get<AuthService>();
             var consoleService = ServiceLocator.Get<ConsoleService>();
+            var definitionService = ServiceLocator.Get<DefinitionService>();
             var entityService = ServiceLocator.Get<EntityService>();
             var playerService = ServiceLocator.Get<PlayerService>();
+            var sessionService = ServiceLocator.Get<SessionService>();
+            var settingService = ServiceLocator.Get<SettingService>();
 
             // --- Instantiate handlers (session-scoped) ---
             auth = new AuthNetworkHandler();
             console = new ConsoleNetworkHandler();
+            definition = new DefinitionNetworkHandler();
             entity = new EntityNetworkHandler();
             player = new PlayerNetworkHandler();
+            session = new SessionNetworkHandler();
+            setting = new SettingNetworkHandler();
 
             // --- Bind services to handlers to network ---
             authService.BindNetworkCommand(auth);
-            auth.BindService(authService, network);
+            auth.BindService(authService, networkService);
 
             consoleService.BindNetworkCommand(console);
-            console.BindService(consoleService, network);
+            console.BindService(consoleService, networkService);
+
+            definitionService.BindNetworkCommand(definition);
+            definition.BindService(definitionService, networkService);
 
             entityService.BindNetworkCommand(entity);
-            entity.BindService(entityService, network);
+            entity.BindService(entityService, networkService);
 
             playerService.BindNetworkCommand(player);
-            player.BindService(playerService, network);
+            player.BindService(playerService, networkService);
+            
+            sessionService.BindNetworkCommand(session);
+            session.BindService(sessionService, networkService);
+
+            settingService.BindNetworkCommand(setting);
+            setting.BindService(settingService, networkService);
 
             // --- Register receivers ---
-            network.Register<IAuthNetworkReceiver>(auth);
-            network.Register<IConsoleNetworkReceiver>(console);
-            network.Register<IEntityNetworkReceiver>(entity);
-            network.Register<IPlayerNetworkReceiver>(player);
+            networkService.Register<IAuthNetworkReceiver>(auth);
+            networkService.Register<IConsoleNetworkReceiver>(console);
+            networkService.Register<IDefinitionNetworkReceiver>(definition);
+            networkService.Register<IEntityNetworkReceiver>(entity);
+            networkService.Register<IPlayerNetworkReceiver>(player);
+            networkService.Register<ISessionNetworkReceiver>(session);
+            networkService.Register<ISettingNetworkReceiver>(setting);
 
             // --- Ensure everything is ready ---
-            await network.WaitUntilReady();
+            await networkService.WaitUntilReady();
 
             GameLogger.Info(
                 Channel.System, 
@@ -72,25 +93,35 @@ namespace Assets.Network
         public Task EndSessionAsync()
         {
             // --- Unregister all handlers ---
-            network.Unregister<IAuthNetworkReceiver>();
-            network.Unregister<IConsoleNetworkReceiver>();
-            network.Unregister<IEntityNetworkReceiver>();
-            network.Unregister<IPlayerNetworkReceiver>();
+            networkService.Unregister<IAuthNetworkReceiver>();
+            networkService.Unregister<IConsoleNetworkReceiver>();
+            networkService.Unregister<IDefinitionNetworkReceiver>();
+            networkService.Unregister<IEntityNetworkReceiver>();
+            networkService.Unregister<IPlayerNetworkReceiver>();
+            networkService.Unregister<ISessionNetworkReceiver>();
+            networkService.Unregister<ISettingNetworkReceiver>();
 
             // --- Clear all handlers ---
             auth = null;
             console = null;
+            definition = null;
             entity = null;
             player = null;
+            session = null;
+            setting = null;
 
             GameLogger.Info(
                 Channel.System, 
                 "Network session ended");
 
-            // --- Pre-session Auth (HTTP) ---
+            // --- Pre-network Auth and Definition (HTTP) ---
             var authService = ServiceLocator.Get<AuthService>();
             var preAuthSession = new AuthNetworkHandler();
             authService.BindNetworkCommand(preAuthSession);
+
+            var definitionService = ServiceLocator.Get<DefinitionService>();
+            var preDefinitionSession = new DefinitionNetworkHandler();
+            definitionService.BindNetworkCommand(preDefinitionSession);
 
             GameLogger.Info(
                 Channel.System, 

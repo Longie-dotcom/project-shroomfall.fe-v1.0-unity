@@ -7,7 +7,7 @@ using UnityEngine;
 public class InventoryBinder : ComponentBinder
 {
     #region Attributes
-    [Header("Catalogs")]
+    [Header("Asset Catalogs")]
     [SerializeField] private ItemCatalogSO itemCatalogSO;
 
     [SerializeField]
@@ -20,7 +20,7 @@ public class InventoryBinder : ComponentBinder
     #region Properties
     public override string StepName
     {
-        get { return "HUD: Inventory UI"; }
+        get { return UILocalizationTable.Get("inventory-binder.step-name"); }
     }
     #endregion
 

@@ -16,5 +16,7 @@ namespace Assets.State.Interface
         bool Fullscreen { get; }
 
         event Action<ISettingState> OnChanged;
+
+        string CurrentLocale { get; }
     }
 }

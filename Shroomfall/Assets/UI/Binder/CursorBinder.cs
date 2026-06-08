@@ -17,7 +17,7 @@ public class CursorBinder : ComponentBinder
     #region Properties
     public override string StepName
     {
-        get { return "Cursor and Cursor Targets"; }
+        get { return UILocalizationTable.Get("cursor-binder.step-name"); }
     }
     #endregion
 

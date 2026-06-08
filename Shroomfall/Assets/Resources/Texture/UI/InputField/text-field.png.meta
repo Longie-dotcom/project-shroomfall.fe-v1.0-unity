@@ -5,39 +5,6 @@ TextureImporter:
   - first:
       213: 5105911806812957840
     second: text-field_0
-  - first:
-      213: 4707253226326514493
-    second: text-field_1
-  - first:
-      213: 6416967474099180492
-    second: text-field_2
-  - first:
-      213: 902434537106105268
-    second: text-field_3
-  - first:
-      213: -2465089300506838722
-    second: text-field_4
-  - first:
-      213: -5429975811328896845
-    second: text-field_5
-  - first:
-      213: -4238175103127611985
-    second: text-field_6
-  - first:
-      213: -7656981677899331459
-    second: text-field_7
-  - first:
-      213: -1888316619472655112
-    second: text-field_8
-  - first:
-      213: -145666335178946662
-    second: text-field_9
-  - first:
-      213: 7344901901568395723
-    second: text-field_10
-  - first:
-      213: -1530121043884237167
-    second: text-field_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -84,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -108,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -138,8 +105,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 274
-        height: 44
+        width: 480
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -158,20 +125,42 @@ TextureImporter:
       name: text-field_1
       rect:
         serializedVersion: 2
-        x: 274
+        x: 480
         y: 0
-        width: 274
-        height: 44
+        width: 480
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d3bd0078ed5835140800000000000000
-      internalID: 4707253226326514493
+      spriteID: 068ae85a0d9c63048ba5f521d7ae2ad2
+      internalID: -1211471531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: text-field_2
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 480
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b6aa9330827c6d498b8dfb80f70847d
+      internalID: 542343188
       vertices: []
       indices: 
       edges: []
@@ -180,7 +169,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: fe5aba7c2c1f3ff4cb607dc4d348c2f7
+    spriteID: 2109f62ae19911b43bc53c6d7dad3af4
     internalID: 0
     vertices: []
     indices: 
@@ -191,7 +180,8 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       text-field_0: 5105911806812957840
-      text-field_1: 4707253226326514493
+      text-field_1: -1211471531
+      text-field_2: 542343188
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -77,14 +77,12 @@ namespace Assets.Network.Handler
 
         public async Task<TokenDTO> SteamAuth()
         {
-            // TODO:
-            // Replace with actual Steam ticket later.
-            var steamTicket = "STEAM_TICKET_PLACEHOLDER";
-
+            var steamTicket = SteamHelper.GetAuthTicket();
+            
             var dto = new SteamAuthDTO
             {
                 SteamTicket = steamTicket,
-                SteamName = "SteamUser",
+                SteamName = SteamHelper.SteamName,
                 PreferredLocale = Constraint.DEFAULT_LOCALE
             };
 
@@ -114,24 +112,6 @@ namespace Assets.Network.Handler
             ValidateToken(result);
 
             return result;
-        }
-
-        public async Task UpdateProfile(
-            string name,
-            string gender,
-            DateTime? dob)
-        {
-            var dto = new UpdateProfileDTO
-            {
-                Name = name,
-                Gender = gender,
-                Dob = dob
-            };
-
-            await HttpCaller.PutAsync<UpdateProfileDTO, VoidResponse>(
-                $"{Configuration.IDENTITY_CONTROLLER}profile",
-                dto
-            );
         }
 
         private static void ValidateToken(

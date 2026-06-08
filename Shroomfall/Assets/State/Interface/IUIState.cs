@@ -5,15 +5,14 @@ namespace Assets.State.Interface
 {
     public interface IUIState
     {
-        bool ShowMenu { get; }
-        bool ShowHUD { get; }
-        bool ShowLoading { get; }
+        bool ShowMainMenu { get; }
+        bool ShowSessionRegistry { get; }
+        bool ShowSettingMenu { get; }
+        bool ShowSignIn { get; }
+        bool ShowSignUp { get; }
 
         event Action<UIState> OnUIStateChanged;
         event Action<(PopUpType type, string message)> OnPopUpRequested;
-
-        CursorType CurrentCursor { get; }
-
         event Action<CursorType> OnCursorChanged;
     }
 }

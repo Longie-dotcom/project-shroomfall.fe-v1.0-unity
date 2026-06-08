@@ -1,5 +1,4 @@
-using Assets.Data.Enum;
-using Assets.State.Interface;
+using Contract.Enum.EntityDomain;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,191 +17,96 @@ public class VisualPart
 public class VisualView : MonoBehaviour
 {
     #region Attributes
-    [SerializeField] private float attackAnimDuration = 0.15f;
-    [SerializeField] private int itemUseFrame = 1;
-
     protected readonly List<VisualPart> bodyParts = new();
     protected readonly List<VisualPart> itemParts = new();
-
-    protected EntityAction currentAction;
-    protected EntityDirection currentDirection;
-    protected float animationTimer;
-    protected float animationSpeedMultiplier;
-    protected float currentSpeed = 0f;
-
-    private float actionLockTimer = 0f;
-    private bool actionLocked = false;
-    private bool itemUsed = false;
-    private bool pendingItemHide = false;
     #endregion
 
     #region Properties
     #endregion
 
     #region Methods
-    void Awake()
+    public void SetBodyFrame(
+        EntityAction action, 
+        EntityDirection direction, 
+        int frameIndex)
     {
-
+        RenderParts(bodyParts, action, direction, frameIndex);
     }
 
-    void Start()
+    public void SetItemFrame(
+        EntityAction action,
+        EntityDirection direction, 
+        int frameIndex)
     {
-
+        RenderParts(itemParts, action, direction, frameIndex);
     }
 
-    void Update()
+    public void AddBodyPart(
+        SpriteRenderer renderer,
+        EntityPartFrame frame)
     {
-        UpdateActionLock();
-        ApplySprite();
+        bodyParts.Add(new VisualPart { Renderer = renderer, Frame = frame, IsItem = false });
     }
 
-    public void SetSpeed(float speed)
+    public void AddItemPart(
+        SpriteRenderer renderer, 
+        EntityPartFrame frame)
     {
-        currentSpeed = speed;
+        itemParts.Add(new VisualPart { Renderer = renderer, Frame = frame, IsItem = true });
     }
 
-    public virtual void SetDirection(Vector2 dir)
+    public void ClearBodyParts()
     {
-        currentDirection = DirFromVector(dir);
+        ClearBodySprites();
+        bodyParts.Clear();
     }
 
-    public virtual void SetAction(EntityAction action)
+    public void ClearItemParts()
     {
-        if (actionLocked)
-            return;
-
-        currentAction = action;
-
-        if (action == EntityAction.ATTACK)
-        {
-            actionLocked = true;
-            actionLockTimer = attackAnimDuration;
-            animationTimer = 0f;
-            itemUsed = false;
-            pendingItemHide = false;
-        }
+        ClearItemSprites();
+        itemParts.Clear();
     }
 
-    public void ApplySettings(ISettingState settings)
+    public int GetFramesCountForAction(EntityAction action)
     {
-        animationSpeedMultiplier = settings.AnimationSpeedMultiplier;
+        var reference = bodyParts.Find(p => p.IsValid);
+        return reference != null ? reference.Frame.FramesPerAction : 0;
     }
+    #endregion
 
-    protected void ApplySprite()
+    #region Helper Methods
+    private void RenderParts(
+        List<VisualPart> parts,
+        EntityAction action, 
+        EntityDirection direction,
+        int frameIndex)
     {
-        RenderParts(bodyParts);
-        RenderParts(itemParts);
-    }
-
-    protected EntityDirection DirFromVector(Vector2 dir)
-    {
-        if (dir == Vector2.zero)
-            return currentDirection; // keep last facing
-
-        if (Mathf.Abs(dir.y) >= Mathf.Abs(dir.x))
-            return dir.y > 0 ? EntityDirection.UP : EntityDirection.DOWN;
-        else
-            return dir.x > 0 ? EntityDirection.RIGHT : EntityDirection.LEFT;
-    }
-
-    protected void AddItemPart(SpriteRenderer renderer, EntityPartFrame frame)
-    {
-        itemParts.Add(new VisualPart
-        {
-            Renderer = renderer,
-            Frame = frame,
-            IsItem = true
-        });
-    }
-
-    protected void AddBodyPart(SpriteRenderer renderer, EntityPartFrame frame)
-    {
-        bodyParts.Add(new VisualPart
-        {
-            Renderer = renderer,
-            Frame = frame,
-            IsItem = false
-        });
-    }
-
-    protected virtual void OnItemAfterUsed()
-    {
-        // Base does nothing
-    }
-
-    private void RenderParts(List<VisualPart> parts)
-    {
-        if (parts.Count == 0) return;
-
-        float speed =
-            currentAction == EntityAction.ATTACK
-                ? 1f
-                : currentSpeed * animationSpeedMultiplier;
-
-        animationTimer += Time.deltaTime * speed;
-
-        var reference = parts.Find(p => p.IsValid);
-        if (reference == null) return;
-
-        int frame;
-        if (currentAction == EntityAction.ATTACK)
-        {
-            int totalFrames = reference.Frame.FramesPerAction;
-            float progress = Mathf.Clamp01(1f - (actionLockTimer / attackAnimDuration));
-            frame = Mathf.FloorToInt(progress * totalFrames);
-            frame = Mathf.Clamp(frame, 0, totalFrames - 1);
-
-            // mark item for hiding later
-            if (!itemUsed && frame >= itemUseFrame)
-            {
-                itemUsed = true;
-                pendingItemHide = true;
-            }
-        }
-        else
-        {
-            frame = Mathf.FloorToInt(animationTimer) % reference.Frame.FramesPerAction;
-        }
-
         foreach (var part in parts)
         {
             if (!part.IsValid) continue;
 
-            Sprite sprite = part.Frame.GetSprite(currentAction, currentDirection, frame);
+            // Simple modulo safeguard to prevent out of bounds if animations vary in length
+            int localizedFrame = frameIndex % part.Frame.FramesPerAction;
 
-            if (part.IsItem)
-            {
-                if (currentAction == EntityAction.ATTACK && part.Renderer.enabled)
-                    part.Renderer.sprite = sprite;
-                else
-                    part.Renderer.sprite = null;
-            }
-            else
-            {
-                part.Renderer.sprite = sprite;
-            }
+            part.Renderer.sprite = part.Frame.GetSprite(action, direction, localizedFrame);
         }
     }
 
-    private void UpdateActionLock()
+    private void ClearBodySprites()
     {
-        if (!actionLocked) return;
-
-        actionLockTimer -= Time.deltaTime;
-
-        if (actionLockTimer <= 0f)
+        foreach (var part in bodyParts)
         {
-            actionLocked = false;
-            currentAction = EntityAction.IDLE;
-            animationTimer = 0f;
+            if (part.Renderer != null)
+                part.Renderer.sprite = null;
+        }
+    }
 
-            if (pendingItemHide)
-            {
-                pendingItemHide = false;
-                OnItemAfterUsed();
-            }
-
-            itemParts.Clear();
+    private void ClearItemSprites()
+    {
+        foreach (var part in itemParts)
+        {
+            if (part.Renderer != null)
+                part.Renderer.sprite = null;
         }
     }
     #endregion

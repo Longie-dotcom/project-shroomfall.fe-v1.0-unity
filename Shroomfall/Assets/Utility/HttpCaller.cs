@@ -1,4 +1,6 @@
 ﻿using Assets.Network.NetworkException;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -61,7 +63,12 @@ namespace Assets.Utility
             string endpoint,
             TRequest dto)
         {
-            var json = JsonUtility.ToJson(dto);
+            // Use Newtonsoft with CamelCase settings to match ASP.NET Core expectations
+            var settings = new JsonSerializerSettings
+            {
+                ContractResolver = new CamelCasePropertyNamesContractResolver()
+            };
+            var json = JsonConvert.SerializeObject(dto, settings);
 
             using var content =
                 new StringContent(
@@ -70,11 +77,7 @@ namespace Assets.Utility
                     "application/json"
                 );
 
-            var response =
-                await client.PostAsync(
-                    endpoint,
-                    content
-                );
+            var response = await client.PostAsync(endpoint, content);
 
             return await ParseResponse<TResponse>(response);
         }
@@ -85,7 +88,12 @@ namespace Assets.Utility
             string endpoint,
             TRequest dto)
         {
-            var json = JsonUtility.ToJson(dto);
+            // Use Newtonsoft with CamelCase settings here as well
+            var settings = new JsonSerializerSettings
+            {
+                ContractResolver = new CamelCasePropertyNamesContractResolver()
+            };
+            var json = JsonConvert.SerializeObject(dto, settings);
 
             using var content =
                 new StringContent(
@@ -94,11 +102,7 @@ namespace Assets.Utility
                     "application/json"
                 );
 
-            var response =
-                await client.PutAsync(
-                    endpoint,
-                    content
-                );
+            var response = await client.PutAsync(endpoint, content);
 
             return await ParseResponse<TResponse>(response);
         }
@@ -147,7 +151,7 @@ namespace Assets.Utility
             if (string.IsNullOrWhiteSpace(body))
                 return default;
 
-            return JsonUtility.FromJson<TResponse>(body);
+            return JsonConvert.DeserializeObject<TResponse>(body);
         }
         #endregion
     }

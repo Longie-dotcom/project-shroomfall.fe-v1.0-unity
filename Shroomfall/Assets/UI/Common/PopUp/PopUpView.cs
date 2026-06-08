@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.Utility;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,8 +14,7 @@ public class PopUpView : MonoBehaviour
     [SerializeField] private Image icon;
 
     [Header("Buttons")]
-    [SerializeField] private Button okButton;
-    [SerializeField] private Button cancelButton;
+    [SerializeField] private TextButton okButton;
 
     [Header("TextField")]
     [SerializeField] private TMP_Text text;
@@ -22,7 +22,6 @@ public class PopUpView : MonoBehaviour
 
     #region Properties
     public event Action OnOkClicked;
-    public event Action OnCancelClicked;
     #endregion
 
     #region Methods
@@ -30,7 +29,6 @@ public class PopUpView : MonoBehaviour
     {
         // Buttons
         okButton.onClick.AddListener(() => OnOkClicked?.Invoke());
-        cancelButton.onClick.AddListener(() => OnCancelClicked?.Invoke());
     }
 
     void Start()
@@ -47,21 +45,16 @@ public class PopUpView : MonoBehaviour
     {
         gameObject.SetActive(true);
         icon.sprite = informationIcon;
-        cancelButton.gameObject.SetActive(false);
+
+        RefreshLocalizedText();
     }
 
     public void ShowError()
     {
         gameObject.SetActive(true);
         icon.sprite = errorIcon;
-        cancelButton.gameObject.SetActive(false);
-    }
 
-    public void ShowQuestion()
-    {
-        gameObject.SetActive(true);
-        icon.sprite = questionIcon;
-        cancelButton.gameObject.SetActive(true);
+        RefreshLocalizedText();
     }
 
     public void Hide()
@@ -72,6 +65,11 @@ public class PopUpView : MonoBehaviour
     public void SetMessage(string message)
     {
         text.text = message;
+    }
+
+    private void RefreshLocalizedText()
+    {
+        okButton.SetText(UILocalizationTable.Get("popup.btn-ok"));
     }
     #endregion
 }

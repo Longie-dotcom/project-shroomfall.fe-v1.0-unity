@@ -12,11 +12,12 @@ namespace Assets.Service
     {
         #region Attributes
         private readonly ConsoleState consoleState;
+        
+        public IConsoleNetworkCommand consoleNetworkCommand;
         #endregion
 
         #region Properties
         public bool IsInitialized { get; private set; } = false;
-        public IConsoleNetworkCommand ConsoleNetworkCommand { get; private set; }
         public IConsoleState ConsoleState { get { return consoleState; } }
         #endregion
 
@@ -37,27 +38,30 @@ namespace Assets.Service
             return Task.CompletedTask;
         }
 
-        public void BindNetworkCommand(IConsoleNetworkCommand command)
+        public void BindNetworkCommand(
+            IConsoleNetworkCommand command)
         {
-            ConsoleNetworkCommand = command;
+            consoleNetworkCommand = command;
         }
 
         #region Senders
-        public async Task PlayerChat(string message)
+        public async Task PlayerChat(
+            string message)
         {
             if (!ServiceLocator.Get<PlayerService>().PlayerState.HasJoined)
                 return;
 
             var dto = new ChatDTO()
             {
-                Content = message
+                //Content = message
             };
-            await ConsoleNetworkCommand.Chat(dto);
+            await consoleNetworkCommand.Chat(dto);
         }
         #endregion
 
         #region Receivers
-        public void OnPlayerChatted(MessageChattedDTO dto)
+        public void OnPlayerChatted(
+            MessageChattedDTO dto)
         {
             CoroutineRunner.Instance.Schedule(() =>
             {
@@ -67,7 +71,8 @@ namespace Assets.Service
             });
         }
 
-        public void OnPlayerEntityChatted(MessageChattedDTO dto)
+        public void OnPlayerEntityChatted(
+            MessageChattedDTO dto)
         {
             CoroutineRunner.Instance.Schedule(() =>
             {

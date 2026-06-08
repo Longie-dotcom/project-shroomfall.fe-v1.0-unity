@@ -19,8 +19,6 @@ namespace Assets.Network.Handler
         public string Group { get; private set; }
         #endregion
 
-        public EntityNetworkHandler() { }
-
         #region Methods
         public void BindService(
             EntityService service, 
@@ -42,10 +40,10 @@ namespace Assets.Network.Handler
             entityService.OnEntityRemoved(id);
         }
 
-        public void OnEntityMoved(
-            EntityMovedDTO dto)
+        public void OnEntityActed(
+            EntityActedDTO dto)
         {
-            entityService.OnEntityMoved(dto);
+            entityService.OnEntityActed(dto);
         }
 
         public void OnPlayerAppearanceChanged(

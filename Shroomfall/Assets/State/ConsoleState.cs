@@ -12,10 +12,7 @@ namespace Assets.State
         public event Action<string> OnReceivedChat;
         #endregion
 
-        public ConsoleState()
-        {
-
-        }
+        public ConsoleState() { }
 
         #region Methods
         public void OnPlayerChatted(

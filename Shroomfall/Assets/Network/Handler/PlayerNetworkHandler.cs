@@ -22,10 +22,10 @@ namespace Assets.Network.Handler
         public string Group { get; private set; }
         #endregion
 
-        public PlayerNetworkHandler() { }
-
         #region Methods
-        public void BindService(PlayerService service, NetworkService network)
+        public void BindService(
+            PlayerService service,
+            NetworkService network)
         {
             playerService = service;
             sender.BindNetwork(network);

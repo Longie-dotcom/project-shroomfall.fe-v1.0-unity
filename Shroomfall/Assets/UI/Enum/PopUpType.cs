@@ -4,6 +4,5 @@
     {
         Information,
         Error,
-        Question
     }
 }

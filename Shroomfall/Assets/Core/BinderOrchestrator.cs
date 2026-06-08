@@ -48,8 +48,6 @@ public class BinderOrchestrator : MonoBehaviour
         yield return new WaitUntil(() =>
             ServiceLocator.IsRegistered<GameService>() &&
             ServiceLocator.Get<GameService>().IsInitialized);
-
-        gameService = ServiceLocator.Get<GameService>();
     }
 
     private void OnDestroy()
@@ -97,8 +95,25 @@ public class BinderOrchestrator : MonoBehaviour
         // Loading done
         Hide();
 
-        // Notify
-        gameService.NotifySceneReady();
+        // Dynamically fetch the service to ensure no execution timing race condition loops
+        if (gameService == null)
+        {
+            if (ServiceLocator.IsRegistered<GameService>())
+            {
+                gameService = ServiceLocator.Get<GameService>();
+            }
+        }
+
+        // Notify safely
+        if (gameService != null)
+        {
+            gameService.NotifySceneReady();
+        }
+        else
+        {
+            // Absolute emergency fallback: If the service locator isn't ready, find it or log a loud warning
+            Debug.LogError("[BinderOrchestrator] Cannot notify scene ready because GameService is completely missing from ServiceLocator!");
+        }
     }
     #endregion
 

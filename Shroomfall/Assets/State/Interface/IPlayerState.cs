@@ -6,11 +6,13 @@ namespace Assets.State.Interface
     public interface IPlayerState
     {
         bool HasJoined { get; }
-        PlayerRuntimeDTO PlayerRuntime { get; }
+        string SelectedInventoryItemID { get; set; }
 
-        event Action OnPlayerDataReady;
-        event Action OnPlayerDataUnloaded;
+        string PlayerInstanceID { get; }
+        PlayerRuntimeDTO Runtime { get; }
+
         event Action OnPlayerLogout;
         event Action OnPlayerForcedLogout;
+        event Action OnInventoryChanged;
     }
 }

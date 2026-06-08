@@ -33,10 +33,10 @@ public class HSVCollector : MonoBehaviour
     {
         suppressEvents = true;
 
-        var (h, s, v) = ColorHelper.ColorToHSV(color);
-        H.SetValue(h);
-        S.SetValue(s);
-        V.SetValue(v);
+        var dto = ColorHelper.ToHSV(color);
+        H.SetValue(dto.H);
+        S.SetValue(dto.S);
+        V.SetValue(dto.V);
 
         UpdateGradientsOnly();
 

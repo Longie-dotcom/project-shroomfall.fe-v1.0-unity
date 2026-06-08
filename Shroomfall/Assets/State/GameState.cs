@@ -24,15 +24,17 @@ namespace Assets.State
         public GameState() { }
 
         #region Methods
-        public void RequestNewScene(GamePhase target)
+        public bool RequestNewScene(
+            GamePhase target)
         {
             if (Phase == target || IsLoading)
-                return;
+                return false;
 
             PendingPhase = target;
             IsLoading = true;
 
             OnRequestedNewScene?.Invoke(this);
+            return true;
         }
 
         public void NotifySceneReady()
@@ -58,7 +60,8 @@ namespace Assets.State
             OnChangedPhase?.Invoke(this);
         }
 
-        public void PushPhase(GamePhase overlay)
+        public void PushPhase(
+            GamePhase overlay)
         {
             if (IsLoading)
             {

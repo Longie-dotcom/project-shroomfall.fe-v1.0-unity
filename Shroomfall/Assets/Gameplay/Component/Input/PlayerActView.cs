@@ -1,5 +1,5 @@
-using Assets.Data.Enum;
 using Assets.State.Interface;
+using Contract.Enum.EntityDomain;
 using System;
 using TMPro;
 using UnityEngine;
@@ -15,57 +15,60 @@ public class PlayerActView : MonoBehaviour
     
     private Vector2 lastSentDir = Vector2.zero;
     private bool lastWasMoving = false;
+    private EntityDirection currentDirection = EntityDirection.DOWN;
     #endregion
 
     #region Properties
-    public event Action<Vector2, EntityAction> OnUpdateVisualAction;
-    public event Action OnSendActionToServer;
+    // Local Visual Prediction (Zero-latency responsiveness)
+    public event Action<EntityDirection, EntityAction> OnUpdatePredictedVisual;
+
+    // HIGH-FREQUENCY ROUTE: Handled by your WebSocket/Real-time Movement System
+    public event Action<Vector2> OnMoved;
+
+    // LOW-FREQUENCY ROUTE: Handled by your Inventory/Combat System via HTTP
+    public event Action OnItemUsed;
     #endregion
 
     #region Methods
-    void Awake()
-    {
-
-    }
-
-    void Start()
-    {
-
-    }
-
     void Update()
     {
         if (IsTyping())
             return;
 
+        // 1. Gather Raw Input States
         Vector2 dir = new Vector2(
             Input.GetAxisRaw("Horizontal"),
             Input.GetAxisRaw("Vertical")
         ).normalized;
 
-        bool isAttack = Input.GetMouseButtonDown(0);
+        bool isClicked = Input.GetMouseButtonDown(0);
         bool isMoving = dir != Vector2.zero;
 
-        // =========================
-        // ATTACK (one-shot)
-        // =========================
-        if (isAttack)
+        if (isMoving)
         {
-            // Visual prediction: attack, no movement
-            OnUpdateVisualAction?.Invoke(Vector2.zero, EntityAction.ATTACK);
+            currentDirection = Vector2ToDirection(dir, currentDirection);
+        }
 
-            // Send once
-            OnSendActionToServer?.Invoke();
+        // ========================================================
+        // 2. RELIABLE TRANSACTION CHANNEL (HTTP / Click Actions)
+        // ========================================================
+        if (isClicked)
+        {
+            // Instantly predict visual swing locally for a snappy game feel
+            // OnUpdatePredictedVisual?.Invoke(currentDirection, EntityAction.SWING_SWORD); // LATER ON IF YOU CAN PASS THE ENTITY ACTION
+
+            // Notify listeners (Inventory/Combat Manager handles the HTTP request payload)
+            OnItemUsed?.Invoke();
             return;
         }
 
-        // =========================
-        // MOVE / IDLE
-        // =========================
+        // ========================================================
+        // 3. HIGH-FREQUENCY UNRELIABLE CHANNEL (WebSockets / Movement)
+        // ========================================================
         EntityAction action = isMoving ? EntityAction.RUN : EntityAction.IDLE;
 
-        // Always predict locally
-        OnUpdateVisualAction?.Invoke(dir, action);
+        // Drive local animation loops
+        OnUpdatePredictedVisual?.Invoke(currentDirection, action);
 
         moveSendTimer += Time.deltaTime;
 
@@ -74,7 +77,7 @@ public class PlayerActView : MonoBehaviour
             Vector2.SqrMagnitude(dir - lastSentDir) > DIR_EPSILON * DIR_EPSILON;
 
         bool stateChanged =
-            isMoving != lastWasMoving; // RUN <-> IDLE
+            isMoving != lastWasMoving;
 
         bool shouldSend =
             stateChanged ||
@@ -86,7 +89,8 @@ public class PlayerActView : MonoBehaviour
             lastSentDir = dir;
             lastWasMoving = isMoving;
 
-            OnSendActionToServer?.Invoke();
+            // Fire the movement update across the high-frequency network bridge
+            OnMoved?.Invoke(dir);
         }
     }
 
@@ -95,16 +99,27 @@ public class PlayerActView : MonoBehaviour
         moveSendRate = settings.MoveSendRate;
     }
 
+    #region Helpers
+    private EntityDirection Vector2ToDirection(Vector2 moveVector, EntityDirection fallback)
+    {
+        if (moveVector == Vector2.zero) return fallback;
+
+        if (Mathf.Abs(moveVector.y) >= Mathf.Abs(moveVector.x))
+        {
+            return moveVector.y > 0 ? EntityDirection.UP : EntityDirection.DOWN;
+        }
+        else
+        {
+            return moveVector.x > 0 ? EntityDirection.RIGHT : EntityDirection.LEFT;
+        }
+    }
+
     private bool IsTyping()
     {
-        if (EventSystem.current == null)
-            return false;
-
+        if (EventSystem.current == null) return false;
         var selected = EventSystem.current.currentSelectedGameObject;
-        if (selected == null)
-            return false;
-
-        return selected.GetComponent<TMP_InputField>() != null;
+        return selected != null && selected.GetComponent<TMP_InputField>() != null;
     }
+    #endregion
     #endregion
 }

@@ -1,5 +1,4 @@
 ﻿using Assets.Gameplay.Entity;
-using Assets.Gameplay.Player;
 using Assets.Service;
 using Assets.Utility;
 using System.Collections;
@@ -18,15 +17,16 @@ public class EntityBinder : ComponentBinder
     [SerializeField] private EntityPartCatalog skinCatalog;
     [SerializeField] private EntityPartCatalog itemCatalog;
 
-    [SerializeField]
-    private PlayerView playerView;
-    private PlayerPresenter playerPresenter;
+    [SerializeField] private PlayerLocalView playerLocalPrefab;
+    [SerializeField] private PlayerView playerPrefab;
+    [SerializeField] private CreatureView creaturePrefab;
+    [SerializeField] private EntityView entityPrefab;
 
-    private EntityView entityView;
+
     private EntityPresenter entityPresenter;
 
     private EntityService entityService;
-    private SettingService settingService;
+    private PlayerService playerService;
     #endregion
 
     #region Properties
@@ -45,34 +45,28 @@ public class EntityBinder : ComponentBinder
             entityService = entity;
         });
 
-        yield return BindWhenReady<SettingService>(setting =>
+        yield return BindWhenReady<PlayerService>(player =>
         {
-            settingService = setting;
+            playerService = player;
         });
 
         // Resolve dependencies
-        entityPlayerPresenter = new PlayerEntityPresenter(
+        entityPresenter = new EntityPresenter(
             entityService,
-            settingService,
-            entityPlayerView,
-            hairCatalog,
-            glassesCatalog,
-            shirtCatalog,
-            pantCatalog,
-            shoeCatalog,
-            eyesCatalog,
-            skinCatalog,
-            itemCatalog);
+            playerService,
+            playerLocalPrefab,
+            playerPrefab,
+            creaturePrefab,
+            entityPrefab);
 
         GameLogger.Info(
             Channel.System,
-            "Player Entity components bound successfully");
+            "Entity components bound successfully");
     }
 
     private void OnDestroy()
     {
-        entityPlayerPresenter?.Dispose();
+        entityPresenter?.Dispose();
     }
-
     #endregion
 }

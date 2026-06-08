@@ -1,9 +1,12 @@
 ﻿using Assets.Core;
+using Assets.LocalStorage;
 using Assets.Network;
 using Assets.Service.Enum;
 using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
+using Assets.Utility;
+using System;
 using System.Threading.Tasks;
 
 namespace Assets.Service
@@ -12,6 +15,13 @@ namespace Assets.Service
     {
         #region Attributes
         private readonly GameState gameState;
+
+        private UIService uiService;
+        private PlayerService playerService;
+        private AuthService authService;
+        private NetworkService networkService;
+        private EntityService entityService;
+        private DefinitionService definitionService;
         #endregion
 
         #region Properties
@@ -25,23 +35,47 @@ namespace Assets.Service
         }
 
         #region Methods
-        public Task InitializeAsync()
+        public async Task InitializeAsync()
         {
-            var playerService = ServiceLocator.Get<PlayerService>();
-            playerService.PlayerState.OnPlayerDataReady += PlayerReady;
+            // Resolve dependecies
+            uiService = ServiceLocator.Get<UIService>();
+            playerService = ServiceLocator.Get<PlayerService>();
+            authService = ServiceLocator.Get<AuthService>();
+            networkService = ServiceLocator.Get<NetworkService>();
+            entityService = ServiceLocator.Get<EntityService>();
+            definitionService = ServiceLocator.Get<DefinitionService>();
 
-            var uiService = ServiceLocator.Get<UIService>();
             GameState.OnChangedPhase += uiService.ApplyGameState;
+            networkService.OnDisconnected += async () =>
+            {
+                var cached = SecureStorage.Load();
+
+                if (cached == null || string.IsNullOrWhiteSpace(cached.RefreshToken))
+                {
+                    GameLogger.Warning(Channel.Service, "Network was disconnected, no token found in storage, session invalidating executed");
+                    await InvalidateSession();
+                    return;
+                }
+
+                // Pass the full 'cached' variable here as well
+                var success = await authService.Refresh(cached);
+                if (!success)
+                {
+                    GameLogger.Warning(Channel.Service, "Network was disconnected, token refreshing was failed, session invalidating executed");
+                    await InvalidateSession();
+                    return;
+                }
+
+                // Re-establish
+                GameLogger.Warning(Channel.Service, "Network was disconnected, token refreshing was success, retry reconnecting");
+                await HandleConnectionEstablish(authService.AuthState.Token);
+            };
 
             IsInitialized = true;
-            return Task.CompletedTask;
         }
 
         public Task ShutdownAsync()
         {
-            var playerService = ServiceLocator.Get<PlayerService>();
-            playerService.PlayerState.OnPlayerDataReady -= PlayerReady;
-
             var uiService = ServiceLocator.Get<UIService>();
             GameState.OnChangedPhase -= uiService.ApplyGameState;
 
@@ -54,9 +88,9 @@ namespace Assets.Service
         }
 
         public void PushPhase(
-            GamePhase overlay)
+            GamePhase gamePhase)
         {
-            gameState.PushPhase(overlay);
+            gameState.PushPhase(gamePhase);
         }
 
         public void PopPhase()
@@ -65,24 +99,57 @@ namespace Assets.Service
         }
 
         #region App Life-cycle
-        public void StartGame()
+        public async Task StartApplication()
         {
-            gameState.RequestNewScene(GamePhase.Menu);
+            var cached = SecureStorage.Load();
+
+            if (cached == null || string.IsNullOrWhiteSpace(cached.AccessToken))
+            {
+                GameLogger.Warning(Channel.Service, "No token found in storage, redirect to main menu");
+                gameState.RequestNewScene(GamePhase.MainMenu);
+                return;
+            }
+
+            // Pass the entire cache object so the handler can read both tokens
+            var success = await authService.Refresh(cached);
+            if (!success)
+            {
+                GameLogger.Warning(Channel.Service, "Token refreshing was failed, session invalidating executed");
+                await InvalidateSession();
+                return;
+            }
+
+            await ExecuteAuthPipeline(async () =>
+            {
+                await HandleConnectionEstablish(authService.AuthState.Token);
+            });
+        }
+
+        public async Task QuitGame()
+        {
+            GameLogger.Warning(Channel.Service, "Quitting game...");
+
+            await ServiceLocator.ShutdownAll();
+
+            #if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+            #else
+                Application.Quit();
+            #endif
         }
         #endregion
 
         #region Player Life-cycle
         public async Task PlayerSignIn(
-            string email, 
+            string email,
             string password)
         {
-            var authService = ServiceLocator.Get<AuthService>();
+            await ExecuteAuthPipeline(async () =>
+            {
+                await authService.Login(email, password);
 
-            // Authenticate player and save token
-            await authService.Login(email, password);
-
-            // Establish session
-            await HandleSessionEstablish(authService.AuthState.Token);
+                await HandleConnectionEstablish(authService.AuthState.Token);
+            });
         }
 
         public async Task PlayerSignUp(
@@ -91,49 +158,78 @@ namespace Assets.Service
             string name,
             string preferredLocale)
         {
-            var authService = ServiceLocator.Get<AuthService>();
+            await ExecuteAuthPipeline(async () =>
+            {
+                await authService.Register(email, password, name, preferredLocale);
 
-            // Create new player account and save token
-            await authService.Register(email, password, name, preferredLocale);
-
-            // Establish session
-            await HandleSessionEstablish(authService.AuthState.Token);
+                await HandleConnectionEstablish(authService.AuthState.Token);
+            });
         }
 
-        public void PlayerReady()
+        public async Task PlayerSteamAuthenticate()
         {
-            gameState.RequestNewScene(GamePhase.InGame);
+            await ExecuteAuthPipeline(async () =>
+            {
+                await authService.SteamAuth();
+
+                await HandleConnectionEstablish(authService.AuthState.Token);
+            });
         }
 
         public async Task PlayerLogout()
         {
-            var networkService = ServiceLocator.Get<NetworkService>();
-            var playerService = ServiceLocator.Get<PlayerService>();
-            var entityService = ServiceLocator.Get<EntityService>();
-
-            // Disconnect network
-            await networkService.ShutdownAsync();
-
-            // Unload data
-            playerService.UnloadPlayerData();
-            entityService.UnloadEntitiesData();
-
-            gameState.RequestNewScene(GamePhase.Menu);
+            await InvalidateSession();
         }
+        #endregion
 
-        private async Task HandleSessionEstablish(
+        private async Task HandleConnectionEstablish(
             string token)
         {
-            var networkService = ServiceLocator.Get<NetworkService>();
-            var playerService = ServiceLocator.Get<PlayerService>();
-
-            // Connect to the game service and start session
             await networkService.ConnectAsync(token);
             await networkService.Session.StartSessionAsync();
 
-            // Request existed session
+            await definitionService.RefreshDefinitions();
         }
-        #endregion
+
+        private async Task ExecuteAuthPipeline(
+            Func<Task> flow)
+        {
+            PushPhase(GamePhase.Loading);
+
+            try
+            {
+                await flow();
+            }
+            finally
+            {
+                PopPhase();
+            }
+
+            gameState.RequestNewScene(GamePhase.InGame);
+        }
+
+        private async Task InvalidateSession(
+            bool goToMainMenu = true)
+        {
+            PushPhase(GamePhase.Loading);
+
+            try
+            {
+                await networkService.ShutdownAsync();
+
+                SecureStorage.Clear();
+
+                playerService.UnloadPlayerData();
+                entityService.UnloadEntitiesData();
+            }
+            finally
+            {
+                PopPhase();
+            }
+
+            if (goToMainMenu)
+                gameState.RequestNewScene(GamePhase.MainMenu);
+        }
         #endregion
     }
 }

@@ -1,7 +1,9 @@
 ﻿using Assets.State.Interface;
 using Contract.DTO.Runtime;
+using Contract.Enum.EntityDomain;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Assets.State
 {
@@ -14,6 +16,7 @@ namespace Assets.State
         #region Properties
         public event Action<EntityRuntimeDTO> OnEntityAdded;
         public event Action<string, EntityRuntimeDTO> OnEntityRemoved;
+        public event Action<string, Vector2, EntityDirection, EntityAction> OnEntityActed;
         #endregion
 
         public EntityState() { }
@@ -32,27 +35,46 @@ namespace Assets.State
             return entities.Values;
         }
 
-        public bool TryGetEntity(string id, out EntityRuntimeDTO entity)
-        {
-            return entities.TryGetValue(id, out entity);
-        }
-
-        public void AddEntity(EntityRuntimeDTO entity)
+        public void AddEntity(
+            EntityRuntimeDTO entity)
         {
             if (entities.ContainsKey(entity.ID)) return;
             entities[entity.ID] = entity;
 
-            // Call MVP to added
             OnEntityAdded?.Invoke(entity);
         }
 
-        public void RemoveEntity(string id)
+        public void RemoveEntity(
+            string id)
         {
             if (!entities.TryGetValue(id, out var entity)) return;
             entities.Remove(id); 
 
-            // Call MVP to remove
             OnEntityRemoved?.Invoke(id, entity);
+        }
+
+        public void UpdateEntityPosition(
+            string id, 
+            Vector2 position, 
+            EntityDirection dir, 
+            EntityAction action)
+        {
+            if (TryGetEntity(id, out var entity))
+            {
+                // Update visual
+                OnEntityActed?.Invoke(id, position, dir, action);
+
+                // Update new position
+                entity.Position.X = position.x;
+                entity.Position.Y = position.y;
+            }
+        }
+
+        private bool TryGetEntity(
+            string id, out
+            EntityRuntimeDTO entity)
+        {
+            return entities.TryGetValue(id, out entity);
         }
         #endregion
     }

@@ -9,7 +9,6 @@ public class PlayerVisualView : EntityVisualView
     [SerializeField] private SpriteRenderer eyeRenderer;
     [SerializeField] private SpriteRenderer shirtRenderer;
     [SerializeField] private SpriteRenderer pantRenderer;
-    [SerializeField] private SpriteRenderer skinRenderer;
     [SerializeField] private SpriteRenderer itemRenderer;
     [SerializeField] private TMP_Text nameText;
     #endregion
@@ -31,7 +30,7 @@ public class PlayerVisualView : EntityVisualView
         
         string name)
     {
-        bodyParts.Clear();
+        ClearBodyParts();
 
         AddBodyPart(hairRenderer, hair);
         AddBodyPart(eyeRenderer, eyes);
@@ -46,17 +45,15 @@ public class PlayerVisualView : EntityVisualView
         nameText.text = name;
     }
 
-    public void HoldItem(EntityPartFrame item)
+    public void HoldItem(
+        EntityPartFrame item)
     {
-        itemParts.Clear();
-        AddItemPart(itemRenderer, item);
-        itemRenderer.enabled = true;
-    }
+        ClearItemParts();
 
-    protected override void OnItemAfterUsed()
-    {
-        if (itemRenderer != null)
-            itemRenderer.enabled = false;
+        if (item != null)
+        {
+            AddItemPart(itemRenderer, item);
+        }
     }
     #endregion
 }

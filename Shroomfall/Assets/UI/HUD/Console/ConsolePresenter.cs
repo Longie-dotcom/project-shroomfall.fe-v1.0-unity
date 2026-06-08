@@ -7,9 +7,9 @@ namespace Assets.UI.HUD.Console
     public class ConsolePresenter : IDisposable
     {
         #region Attributes
-        private UIService uiService;
-        private ConsoleService consoleService;
-        private ConsoleView consoleView;
+        private readonly UIService uiService;
+        private readonly ConsoleService consoleService;
+        private readonly ConsoleView consoleView;
 
         private bool disposed;
         #endregion
@@ -56,7 +56,6 @@ namespace Assets.UI.HUD.Console
             uiService.UIState.OnUIStateChanged += consoleView.HandleUIState;
         }
 
-        #region Buttons
         private void OnSendChatClicked(string message)
         {
             AsyncHelper.Run(async () => 
@@ -64,7 +63,6 @@ namespace Assets.UI.HUD.Console
                 await consoleService.PlayerChat(message); 
             });
         }
-        #endregion
         #endregion
     }
 }

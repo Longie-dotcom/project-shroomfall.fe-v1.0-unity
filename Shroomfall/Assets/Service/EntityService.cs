@@ -5,8 +5,8 @@ using Assets.State;
 using Assets.State.Interface;
 using Contract.DTO.Game;
 using Contract.DTO.Runtime;
-using System;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace Assets.Service
 {
@@ -14,11 +14,13 @@ namespace Assets.Service
     {
         #region Attributes
         private readonly EntityState entityState;
+
+        private IEntityNetworkCommand entityNetworkCommand;
+
         #endregion
 
         #region Properties
         public bool IsInitialized { get; private set; } = false;
-        public IEntityNetworkCommand EntityNetworkCommand { get; private set; }
         public IEntityState EntityState { get { return entityState; } }
         #endregion
 
@@ -39,9 +41,10 @@ namespace Assets.Service
             return Task.CompletedTask;
         }
 
-        public void BindNetworkCommand(IEntityNetworkCommand command)
+        public void BindNetworkCommand(
+            IEntityNetworkCommand command)
         {
-            EntityNetworkCommand = command;
+            entityNetworkCommand = command;
         }
 
         public void UnloadEntitiesData()
@@ -49,6 +52,10 @@ namespace Assets.Service
             entityState.UnloadEntitiesData();
         }
 
+        #region Senders
+        #endregion
+
+        #region Receivers
         public void OnEntityAdded(
             EntityRuntimeDTO dto)
         {
@@ -65,15 +72,15 @@ namespace Assets.Service
             );
         }
 
-        public void OnEntityMoved(
-            EntityMovedDTO dto)
+        public void OnEntityActed(
+            EntityActedDTO dto)
         {
-            CoroutineRunner.Instance.Schedule(() => { 
-                if (entityState.TryGetEntity(dto.EntityInstanceID, out var entity))
-                {
-                    entity.Position.X = dto.X;
-                    entity.Position.Y = dto.Y;
-                }
+            CoroutineRunner.Instance.Schedule(() => {
+                entityState.UpdateEntityPosition(
+                    dto.EntityInstanceID, 
+                    new Vector2(dto.X, dto.Y),
+                    dto.Direction,
+                    dto.Action);
             });
         }
 
@@ -81,12 +88,10 @@ namespace Assets.Service
             PlayerAppearanceChangedDTO dto)
         {
             CoroutineRunner.Instance.Schedule(() => {
-                if (entityState.TryGetEntity(dto.EntityInstanceID, out var entity))
-                {
-                    entity.Appearance = dto.Appearance;
-                }
+                
             });
         }
+        #endregion
         #endregion
     }
 }

@@ -5,10 +5,10 @@ namespace Assets.UI.HUD.Inventory
 {
     public class InventoryItemViewModel
     {
-        public ItemSO Item { get; }
+        public ItemAsset Item { get; }
         public int Quantity { get; }
 
-        public InventoryItemViewModel(ItemSO item, int quantity)
+        public InventoryItemViewModel(ItemAsset item, int quantity)
         {
             Item = item;
             Quantity = quantity;
@@ -22,7 +22,7 @@ namespace Assets.UI.HUD.Inventory
         private readonly InventoryView inventoryView;
 
         private readonly ItemCatalogSO itemCatalog;
-
+        private int[] slotOrder;
         private bool disposed;
         #endregion
 
@@ -49,7 +49,7 @@ namespace Assets.UI.HUD.Inventory
             inventoryView.OnSelectedItemChanged -= OnSelectedItemChanged;
 
             // Outbound
-            playerService.PlayerState.Inventory.OnInventoryChanged -= RefreshView;
+            playerService.PlayerState.OnInventoryChanged -= RefreshView;
         }
 
         private void Bind()
@@ -62,45 +62,60 @@ namespace Assets.UI.HUD.Inventory
             inventoryView.OnSelectedItemChanged += OnSelectedItemChanged;
 
             // Outbound
-            playerService.PlayerState.Inventory.OnInventoryChanged += RefreshView;
+            playerService.PlayerState.OnInventoryChanged += RefreshView;
         }
 
-        private void OnItemDropped(int fromIndex, int toIndex)
+        private void OnItemDropped(
+            int fromIndex,
+            int toIndex)
         {
-            // Invalid drop (item dropped outside valid slots)
             if (fromIndex == toIndex)
-            {
-                RefreshView();
                 return;
-            }
 
-            // Valid drop → swap in state
-            playerService.SwapInventory(fromIndex, toIndex);
+            (slotOrder[fromIndex], slotOrder[toIndex]) =
+            (
+                slotOrder[toIndex],
+                slotOrder[fromIndex]
+            );
+
+            RefreshView();
         }
 
-        private void OnSelectedItemChanged(int index)
+        private void OnSelectedItemChanged(int visualIndex)
         {
-            playerService.SelectInventorySlot(index);
+            var items = playerService.PlayerState.Runtime.Inventory.Items;
+
+            int runtimeIndex = slotOrder[visualIndex];
+
+            var item = items[runtimeIndex];
+
+            playerService.PlayerState.SelectedInventoryItemID = item.ID;
         }
 
         private void RefreshView()
         {
-            var items = playerService.PlayerState.Inventory.Items;
+            var items = playerService.PlayerState.Runtime.Inventory.Items;
 
-            var displayItems = new InventoryItemViewModel[items.Length];
-
-            for (int i = 0; i < items.Length; i++)
+            if (slotOrder == null || slotOrder.Length != items.Count)
             {
-                var id = items[i]?.ItemId;
+                slotOrder = new int[items.Count];
 
-                if (string.IsNullOrEmpty(id)) continue;
+                for (int i = 0; i < items.Count; i++)
+                    slotOrder[i] = i;
+            }
 
-                var quantity = items[i]?.Quantity ?? 0;
+            var displayItems = new InventoryItemViewModel[items.Count];
 
-                // Lookup the actual SO
-                var itemSO = id != null ? itemCatalog.GetById(id) : null;
+            for (int visualIndex = 0; visualIndex < items.Count; visualIndex++)
+            {
+                // Retrive UI item and runtime data item
+                int runtimeIndex = slotOrder[visualIndex];
+                var runtimeItem = items[runtimeIndex];
 
-                displayItems[i] = new InventoryItemViewModel(itemSO, quantity);
+                if (runtimeItem == null) continue;
+                if (!itemCatalog.TryGet(runtimeItem.DefinitionID, out var itemAsset)) continue;
+
+                displayItems[visualIndex] = new InventoryItemViewModel(itemAsset, runtimeItem.Count);
             }
 
             inventoryView.Bind(displayItems);

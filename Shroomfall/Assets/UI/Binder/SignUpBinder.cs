@@ -1,5 +1,5 @@
 ﻿using Assets.Service;
-using Assets.UI.Menu.SignUp;
+using Assets.UI.Screen.SignUp;
 using Assets.Utility;
 using System.Collections;
 using UnityEngine;
@@ -13,12 +13,13 @@ public class SignUpBinder : ComponentBinder
 
     private UIService uiService;
     private GameService gameService;
+    private DefinitionService definitionService;
     #endregion
 
     #region Properties
     public override string StepName
     {
-        get { return "Sign Up UI"; }
+        get { return UILocalizationTable.Get("sign-up-binder.step-name"); }
     }
     #endregion
 
@@ -35,10 +36,16 @@ public class SignUpBinder : ComponentBinder
             gameService = game;
         });
 
+        yield return BindWhenReady<DefinitionService>(definition =>
+        {
+            definitionService = definition;
+        });
+
         // Resolve dependencies
         signUpPresenter = new SignUpPresenter(
             uiService,
             gameService,
+            definitionService,
             signUpView);
 
         GameLogger.Info(

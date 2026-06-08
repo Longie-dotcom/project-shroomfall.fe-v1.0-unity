@@ -10,42 +10,34 @@ namespace Assets.State
         #endregion
 
         #region Properties
-        public bool HasJoined { get; private set; }
-        public PlayerRuntimeDTO PlayerRuntime { get; private set; }
+        public bool HasJoined { get { return string.IsNullOrEmpty(PlayerInstanceID); } }
+        public string SelectedInventoryItemID { get; set; }
 
-        public event Action OnPlayerDataReady;
-        public event Action OnPlayerDataUnloaded;
+        public string PlayerInstanceID { get; private set; }
+        public PlayerRuntimeDTO Runtime { get; private set; }
+
         public event Action OnPlayerLogout;
         public event Action OnPlayerForcedLogout;
+        public event Action OnInventoryChanged;
         #endregion
 
-        public PlayerState()
+        #region Methods
+        public void SetPlayerEntityID(
+            string playerInstanceId)
         {
-            HasJoined = false;
+            PlayerInstanceID = playerInstanceId;
         }
 
-        #region Methods
         public void LoadPlayerData(
             PlayerRuntimeDTO runtime)
         {
-            if (HasJoined) return;
-
-            // Load data
-            PlayerRuntime = runtime;
-
-            // Load scene
-            OnPlayerDataReady?.Invoke();
+            Runtime = runtime;
         }
 
         public void UnloadPlayerData()
         {
-            if (!HasJoined) return;
-
-            // Unload data
-            PlayerRuntime = null;
-
-            // Trigger unloaded
-            OnPlayerDataUnloaded?.Invoke();
+            PlayerInstanceID = null;
+            Runtime = null;
         }
 
         public void Logout()
@@ -58,6 +50,16 @@ namespace Assets.State
         {
             if (!HasJoined) return;
             OnPlayerForcedLogout?.Invoke();
+        }
+
+        public void ItemAdded()
+        {
+
+        }
+
+        public void ItemRemoved()
+        {
+
         }
         #endregion
     }
