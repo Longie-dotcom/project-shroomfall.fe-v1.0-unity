@@ -1,5 +1,5 @@
-﻿using UnityEngine.UI;
-using TMPro;
+﻿using TMPro;
+using UnityEngine.UI;
 
 public class TextButton : Button
 {
@@ -18,7 +18,8 @@ public class TextButton : Button
         label = GetComponentInChildren<TMP_Text>();
     }
 
-    public void SetText(string value)
+    public void SetText(
+        string value)
     {
         if (label == null) return;
         label.text = value;

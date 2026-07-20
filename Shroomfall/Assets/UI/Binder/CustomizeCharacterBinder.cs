@@ -8,11 +8,7 @@ public class CustomizeCharacterBinder : ComponentBinder
 {
     #region Attributes
     [Header("Asset Catalogs")]
-    [SerializeField] private EntityPartCatalog hairCatalog;
-    [SerializeField] private EntityPartCatalog eyesCatalog;
-    [SerializeField] private EntityPartCatalog shirtCatalog;
-    [SerializeField] private EntityPartCatalog pantCatalog;
-    [SerializeField] private EntityPartCatalog skinCatalog;
+    [SerializeField] private EntityCatalogSO skinCatalog;
 
     [SerializeField]
     private CustomizeCharacterView customizeCharacterView;
@@ -32,32 +28,18 @@ public class CustomizeCharacterBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
-
-        yield return BindWhenReady<PlayerService>(player =>
-        {
-            playerService = player;
-        });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
+        yield return BindWhenReady<PlayerService>(player => { playerService = player; });
 
         // Resolve dependencies
         customizeCharacterPresenter = new CustomizeCharacterPresenter(
             uiService,
             playerService,
             customizeCharacterView,
-
-            hairCatalog,
-            eyesCatalog,
-            shirtCatalog,
-            pantCatalog,
             skinCatalog
         );
 
-        GameLogger.Info(
-            Channel.System,
-            "Customize character UI components binded successfully");
+        GameLogger.Info(Channel.System, "HUD: Customize character UI components binded successfully");
     }
 
     private void OnDestroy()

@@ -1,5 +1,5 @@
 ﻿using Assets.State.Interface;
-using Contract.DTO.Design;
+using Contract.DTO.Feature.Design.Response;
 using System;
 
 namespace Assets.State

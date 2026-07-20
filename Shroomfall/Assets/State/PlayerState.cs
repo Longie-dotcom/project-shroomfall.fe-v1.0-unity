@@ -1,5 +1,5 @@
 ﻿using Assets.State.Interface;
-using Contract.DTO.Runtime;
+using Contract.DTO.Runtime.EntityDomain;
 using System;
 
 namespace Assets.State
@@ -10,11 +10,10 @@ namespace Assets.State
         #endregion
 
         #region Properties
-        public bool HasJoined { get { return string.IsNullOrEmpty(PlayerInstanceID); } }
+        public bool HasJoined { get { return Runtime != null; } }
         public string SelectedInventoryItemID { get; set; }
 
-        public string PlayerInstanceID { get; private set; }
-        public PlayerRuntimeDTO Runtime { get; private set; }
+        public EntityInstanceDTO Runtime { get; private set; }
 
         public event Action OnPlayerLogout;
         public event Action OnPlayerForcedLogout;
@@ -22,21 +21,15 @@ namespace Assets.State
         #endregion
 
         #region Methods
-        public void SetPlayerEntityID(
-            string playerInstanceId)
-        {
-            PlayerInstanceID = playerInstanceId;
-        }
-
         public void LoadPlayerData(
-            PlayerRuntimeDTO runtime)
+            EntityInstanceDTO runtime)
         {
             Runtime = runtime;
+            OnInventoryChanged?.Invoke();
         }
 
         public void UnloadPlayerData()
         {
-            PlayerInstanceID = null;
             Runtime = null;
         }
 
@@ -50,16 +43,6 @@ namespace Assets.State
         {
             if (!HasJoined) return;
             OnPlayerForcedLogout?.Invoke();
-        }
-
-        public void ItemAdded()
-        {
-
-        }
-
-        public void ItemRemoved()
-        {
-
         }
         #endregion
     }

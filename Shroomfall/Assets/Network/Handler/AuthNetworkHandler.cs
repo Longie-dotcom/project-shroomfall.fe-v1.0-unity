@@ -4,8 +4,8 @@ using Assets.Network.Interface.Command;
 using Assets.Network.Interface.Receiver;
 using Assets.Service;
 using Assets.Utility;
-using Contract;
-using Contract.DTO.Identity;
+using Contract.DTO.Feature.Identity.Command;
+using Contract.DTO.Feature.Identity.Response;
 
 namespace Assets.Network.Handler
 {
@@ -54,15 +54,13 @@ namespace Assets.Network.Handler
         public async Task<TokenDTO> Register(
             string email,
             string password,
-            string fullName,
-            string preferredLocale)
+            string fullName)
         {
             var dto = new RegisterDTO
             {
                 Email = email,
                 Password = password,
                 Name = fullName,
-                PreferredLocale = !string.IsNullOrEmpty(preferredLocale) ? preferredLocale : Constraint.DEFAULT_LOCALE
             };
 
             var result = await HttpCaller.PostAsync<RegisterDTO, TokenDTO>(
@@ -83,13 +81,14 @@ namespace Assets.Network.Handler
             {
                 SteamTicket = steamTicket,
                 SteamName = SteamHelper.SteamName,
-                PreferredLocale = Constraint.DEFAULT_LOCALE
             };
 
             var result = await HttpCaller.PostAsync<SteamAuthDTO, TokenDTO>(
                 $"{Configuration.IDENTITY_CONTROLLER}steam",
                 dto
             );
+
+            SteamHelper.CancelTicket();
 
             ValidateToken(result);
 

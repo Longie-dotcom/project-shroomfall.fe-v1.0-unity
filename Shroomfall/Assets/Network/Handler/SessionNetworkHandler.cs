@@ -2,7 +2,8 @@
 using Assets.Network.Interface.Receiver;
 using Assets.Service;
 using Assets.Utility;
-using Contract.DTO.Connection;
+using Contract.DTO.Feature.Connection.Command;
+using Contract.DTO.Feature.Connection.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Network.Handler
@@ -37,12 +38,10 @@ namespace Assets.Network.Handler
         }
 
         public async Task<ExistedSessionEntryDTO> CreateSession(
-            string playerDefinitionId,
             string roomDefinitionId)
         {
             var dto = new CreateSessionDTO
             {
-                PlayerDefinitionID = playerDefinitionId,
                 RoomDefinitionID = roomDefinitionId
             };
 

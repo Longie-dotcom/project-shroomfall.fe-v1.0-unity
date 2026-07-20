@@ -20,31 +20,25 @@ namespace Assets.Utility
 {
     public static class ColorHelper
     {
+        #region Attributes
+        #endregion
+
+        #region Properties
+        #endregion
+
+        #region Methods
         public static HSVDTO ToHSV(
             Color color)
         {
-            Color.RGBToHSV(
-                color,
-                out float h,
-                out float s,
-                out float v);
-
-            return new HSVDTO
-            {
-                H = h,
-                S = s,
-                V = v
-            };
+            Color.RGBToHSV(color, out float h, out float s, out float v);
+            return new HSVDTO { H = h, S = s, V = v };
         }
 
         public static Color ToColor(
             HSVDTO hsv)
         {
-            return Color.HSVToRGB(
-                hsv.H,
-                hsv.S,
-                hsv.V
-            );
+            return Color.HSVToRGB(hsv.H, hsv.S, hsv.V);
         }
+        #endregion
     }
 }

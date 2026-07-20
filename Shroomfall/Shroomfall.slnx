@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="com.rlabrecque.steamworks.net.csproj" />
   <Project Path="com.rlabrecque.steamworks.net.editor.csproj" />

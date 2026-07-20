@@ -16,6 +16,7 @@ public class BinderOrchestrator : MonoBehaviour
     [SerializeField] private Image progressBar;
 
     private ComponentBinder[] currentBinders;
+    private bool isBinding = false;
     #endregion
 
     #region Properties
@@ -25,7 +26,6 @@ public class BinderOrchestrator : MonoBehaviour
     #region Methods
     private void Awake()
     {
-        // Singleton pattern
         if (Instance == null)
         {
             Instance = this;
@@ -44,10 +44,7 @@ public class BinderOrchestrator : MonoBehaviour
 
     private IEnumerator Start()
     {
-        // Wait for SceneService
-        yield return new WaitUntil(() =>
-            ServiceLocator.IsRegistered<GameService>() &&
-            ServiceLocator.Get<GameService>().IsInitialized);
+        yield return EnsureGameServiceReady();
     }
 
     private void OnDestroy()
@@ -55,25 +52,24 @@ public class BinderOrchestrator : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    /// <summary>
-    /// Called whenever a new scene is fully loaded
-    /// </summary>
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(
+        Scene scene, 
+        LoadSceneMode mode)
     {
-        StartLoading();
-    }
+        if (isBinding)
+            return;
 
-    /// <summary>
-    /// Show loading screen and start binding all binders in the scene.
-    /// </summary>
-    public void StartLoading()
-    {
         Show();
         StartCoroutine(BindAllBinders());
     }
 
     private IEnumerator BindAllBinders()
     {
+        isBinding = true;
+
+        // Wait exactly 1.5 seconds for Unity to stabilize
+        yield return new WaitForSeconds(1.5f);
+
         // Find all binders in the current scene
         currentBinders = FindObjectsByType<ComponentBinder>(FindObjectsSortMode.None);
 
@@ -83,61 +79,47 @@ public class BinderOrchestrator : MonoBehaviour
         foreach (var binder in currentBinders)
         {
             // Show the step name
-            SetStep(binder.StepName);
+            stepText.text = binder.StepName;
 
             // Wait for the binder to finish binding its services
             yield return binder.BindAllServices();
 
             completed++;
-            SetProgress((float)completed / total);
+            progressBar.fillAmount = Mathf.Clamp01((float)completed / total);
         }
 
         // Loading done
         Hide();
 
-        // Dynamically fetch the service to ensure no execution timing race condition loops
+        yield return EnsureGameServiceReady();
+
+        gameService.NotifySceneReady();
+
+        isBinding = false;
+    }
+
+    private IEnumerator EnsureGameServiceReady()
+    {
         if (gameService == null)
         {
-            if (ServiceLocator.IsRegistered<GameService>())
-            {
-                gameService = ServiceLocator.Get<GameService>();
-            }
-        }
+            yield return new WaitUntil(() =>
+                ServiceLocator.IsRegistered<GameService>() &&
+                ServiceLocator.Get<GameService>().IsInitialized);
 
-        // Notify safely
-        if (gameService != null)
-        {
-            gameService.NotifySceneReady();
-        }
-        else
-        {
-            // Absolute emergency fallback: If the service locator isn't ready, find it or log a loud warning
-            Debug.LogError("[BinderOrchestrator] Cannot notify scene ready because GameService is completely missing from ServiceLocator!");
+            gameService = ServiceLocator.Get<GameService>();
         }
     }
-    #endregion
 
-    #region UI
-    public void Show()
+    private void Show()
     {
         canvasGroup.alpha = 1;
         canvasGroup.blocksRaycasts = true;
     }
 
-    public void Hide()
+    private void Hide()
     {
         canvasGroup.alpha = 0;
         canvasGroup.blocksRaycasts = false;
-    }
-
-    public void SetStep(string step)
-    {
-        stepText.text = step;
-    }
-
-    public void SetProgress(float progress)
-    {
-        progressBar.fillAmount = Mathf.Clamp01(progress);
     }
     #endregion
 }

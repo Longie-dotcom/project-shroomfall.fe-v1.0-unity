@@ -17,11 +17,12 @@ namespace Assets.State
         public bool ShowSignIn { get; private set; }
         public bool ShowSignUp { get; private set; }
         public bool ShowHUD { get; private set; }
-        public bool ShowLoading { get; private set; }
         public CursorType CurrentCursor { get; private set; }
 
         public event Action<UIState> OnUIStateChanged;
-        public event Action<(PopUpType type, string message)> OnPopUpRequested;
+        public event Action<(ToastType type, string message)> OnToastRequested;
+        public event Action<bool> OnLoadingChanged;
+        public event Action<bool> OnGlobalInteractableChanged;
         public event Action<CursorType> OnCursorChanged;
         #endregion
 
@@ -31,13 +32,6 @@ namespace Assets.State
         }
 
         #region Methods
-        public void ShowPopUp(
-            PopUpType type, 
-            string message)
-        {
-            OnPopUpRequested?.Invoke((type, message));
-        }
-
         public void ApplyGameState(
             IGameState game)
         {
@@ -47,9 +41,26 @@ namespace Assets.State
             ShowSignIn = game.Phase == GamePhase.SignIn;
             ShowSignUp = game.Phase == GamePhase.SignUp;
             ShowHUD = game.Phase == GamePhase.InGame;
-            ShowLoading = game.Phase == GamePhase.Loading;
-
             OnUIStateChanged?.Invoke(this);
+        }
+
+        public void ShowToast(
+            ToastType type,
+            string message)
+        {
+            OnToastRequested?.Invoke((type, message));
+        }
+
+        public void ShowLoading(
+            bool isShown)
+        {
+            OnLoadingChanged?.Invoke(isShown);
+        }
+
+        public void SetGlobalInteractable(
+            bool interactable)
+        {
+            OnGlobalInteractableChanged?.Invoke(interactable);
         }
 
         public void SetCursor(

@@ -3,8 +3,11 @@ using Assets.Network.Interface.Receiver;
 using Assets.Service;
 using Assets.Utility;
 using Contract;
-using Contract.DTO.Connection;
-using Contract.DTO.Game;
+using Contract.DTO.Feature.Connection.Response;
+using Contract.DTO.Feature.Game.Command;
+using Contract.DTO.Feature.Game.Response;
+using Contract.DTO.Runtime.EntityDomain.Component;
+using Contract.DTO.Runtime.WorldDomain;
 using System.Threading.Tasks;
 
 namespace Assets.Network.Handler
@@ -47,13 +50,47 @@ namespace Assets.Network.Handler
             );
         }
 
-        public Task<RoomSnapshotDTO> TouchEntity(
-            string entityInstanceId)
+        public Task<SaveGameDTO> BackHome()
         {
-            return HttpCaller.PostAsync<object, RoomSnapshotDTO>(
-                $"{Configuration.GAME_CONTROLLER}topology/entity/{entityInstanceId}/travel",
+            return HttpCaller.PostAsync<object, SaveGameDTO>(
+                $"{Configuration.GAME_CONTROLLER}back-home",
                 new { }
             );
+        }
+
+        public Task<SaveGameDTO> EnterHub(
+            string hubRoomSpatialId)
+        {
+            return HttpCaller.PostAsync<object, SaveGameDTO>(
+                $"{Configuration.GAME_CONTROLLER}enter-hub/{hubRoomSpatialId}",
+                new { }
+            );
+        }
+
+        public Task UseItem(
+            UseItemDTO dto)
+        {
+            return HttpCaller.PostAsync<UseItemDTO, VoidResponse>(
+                $"{Configuration.GAME_CONTROLLER}use-item",
+                dto
+            );
+        }
+
+        public void OnPlayerCharacteristicSync(
+            CharacteristicInstanceDTO dto)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void OnInventoryItemChanged(
+            InventoryItemChangedDTO dto)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void OnInventoryCleared()
+        {
+            throw new System.NotImplementedException();
         }
         #endregion
     }

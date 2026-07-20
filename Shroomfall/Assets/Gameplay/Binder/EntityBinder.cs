@@ -7,22 +7,12 @@ using UnityEngine;
 public class EntityBinder : ComponentBinder
 {
     #region Attributes
-    [Header("Player Entity Appearance Catalogs")]
-    [SerializeField] private EntityPartCatalog hairCatalog;
-    [SerializeField] private EntityPartCatalog glassesCatalog;
-    [SerializeField] private EntityPartCatalog shirtCatalog;
-    [SerializeField] private EntityPartCatalog pantCatalog;
-    [SerializeField] private EntityPartCatalog shoeCatalog;
-    [SerializeField] private EntityPartCatalog eyesCatalog;
-    [SerializeField] private EntityPartCatalog skinCatalog;
-    [SerializeField] private EntityPartCatalog itemCatalog;
+    [Header("Asset Catalogs")]
+    [SerializeField] private EntityCatalogSO skinCatalog;
+    [SerializeField] private EntityCatalogSO itemCatalog;
 
-    [SerializeField] private PlayerLocalView playerLocalPrefab;
-    [SerializeField] private PlayerView playerPrefab;
-    [SerializeField] private CreatureView creaturePrefab;
+    [SerializeField] private LocalView localView;
     [SerializeField] private EntityView entityPrefab;
-
-
     private EntityPresenter entityPresenter;
 
     private EntityService entityService;
@@ -54,9 +44,9 @@ public class EntityBinder : ComponentBinder
         entityPresenter = new EntityPresenter(
             entityService,
             playerService,
-            playerLocalPrefab,
-            playerPrefab,
-            creaturePrefab,
+            skinCatalog, 
+            itemCatalog,
+            localView,
             entityPrefab);
 
         GameLogger.Info(

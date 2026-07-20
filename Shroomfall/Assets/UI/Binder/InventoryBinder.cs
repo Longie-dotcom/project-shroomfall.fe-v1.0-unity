@@ -27,10 +27,7 @@ public class InventoryBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<PlayerService>(player =>
-        {
-            playerService = player;
-        });
+        yield return BindWhenReady<PlayerService>(player => { playerService = player; });
 
         // Resolve dependencies
         inventoryPresenter = new InventoryPresenter(
@@ -38,9 +35,7 @@ public class InventoryBinder : ComponentBinder
             inventoryView,
             itemCatalogSO);
 
-        GameLogger.Info(
-            Channel.System,
-            "HUD: Inventory UI components binded successfully");
+        GameLogger.Info(Channel.System, "HUD: Inventory UI components binded successfully");
     }
 
     private void OnDestroy()

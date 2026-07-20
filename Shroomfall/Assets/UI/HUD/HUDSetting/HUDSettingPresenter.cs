@@ -36,8 +36,6 @@ namespace Assets.UI.HUD.HUDSetting
             settingView.OnSmallScreenClicked -= OnSmallScreenClicked;
             settingView.OnMediumScreenClicked -= OnMediumScreenClicked;
             settingView.OnFullScreenClicked -= OnFullScreenClicked;
-
-            // Outbound
         }
 
         private void Bind()
@@ -49,8 +47,6 @@ namespace Assets.UI.HUD.HUDSetting
             settingView.OnSmallScreenClicked += OnSmallScreenClicked;
             settingView.OnMediumScreenClicked += OnMediumScreenClicked;
             settingView.OnFullScreenClicked += OnFullScreenClicked;
-
-            // Outbound
         }
 
         private void OnSmallScreenClicked()

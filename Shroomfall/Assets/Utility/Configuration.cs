@@ -2,8 +2,8 @@
 {
     public static class Configuration
     {
-        public const string BASE_URL = "http://207.148.72.68:5000/";
-        public const string HUB_URL = "http://207.148.72.68:5000/hubs/game";
+        public const string BASE_URL = "https://gamems-apirailwayinternal-production.up.railway.app/";
+        public const string HUB_URL = "https://gamems-apirailwayinternal-production.up.railway.app/hubs/game";
         public const string CONNECT_CONTROLLER = "api/Connect/";
         public const string DESIGN_CONTROLLER = "api/Design/";
         public const string GAME_CONTROLLER = "api/Game/";

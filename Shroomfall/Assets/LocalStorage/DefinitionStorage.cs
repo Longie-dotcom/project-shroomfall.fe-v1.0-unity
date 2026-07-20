@@ -1,5 +1,5 @@
 ﻿using Assets.Utility;
-using Contract.DTO.Design;
+using Contract.DTO.Feature.Design.Response;
 using Newtonsoft.Json;
 using System.IO;
 using UnityEngine;
@@ -9,46 +9,50 @@ namespace Assets.LocalStorage
     public static class DefinitionStorage
     {
         #region Attributes
+        private static string path;
         #endregion
 
         #region Properties
         #endregion
 
         #region Methods
-        public static void Save(DefinitionSnapshotDTO snapshot)
+        public static void Initialize()
+        {
+            path = Path.Combine(
+                Application.persistentDataPath,
+                Configuration.SECURE_FILE_NAME);
+        }
+
+        public static void Save(
+            DefinitionSnapshotDTO snapshot)
         {
             var json = JsonConvert.SerializeObject(snapshot, Formatting.Indented);
 
-            File.WriteAllText(GetPath(), json);
+            File.WriteAllText(path, json);
 
-            GameLogger.Info(Channel.Service, $"[DefinitionStorage] Saved → {GetPath()}");
+            GameLogger.Info(Channel.Service, $"[{nameof(DefinitionStorage)}] Saved to {path}");
         }
 
         public static DefinitionSnapshotDTO Load()
         {
-            if (!File.Exists(GetPath()))
+            if (!File.Exists(path))
                 return null;
 
-            var json = File.ReadAllText(GetPath());
+            var json = File.ReadAllText(path);
 
             var data = JsonConvert.DeserializeObject<DefinitionSnapshotDTO>(json);
 
-            GameLogger.Info(Channel.Service, "[DefinitionStorage] Loaded snapshot from disk");
+            GameLogger.Info(Channel.Service, $"[{nameof(DefinitionStorage)}] Loaded snapshot from disk");
 
             return data;
         }
 
         public static void Clear()
         {
-            if (File.Exists(GetPath()))
-                File.Delete(GetPath());
+            if (File.Exists(path))
+                File.Delete(path);
 
-            GameLogger.Info(Channel.Service, "[DefinitionStorage] Cleared");
-        }
-
-        private static string GetPath()
-        {
-            return Path.Combine(Application.persistentDataPath, Configuration.DEFINITION_CACHE_FILE_NAME);
+            GameLogger.Info(Channel.Service, $"[{nameof(DefinitionStorage)}] Cleared");
         }
         #endregion
     }

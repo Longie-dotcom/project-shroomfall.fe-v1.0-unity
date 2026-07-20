@@ -1,6 +1,6 @@
-﻿using Contract.DTO.Connection;
-using Contract.DTO.Game;
-using Contract.DTO.Runtime;
+﻿using Contract.DTO.Feature.Connection.Response;
+using Contract.DTO.Feature.Game.Command;
+using Contract.DTO.Runtime.WorldDomain;
 using System.Threading.Tasks;
 
 namespace Assets.Network.Interface.Command
@@ -11,7 +11,10 @@ namespace Assets.Network.Interface.Command
             MoveDTO dto);
         Task UpdateAppearance(
             UpdatePlayerAppearanceDTO dto);
-        Task<RoomSnapshotDTO> TouchEntity(
-            string entityInstanceId);
+        Task UseItem(
+            UseItemDTO dto);
+        Task<SaveGameDTO> BackHome();
+        Task<SaveGameDTO> EnterHub(
+            string hubRoomSpatialId);
     }
 }

@@ -35,12 +35,12 @@ namespace Assets.UI.HUD.Console
             if (disposed) return;
             disposed = true;
 
-            // Inbound
-            consoleView.OnSendClicked -= OnSendChatClicked;
-
             // Outbound
             consoleService.ConsoleState.OnReceivedChat -= consoleView.AppendMessage;
             uiService.UIState.OnUIStateChanged -= consoleView.HandleUIState;
+
+            // Inbound
+            consoleView.OnSendClicked -= OnSendChatClicked;
         }
 
         private void Bind()
@@ -48,17 +48,17 @@ namespace Assets.UI.HUD.Console
             if (disposed)
                 throw new ObjectDisposedException(nameof(ConsolePresenter));
 
-            // Inbound
-            consoleView.OnSendClicked += OnSendChatClicked;
-
             // Outbound
             consoleService.ConsoleState.OnReceivedChat += consoleView.AppendMessage;
             uiService.UIState.OnUIStateChanged += consoleView.HandleUIState;
+
+            // Inbound
+            consoleView.OnSendClicked += OnSendChatClicked;
         }
 
         private void OnSendChatClicked(string message)
         {
-            AsyncHelper.Run(async () => 
+            AsyncHelper.Run(uiService, async () => 
             { 
                 await consoleService.PlayerChat(message); 
             });

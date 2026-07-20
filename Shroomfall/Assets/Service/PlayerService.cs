@@ -3,8 +3,10 @@ using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
 using Assets.Utility;
-using Contract.DTO.Game;
-using Contract.DTO.Runtime;
+using Contract.DTO.Feature.Connection.Response;
+using Contract.DTO.Feature.Game.Command;
+using Contract.DTO.Runtime.EntityDomain;
+using Contract.DTO.Runtime.WorldDomain;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -46,14 +48,8 @@ namespace Assets.Service
             playerNetworkCommand = command;
         }
 
-        public void SetPlayerEntityID(
-            string playerInstanceId)
-        {
-            playerState.SetPlayerEntityID(playerInstanceId);
-        }
-
         public void LoadPlayerData(
-            PlayerRuntimeDTO runtime)
+            EntityInstanceDTO runtime)
         {
             playerState.LoadPlayerData(runtime);
         }
@@ -78,32 +74,51 @@ namespace Assets.Service
 
         public async Task UpdateAppearanceAsync(
             string skinId,
-            Color skinColor,
-            string hairId,
-            string eyeId,
-            string shirtId,
-            string pantId,
-            Color hairColor,
-            Color pantColor)
+            Color skinColor)
         {
             var dto = new UpdatePlayerAppearanceDTO
             {
                 SkinID = skinId,
                 SkinColor = ColorHelper.ToHSV(skinColor),
-                HairID = hairId,
-                EyesID = eyeId,
-                ShirtID = shirtId,
-                PantID = pantId,
-                HairColor = ColorHelper.ToHSV(hairColor),
-                PantColor = ColorHelper.ToHSV(pantColor),
             };
 
             await playerNetworkCommand.UpdateAppearance(dto);
         }
 
-        public async Task LogoutAsync()
+        public async Task UseItem(
+            Vector2 targetDirection)
         {
+            var itemInstanceId =
+                playerState.SelectedInventoryItemID;
 
+            if (string.IsNullOrEmpty(itemInstanceId))
+            {
+                GameLogger.Warning(
+                    Channel.Service,
+                    "[UseItem] No item selected.");
+
+                return;
+            }
+
+            var dto = new UseItemDTO
+            {
+                ItemInstanceID = itemInstanceId,
+                TargetPositionX = targetDirection.x,
+                TargetPositionY = targetDirection.y
+            };
+
+            await playerNetworkCommand.UseItem(dto);
+        }
+
+        public async Task<SaveGameDTO> BackHomeAsync()
+        {
+            return await playerNetworkCommand.BackHome();
+        }
+
+        public async Task<SaveGameDTO> EnterHubAsync(
+            string hubRoomSpatialId)
+        {
+            return await playerNetworkCommand.EnterHub(hubRoomSpatialId);
         }
         #endregion
 

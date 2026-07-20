@@ -25,15 +25,8 @@ public class MainMenuBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<GameService>(game =>
-        {
-            gameService = game;
-        });
-
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
+        yield return BindWhenReady<GameService>(game => { gameService = game; });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
 
         // Resolve dependencies
         mainMenuPresenter = new MainMenuPresenter(
@@ -41,9 +34,7 @@ public class MainMenuBinder : ComponentBinder
             uiService,
             mainMenuView);
 
-        GameLogger.Info(
-            Channel.System,
-            "Main menu UI components binded successfully");
+        GameLogger.Info(Channel.System, $"[{nameof(MainMenuBinder)}] Main menu UI components binded successfully");
     }
 
     private void OnDestroy()

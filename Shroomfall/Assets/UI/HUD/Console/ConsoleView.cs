@@ -25,7 +25,7 @@ public class ConsoleView : MonoBehaviour
     [SerializeField] private EmojiContainer emojiContainer;
 
     [Header("Emojis")]
-    [SerializeField] private EmojiCatalog emojiCatalog;
+    [SerializeField] private EmojiCatalogSO emojiCatalog;
 
     private bool isOpen;
     private bool isEmojiOpen;
@@ -68,27 +68,26 @@ public class ConsoleView : MonoBehaviour
         SetEmojiOpen(false);
     }
 
-    void Update()
-    {
-
-    }
-
-    public void HandleUIState(UIState state)
+    public void HandleUIState(
+        UIState state)
     {
         //gameObject.SetActive(state.ShowHUD);
     }
 
-    public void AppendMessage(string message)
+    public void AppendMessage(
+        string message)
     {
         consoleContainer.AddMessage(message);
     }
 
-    private void SetEmojiOpen(bool value)
+    private void SetEmojiOpen(
+        bool value)
     {
         isEmojiOpen = value;
         emojiPanel.SetActive(isEmojiOpen);
     }
-    private void SetOpen(bool value)
+    private void SetOpen(
+        bool value)
     {
         isOpen = value;
         consolePanel.SetActive(isOpen);

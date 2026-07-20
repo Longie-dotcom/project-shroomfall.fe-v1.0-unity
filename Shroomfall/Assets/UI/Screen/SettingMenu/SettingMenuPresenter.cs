@@ -1,7 +1,9 @@
 ﻿using Assets.Service;
 using Assets.Service.Enum;
 using Assets.State;
+using Contract;
 using System;
+using System.Collections.Generic;
 
 namespace Assets.UI.Screen.SettingMenu
 {
@@ -13,6 +15,8 @@ namespace Assets.UI.Screen.SettingMenu
         private readonly SettingService settingService;
         private readonly SettingMenuView settingMenuView;
 
+        private readonly LocaleCatalogSO localeCatalog;
+
         private bool disposed;
         #endregion
 
@@ -23,12 +27,16 @@ namespace Assets.UI.Screen.SettingMenu
             GameService gameService,
             UIService uiService,
             SettingService settingService,
-            SettingMenuView settingMenuView)
+            SettingMenuView settingMenuView,
+
+            LocaleCatalogSO localeCatalog)
         {
             this.gameService = gameService;
             this.uiService = uiService;
             this.settingService = settingService;
             this.settingMenuView = settingMenuView;
+
+            this.localeCatalog = localeCatalog;
 
             Bind();
         }
@@ -41,12 +49,15 @@ namespace Assets.UI.Screen.SettingMenu
 
             // Outbound
             uiService.UIState.OnUIStateChanged -= OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged -= settingMenuView.SetInteractable;
 
             // Inbound
             settingMenuView.OnBackClicked -= OnBackClicked;
             settingMenuView.OnSmallScreenClicked -= OnSmallScreenClicked;
             settingMenuView.OnMediumScreenClicked -= OnMediumScreenClicked;
             settingMenuView.OnFullScreenClicked -= OnFullScreenClicked;
+            settingMenuView.OnLocaleSelectionChanged -= OnLocaleSelectionChanged;
+            settingMenuView.OnSettingMenuShown -= OnSettingMenuShown;
         }
 
         private void Bind()
@@ -56,12 +67,26 @@ namespace Assets.UI.Screen.SettingMenu
 
             // Outbound
             uiService.UIState.OnUIStateChanged += OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged += settingMenuView.SetInteractable;
 
             // Inbound
             settingMenuView.OnBackClicked += OnBackClicked;
             settingMenuView.OnSmallScreenClicked += OnSmallScreenClicked;
             settingMenuView.OnMediumScreenClicked += OnMediumScreenClicked;
             settingMenuView.OnFullScreenClicked += OnFullScreenClicked;
+            settingMenuView.OnLocaleSelectionChanged += OnLocaleSelectionChanged;
+            settingMenuView.OnSettingMenuShown += OnSettingMenuShown;
+        }
+
+        private void OnUIStateChanged(
+            UIState state)
+        {
+            settingMenuView.SetVisible(state.ShowSettingMenu);
+        }
+
+        private void OnBackClicked()
+        {
+            gameService.PopPhase();
         }
 
         private void OnSmallScreenClicked()
@@ -79,15 +104,34 @@ namespace Assets.UI.Screen.SettingMenu
             settingService.SetScreenPreset(ScreenPreset.Full);
         }
 
-        private void OnUIStateChanged(
-            UIState state)
+        private void OnLocaleSelectionChanged(
+            string value,
+            bool isSelected)
         {
-            settingMenuView.SetVisible(state.ShowSettingMenu);
+            if (!isSelected) return;
+            settingService.ChangeLocale(value);
         }
 
-        private void OnBackClicked()
+        private void OnSettingMenuShown()
         {
-            gameService.PopPhase();
+            List<IconSelectModel> selectorItems = new List<IconSelectModel>();
+
+            foreach (var locale in Constraint.SUPPORTED_LOCALES)
+            {
+                if (localeCatalog.TryGet(locale.code, out var asset))
+                {
+                    selectorItems.Add(
+                        new IconSelectModel()
+                        {
+                            Description = locale.name,
+                            Id = locale.code,
+                            Name = locale.name,
+                            Icon = asset.icon
+                        });
+                }
+            }
+
+            settingMenuView.BindLocaleIcons(selectorItems, settingService.SettingState.CurrentLocale);
         }
         #endregion
     }

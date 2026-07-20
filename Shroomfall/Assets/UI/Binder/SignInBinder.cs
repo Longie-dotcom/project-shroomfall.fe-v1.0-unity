@@ -25,15 +25,8 @@ public class SignInBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
-
-        yield return BindWhenReady<GameService>(game =>
-        {
-            gameService = game;
-        });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
+        yield return BindWhenReady<GameService>(game => { gameService = game; });
 
         // Resolve dependencies
         signInPresenter = new SignInPresenter(
@@ -41,9 +34,7 @@ public class SignInBinder : ComponentBinder
             gameService,
             signInView);
 
-        GameLogger.Info(
-            Channel.System,
-            "Sign In UI components binded successfully");
+        GameLogger.Info(Channel.System, $"[{nameof(SignInBinder)}] Sign In UI components binded successfully");
     }
 
     private void OnDestroy()

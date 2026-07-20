@@ -2,7 +2,7 @@
 using Assets.Network.Interface.Receiver;
 using Assets.Service;
 using Assets.Utility;
-using Contract.DTO.Design;
+using Contract.DTO.Feature.Design.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Network.Handler
@@ -35,13 +35,6 @@ namespace Assets.Network.Handler
         {
             return await HttpCaller.GetAsync<DefinitionSnapshotDTO?>(
                 $"{Configuration.DESIGN_CONTROLLER}{version}"
-            );
-        }
-
-        public async Task<ExistLocalesDTO> FetchLocales()
-        {
-            return await HttpCaller.GetAsync<ExistLocalesDTO>(
-                $"{Configuration.DESIGN_CONTROLLER}"
             );
         }
         #endregion

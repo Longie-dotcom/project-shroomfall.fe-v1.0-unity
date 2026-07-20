@@ -75,7 +75,7 @@ namespace Assets.Service
             Canvas.ForceUpdateCanvases();
         }
 
-        public async Task ChangeLocale(
+        public void ChangeLocale(
             string locale)
         {
             // Save to storage first
@@ -86,9 +86,6 @@ namespace Assets.Service
 
             // Change runtime
             settingState.SetCurrentLocale(locale);
-
-            // Update preferred on server
-            await settingNetworkCommand.UpdatePreferredLocale(locale);
         }
 
         public string GetCurrentLocale()

@@ -25,15 +25,5 @@ public class HUDSettingView : MonoBehaviour
         mediumScreenButton.onClick.AddListener(() => OnMediumScreenClicked?.Invoke());
         fullScreenButton.onClick.AddListener(() => OnFullScreenClicked?.Invoke());
     }
-
-    void Start()
-    {
-
-    }
-
-    void Update()
-    {
-
-    }
     #endregion
 }

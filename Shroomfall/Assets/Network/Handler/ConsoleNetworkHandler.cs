@@ -1,7 +1,8 @@
 ﻿using Assets.Network.Interface.Command;
 using Assets.Network.Interface.Receiver;
 using Assets.Service;
-using Contract.DTO.Game;
+using Contract.DTO.Feature.Game.Command;
+using Contract.DTO.Feature.Game.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Network.Handler

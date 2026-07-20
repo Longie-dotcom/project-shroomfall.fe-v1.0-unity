@@ -1,113 +1,150 @@
+using Assets.Utility;
 using Contract.Enum.EntityDomain;
-using System.Collections.Generic;
+using System.Collections;
+using TMPro;
 using UnityEngine;
-
-public class VisualPart
-{
-    public SpriteRenderer Renderer;
-    public EntityPartFrame Frame;
-    public bool IsItem;
-
-    public bool IsValid
-    {
-        get { return Renderer != null; }
-    }
-}
 
 public class VisualView : MonoBehaviour
 {
     #region Attributes
-    protected readonly List<VisualPart> bodyParts = new();
-    protected readonly List<VisualPart> itemParts = new();
-    #endregion
+    [Header("Renderers")]
+    [SerializeField] private SpriteRenderer skinRenderer;
+    [SerializeField] private SpriteRenderer itemRenderer;
 
-    #region Properties
+    [Header("Animators")]
+    [SerializeField] private Animator skinAnimator;
+    [SerializeField] private Animator itemAnimator;
+
+    [SerializeField] private TMP_Text nameText;
+
+    [Header("Retro Flash Durations")]
+    [Tooltip("Time spent solid White")][SerializeField] private float whiteStageDuration = 0.05f;
+    [Tooltip("Time spent solid Red")][SerializeField] private float redStageDuration = 0.05f;
+    [Tooltip("Time spent solid Black")][SerializeField] private float blackStageDuration = 0.05f;
+
+    private Coroutine damageRoutine;
+
+    private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
+    private static readonly int FlashColorId = Shader.PropertyToID("_FlashColor");
+
+    private MaterialPropertyBlock skinBlock;
+    private MaterialPropertyBlock itemBlock;
+
+    private EntityAction currentAction = EntityAction.IDLE;
+    private EntityDirection currentDirection = EntityDirection.DOWN;
     #endregion
 
     #region Methods
-    public void SetBodyFrame(
-        EntityAction action, 
-        EntityDirection direction, 
-        int frameIndex)
+    private void Awake()
     {
-        RenderParts(bodyParts, action, direction, frameIndex);
+        skinBlock = new MaterialPropertyBlock();
+        itemBlock = new MaterialPropertyBlock();
     }
 
-    public void SetItemFrame(
-        EntityAction action,
-        EntityDirection direction, 
-        int frameIndex)
+    public void ApplyAppearance(EntityAsset entity, Color skinColor, string name)
     {
-        RenderParts(itemParts, action, direction, frameIndex);
+        if (entity != null && skinAnimator != null)
+            skinAnimator.runtimeAnimatorController = entity.animatorOverride;
+
+        if (skinRenderer != null)
+            skinRenderer.color = skinColor;
+
+        if (nameText != null)
+            nameText.text = name;
     }
 
-    public void AddBodyPart(
-        SpriteRenderer renderer,
-        EntityPartFrame frame)
+    public void HoldItem(ItemAsset item)
     {
-        bodyParts.Add(new VisualPart { Renderer = renderer, Frame = frame, IsItem = false });
+        if (itemAnimator != null)
+            itemAnimator.runtimeAnimatorController = item != null ? item.animatorOverride : null;
     }
 
-    public void AddItemPart(
-        SpriteRenderer renderer, 
-        EntityPartFrame frame)
+    public void SetAction(EntityAction action)
     {
-        itemParts.Add(new VisualPart { Renderer = renderer, Frame = frame, IsItem = true });
-    }
-
-    public void ClearBodyParts()
-    {
-        ClearBodySprites();
-        bodyParts.Clear();
-    }
-
-    public void ClearItemParts()
-    {
-        ClearItemSprites();
-        itemParts.Clear();
-    }
-
-    public int GetFramesCountForAction(EntityAction action)
-    {
-        var reference = bodyParts.Find(p => p.IsValid);
-        return reference != null ? reference.Frame.FramesPerAction : 0;
-    }
-    #endregion
-
-    #region Helper Methods
-    private void RenderParts(
-        List<VisualPart> parts,
-        EntityAction action, 
-        EntityDirection direction,
-        int frameIndex)
-    {
-        foreach (var part in parts)
+        if (action == EntityAction.DAMAGED)
         {
-            if (!part.IsValid) continue;
+            if (damageRoutine != null)
+                StopCoroutine(damageRoutine);
 
-            // Simple modulo safeguard to prevent out of bounds if animations vary in length
-            int localizedFrame = frameIndex % part.Frame.FramesPerAction;
-
-            part.Renderer.sprite = part.Frame.GetSprite(action, direction, localizedFrame);
+            damageRoutine = StartCoroutine(DamageFlashSequence());
+            return;
         }
+
+        if (currentAction == action)
+            return;
+
+        currentAction = action;
+
+        SetAnimatorAction(skinAnimator, action);
+        SetAnimatorAction(itemAnimator, action);
     }
 
-    private void ClearBodySprites()
+    public void SetDirection(EntityDirection direction)
     {
-        foreach (var part in bodyParts)
-        {
-            if (part.Renderer != null)
-                part.Renderer.sprite = null;
-        }
+        if (currentDirection == direction)
+            return;
+
+        currentDirection = direction;
+        Vector2 value = DirectionHelper.DirectionToVector(direction);
+        SetAnimatorDirection(skinAnimator, value);
+        SetAnimatorDirection(itemAnimator, value);
     }
 
-    private void ClearItemSprites()
+    private void SetAnimatorAction(Animator animator, EntityAction action)
     {
-        foreach (var part in itemParts)
-        {
-            if (part.Renderer != null)
-                part.Renderer.sprite = null;
-        }
+        if (animator == null)
+            return;
+
+        animator.SetFloat("Action", (int)action);
+    }
+
+    private void SetAnimatorDirection(Animator animator, Vector2 direction)
+    {
+        if (animator == null)
+            return;
+
+        animator.SetFloat("MoveX", direction.x);
+        animator.SetFloat("MoveY", direction.y);
+    }
+
+    /// <summary>
+    /// Hard-stepped retro pixel color sequence: White -> Red -> Black -> Normal
+    /// </summary>
+    private IEnumerator DamageFlashSequence()
+    {
+        // 1. STAGE WHITE (Full Intensity)
+        SetFlash(skinRenderer, skinBlock, 1f, Color.white);
+        SetFlash(itemRenderer, itemBlock, 1f, Color.white);
+        yield return new WaitForSeconds(whiteStageDuration);
+
+        // 2. STAGE RED
+        SetFlash(skinRenderer, skinBlock, 1f, Color.red);
+        SetFlash(itemRenderer, itemBlock, 1f, Color.red);
+        yield return new WaitForSeconds(redStageDuration);
+
+        // 3. STAGE BLACK
+        SetFlash(skinRenderer, skinBlock, 1f, Color.black);
+        SetFlash(itemRenderer, itemBlock, 1f, Color.black);
+        yield return new WaitForSeconds(blackStageDuration);
+
+        // 4. RETURN TO NORMAL (Clear Flash Effect)
+        SetFlash(skinRenderer, skinBlock, 0f, Color.clear);
+        SetFlash(itemRenderer, itemBlock, 0f, Color.clear);
+
+        damageRoutine = null;
+    }
+
+    private void SetFlash(SpriteRenderer renderer, MaterialPropertyBlock block, float amount, Color flashColor)
+    {
+        if (renderer == null)
+            return;
+
+        renderer.GetPropertyBlock(block);
+
+        block.SetFloat(FlashAmountId, amount);
+        block.SetColor(FlashColorId, flashColor);
+
+        renderer.SetPropertyBlock(block);
     }
     #endregion
 }

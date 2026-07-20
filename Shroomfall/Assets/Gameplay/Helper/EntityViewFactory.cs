@@ -1,6 +1,8 @@
 ﻿using Assets.Service;
-using Contract.DTO.Runtime;
-using System;
+using Assets.Utility;
+using Contract.DTO.Runtime.EntityDomain;
+using Contract.DTO.Runtime.EntityDomain.Component;
+using System.Linq;
 using UnityEngine;
 
 namespace Assets.Gameplay.Helper
@@ -9,85 +11,84 @@ namespace Assets.Gameplay.Helper
     {
         #region Attributes
         private readonly PlayerService playerService;
-
-        private readonly PlayerView playerPrefab;
-        private readonly PlayerLocalView localPlayerPrefab;
-        private readonly CreatureView creaturePrefab;
+        private readonly EntityCatalogSO entityCatalog;
+        private readonly LocalView localView;
         private readonly EntityView entityPrefab;
+        #endregion
+
+        #region Properties
         #endregion
 
         public EntityViewFactory(
             PlayerService playerService,
-            PlayerView playerPrefab,
-            PlayerLocalView localPlayerPrefab,
-            CreatureView creaturePrefab,
+            EntityCatalogSO entityCatalog,
+            LocalView localView,
             EntityView entityPrefab)
         {
             this.playerService = playerService;
-
-            this.playerPrefab = playerPrefab;
-            this.localPlayerPrefab = localPlayerPrefab;
-            this.creaturePrefab = creaturePrefab;
+            this.entityCatalog = entityCatalog;
+            this.localView = localView;
             this.entityPrefab = entityPrefab;
         }
 
+        #region Methods
         public EntityView Create(
-            EntityRuntimeDTO runtime)
+            EntityInstanceDTO instance)
         {
-            return runtime switch
+            // Unpack Required Components
+            var transformComp = instance.Components
+                .OfType<TransformInstanceDTO>()
+                .FirstOrDefault();
+
+            var appearanceComp = instance.Components
+                .OfType<AppearanceInstanceDTO>()
+                .FirstOrDefault();
+
+            var ownershipComp = instance.Components
+                .OfType<OwnershipInstanceDTO>()
+                .FirstOrDefault();
+
+            // Authorization Check (Is this character controlled by the local client?)
+            var localOwnership = playerService?.PlayerState?.Runtime?.Components
+                .OfType<OwnershipInstanceDTO>()
+                .FirstOrDefault();
+
+            bool isAuthorizedOwner = 
+                ownershipComp != null 
+                && localOwnership != null 
+                && ownershipComp.UserID == localOwnership.UserID;
+
+            // Decide view to spawn
+            EntityView view;
+            if (isAuthorizedOwner)
             {
-                PlayerRuntimeDTO player => CreatePlayer(player),
-                CreatureRuntimeDTO creature => CreateCreature(creature),
-                _ => CreateEntity(runtime)
-            };
+                view = localView;
+                view.gameObject.SetActive(true);
+            }
+            else
+            {
+                view = GameObject.Instantiate(entityPrefab);
+                view.name = instance.DefinitionID;
+            }
+
+            // Resolve entity asset
+            if (entityCatalog.TryGet(appearanceComp.SkinID, out var entity))
+            {
+                // Initialize View
+                view.Initialize(
+                    id: instance.Id,
+                    startPosition: new Vector2(transformComp.Position.X, transformComp.Position.Y),
+                    dir: transformComp.FacingDirection,
+                    action: transformComp.CurrentAction,
+                    entity: appearanceComp != null ? entity : null,
+                    color: appearanceComp != null ? ColorHelper.ToColor(appearanceComp.SkinColor) : Color.white,
+                    name: isAuthorizedOwner ? ownershipComp.UserID : string.Empty
+                );
+                return view;
+            }
+
+            return null;
         }
-
-        private EntityView CreatePlayer(
-            PlayerRuntimeDTO runtime)
-        {
-            bool isLocalPlayer = playerService.PlayerState.PlayerInstanceID == runtime.ID;
-
-            var prefab = isLocalPlayer ? localPlayerPrefab : playerPrefab;
-
-            if (isLocalPlayer) playerService.LoadPlayerData(runtime);
-
-            var view = GameObject.Instantiate(prefab);
-
-            view.Initialize(
-                Guid.Parse(runtime.ID),
-                new Vector2(
-                    runtime.Position.X,
-                    runtime.Position.Y));
-
-            return view;
-        }
-
-        private EntityView CreateCreature(
-            CreatureRuntimeDTO runtime)
-        {
-            var view = GameObject.Instantiate(creaturePrefab);
-
-            view.Initialize(
-                Guid.Parse(runtime.ID),
-                new Vector2(
-                    runtime.Position.X,
-                    runtime.Position.Y));
-
-            return view;
-        }
-
-        private EntityView CreateEntity(
-            EntityRuntimeDTO runtime)
-        {
-            var view = GameObject.Instantiate(entityPrefab);
-
-            view.Initialize(
-                Guid.Parse(runtime.ID),
-                new Vector2(
-                    runtime.Position.X,
-                    runtime.Position.Y));
-
-            return view;
-        }
+        #endregion
     }
 }

@@ -1,24 +1,18 @@
 ﻿using Assets.Service;
 using Assets.UI.Enum;
 using Assets.Utility;
-using Contract.DTO.Runtime;
+using Contract.DTO.Runtime.EntityDomain.Component;
 using Contract.Enum.EntityDomain;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Assets.UI.HUD.CustomizeCharacter
 {
     public class CharacterAppearancePreview
     {
-        public string HairID;
-        public string EyesID;
-        public string ShirtID;
-        public string PantID;
         public string SkinID;
-
-        public Color HairColor;
-        public Color PantColor;
         public Color SkinColor;
 
         public CharacterAppearancePreview Clone()
@@ -34,11 +28,7 @@ namespace Assets.UI.HUD.CustomizeCharacter
         private readonly PlayerService playerService;
         private readonly CustomizeCharacterView customizeCharacterView;
 
-        private readonly EntityPartCatalog hairCatalog;
-        private readonly EntityPartCatalog eyesCatalog;
-        private readonly EntityPartCatalog shirtCatalog;
-        private readonly EntityPartCatalog pantCatalog;
-        private readonly EntityPartCatalog skinCatalog;
+        private readonly EntityCatalogSO entityCatalog;
 
         private EntityDirection direction = EntityDirection.DOWN;
         private CharacterAppearancePreview preview;
@@ -55,28 +45,17 @@ namespace Assets.UI.HUD.CustomizeCharacter
             PlayerService playerService,
             CustomizeCharacterView customizeCharacterView,
 
-            EntityPartCatalog hairCatalog,
-            EntityPartCatalog eyesCatalog,
-            EntityPartCatalog shirtCatalog,
-            EntityPartCatalog pantCatalog,
-            EntityPartCatalog skinCatalog)
+            EntityCatalogSO entityCatalog)
         {
             this.uiService = uiService;
             this.playerService = playerService;
             this.customizeCharacterView = customizeCharacterView;
 
-            this.hairCatalog = hairCatalog;
-            this.eyesCatalog = eyesCatalog;
-            this.shirtCatalog = shirtCatalog;
-            this.pantCatalog = pantCatalog;
-            this.skinCatalog = skinCatalog;
+            this.entityCatalog = entityCatalog;
 
             Bind();
 
-            customizeCharacterView.SetHairValues(BuildScrollValues(hairCatalog));
-            customizeCharacterView.SetEyesValues(BuildScrollValues(eyesCatalog));
-            customizeCharacterView.SetShirtValues(BuildScrollValues(shirtCatalog));
-            customizeCharacterView.SetPantValues(BuildScrollValues(pantCatalog));
+            customizeCharacterView.SetSkinValues(BuildScrollValues(entityCatalog));
         }
 
         #region Methods
@@ -85,22 +64,17 @@ namespace Assets.UI.HUD.CustomizeCharacter
             if (disposed) return;
             disposed = true;
 
+            // Outbound
+            uiService.UIState.OnGlobalInteractableChanged -= customizeCharacterView.SetInteractable;
+
             // Inbound
             customizeCharacterView.OnFinishClicked -= OnFinishClicked;
             customizeCharacterView.OnViewShown -= OnViewShown;
             customizeCharacterView.OnSkinToLeftClicked -= OnSkinToLeftClicked;
             customizeCharacterView.OnSkinToRightClicked -= OnSkinToRightClicked;
 
-            customizeCharacterView.OnHairChanged -= OnHairChanged;
-            customizeCharacterView.OnEyesChanged -= OnEyesChanged;
-            customizeCharacterView.OnShirtChanged -= OnShirtChanged;
-            customizeCharacterView.OnPantChanged -= OnPantChanged;
-
-            customizeCharacterView.OnHairColorChanged -= OnHairColorChanged;
-            customizeCharacterView.OnPantColorChanged -= OnPantColorChanged;
+            customizeCharacterView.OnSkinChanged -= OnSkinChanged;
             customizeCharacterView.OnSkinColorChanged -= OnSkinColorChanged;
-
-            // Outbound
         }
 
         private void Bind()
@@ -108,54 +82,25 @@ namespace Assets.UI.HUD.CustomizeCharacter
             if (disposed)
                 throw new ObjectDisposedException(nameof(CustomizeCharacterPresenter));
 
+            // Outbound
+            uiService.UIState.OnGlobalInteractableChanged += customizeCharacterView.SetInteractable;
+
             // Inbound
             customizeCharacterView.OnFinishClicked += OnFinishClicked;
             customizeCharacterView.OnViewShown += OnViewShown;
             customizeCharacterView.OnSkinToLeftClicked += OnSkinToLeftClicked;
             customizeCharacterView.OnSkinToRightClicked += OnSkinToRightClicked;
 
-            customizeCharacterView.OnHairChanged += OnHairChanged;
-            customizeCharacterView.OnEyesChanged += OnEyesChanged;
-            customizeCharacterView.OnShirtChanged += OnShirtChanged;
-            customizeCharacterView.OnPantChanged += OnPantChanged;
-
-            customizeCharacterView.OnHairColorChanged += OnHairColorChanged;
-            customizeCharacterView.OnPantColorChanged += OnPantColorChanged;
+            customizeCharacterView.OnSkinChanged += OnSkinChanged;
             customizeCharacterView.OnSkinColorChanged += OnSkinColorChanged;
-
-            // Outbound
         }
 
         private void OnFinishClicked()
         {
-            AsyncHelper.Run(async () =>
+            AsyncHelper.Run(uiService, async () =>
             {
-                try
-                {
-                    // Request create appearance
-                    await playerService.UpdateAppearanceAsync(
-                        preview.SkinID,
-                        preview.SkinColor,
-                        preview.HairID,
-                        preview.EyesID,
-                        preview.ShirtID,
-                        preview.PantID,
-                        preview.HairColor,
-                        preview.PantColor);
-
-                    // Show success and return to previous view
-                    uiService.ShowPopUp(
-                        PopUpType.Information,
-                        "Change character successful!"
-                    );
-                }
-                catch (Exception)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        "Unexpected error. Please try again."
-                    );
-                }
+                await playerService.UpdateAppearanceAsync(preview.SkinID, preview.SkinColor);
+                uiService.ShowToast(ToastType.Information, "Change character successful!");
             });
         }
 
@@ -181,49 +126,16 @@ namespace Assets.UI.HUD.CustomizeCharacter
             RefreshPreview();
         }
 
-        private void OnHairChanged(string id)
+        private void OnSkinChanged(
+            string id)
         {
             if (preview == null) return;
-            preview.HairID = id;
+            preview.SkinID = id;
             RefreshPreview();
         }
 
-        private void OnEyesChanged(string id)
-        {
-            if (preview == null) return;
-            preview.EyesID = id;
-            RefreshPreview();
-        }
-
-        private void OnShirtChanged(string id)
-        {
-            if (preview == null) return;
-            preview.ShirtID = id;
-            RefreshPreview();
-        }
-
-        private void OnPantChanged(string id)
-        {
-            if (preview == null) return;
-            preview.PantID = id;
-            RefreshPreview();
-        }
-
-        private void OnHairColorChanged(Color color)
-        {
-            if (preview == null) return;
-            preview.HairColor = color;
-            RefreshPreview();
-        }
-
-        private void OnPantColorChanged(Color color)
-        {
-            if (preview == null) return;
-            preview.PantColor = color;
-            RefreshPreview();
-        }
-
-        private void OnSkinColorChanged(Color color)
+        private void OnSkinColorChanged(
+            Color color)
         {
             if (preview == null) return;
             preview.SkinColor = color;
@@ -232,30 +144,21 @@ namespace Assets.UI.HUD.CustomizeCharacter
 
         private void OnViewShown()
         {
-            // Reload current player appearance
-            var appearance = playerService.PlayerState.Runtime.PlayerAppearance;
+            var appearance = playerService.PlayerState.Runtime.Components
+                .OfType<AppearanceInstanceDTO>()
+                .FirstOrDefault();
 
-            // Clone preview
             original = FromAppearance(appearance);
             preview = original.Clone();
 
-            // Apply on the UI components
             customizeCharacterView.ApplyCurrentSelection(
-                appearance.HairID,
-                appearance.EyesID,
-                appearance.ShirtID,
-                appearance.PantID,
+                appearance.SkinID,
+                ColorHelper.ToColor(appearance.SkinColor));
 
-                ColorHelper.ToColor(appearance.HairColor),
-                ColorHelper.ToColor(appearance.PantColor),
-                ColorHelper.ToColor(appearance.SkinColor)
-            );
-
-            // Apply on preview
             RefreshPreview();
         }
 
-        private List<ScrollValue> BuildScrollValues(EntityPartCatalog catalog)
+        private List<ScrollValue> BuildScrollValues(EntityCatalogSO catalog)
         {
             var list = new List<ScrollValue>();
 
@@ -263,87 +166,36 @@ namespace Assets.UI.HUD.CustomizeCharacter
             {
                 list.Add(new ScrollValue
                 {
-                    ID = part.ID,
-                    Name = part.ID,
+                    ID = part.id,
+                    Name = part.id,
                 });
             }
 
             return list;
         }
 
-        private Sprite GetSprite(EntityPartCatalog catalog, string id)
-        {
-            if (!string.IsNullOrEmpty(id))
-            {
-                var descriptor = catalog.GetPartFrame(id);
-                var sprite = descriptor != null ? descriptor
-                    .Sprites[descriptor.FramesPerAction * (int)direction] : null;
-
-                return sprite;
-            }
-            else
-            {
-                var descriptor = skinCatalog.GetDefault();
-                var sprite = descriptor != null ? descriptor
-                    .Sprites[descriptor.FramesPerAction * (int)direction] : null;
-
-                return sprite;
-            }
-        }
-
         private CharacterAppearancePreview FromAppearance(
-            PlayerAppearanceRuntimeDTO appearance)
+            AppearanceInstanceDTO appearance)
         {
             return new CharacterAppearancePreview
             {
-                HairID = appearance.HairID,
-                EyesID = appearance.EyesID,
-                ShirtID = appearance.ShirtID,
-                PantID = appearance.PantID,
                 SkinID = appearance.SkinID,
-
-                HairColor = ColorHelper.ToColor(appearance.HairColor),
-                PantColor = ColorHelper.ToColor(appearance.PantColor),
                 SkinColor = ColorHelper.ToColor(appearance.SkinColor)
             };
         }
 
         private void RefreshPreview()
         {
-            if (preview == null) return;
+            if (preview == null)
+                return;
 
-            customizeCharacterView.SetHairPreview(
-                GetSprite(hairCatalog, preview.HairID), preview.HairColor);
-
-            customizeCharacterView.SetEyesPreview(
-                GetSprite(eyesCatalog, preview.EyesID));
-
-            customizeCharacterView.SetShirtPreview(
-                GetSprite(shirtCatalog, preview.ShirtID));
-
-            customizeCharacterView.SetPantPreview(
-                GetSprite(pantCatalog, preview.PantID), preview.PantColor);
-
-            customizeCharacterView.SetSkinPreview(
-                GetSprite(skinCatalog, preview.SkinID), preview.SkinColor);
-
-            customizeCharacterView.SetFinishButtonEnabled(IsDirty());
-        }
-
-        private bool IsDirty()
-        {
-            if (preview == null || original == null)
-                return false;
-
-            return
-                preview.HairID != original.HairID ||
-                preview.EyesID != original.EyesID ||
-                preview.ShirtID != original.ShirtID ||
-                preview.PantID != original.PantID ||
-
-                preview.HairColor != original.HairColor ||
-                preview.PantColor != original.PantColor ||
-                preview.SkinColor != original.SkinColor;
+            if (entityCatalog.TryGet(preview.SkinID, out var entity))
+            {
+                customizeCharacterView.SetSkinPreview(
+                    entity,
+                    preview.SkinColor,
+                    direction);
+            }
         }
         #endregion
     }

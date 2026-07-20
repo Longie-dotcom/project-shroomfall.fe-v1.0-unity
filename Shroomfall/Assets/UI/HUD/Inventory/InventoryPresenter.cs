@@ -1,5 +1,7 @@
-using System;
 using Assets.Service;
+using Contract.DTO.Runtime.EntityDomain.Component;
+using System;
+using System.Linq;
 
 namespace Assets.UI.HUD.Inventory
 {
@@ -8,7 +10,9 @@ namespace Assets.UI.HUD.Inventory
         public ItemAsset Item { get; }
         public int Quantity { get; }
 
-        public InventoryItemViewModel(ItemAsset item, int quantity)
+        public InventoryItemViewModel(
+            ItemAsset item,
+            int quantity)
         {
             Item = item;
             Quantity = quantity;
@@ -22,17 +26,24 @@ namespace Assets.UI.HUD.Inventory
         private readonly InventoryView inventoryView;
 
         private readonly ItemCatalogSO itemCatalog;
+
         private int[] slotOrder;
+        
         private bool disposed;
+        #endregion
+
+        #region Properties
         #endregion
 
         public InventoryPresenter(
             PlayerService playerService,
             InventoryView inventoryView,
+
             ItemCatalogSO itemCatalog)
         {
             this.playerService = playerService;
             this.inventoryView = inventoryView;
+
             this.itemCatalog = itemCatalog;
 
             Bind();
@@ -44,12 +55,12 @@ namespace Assets.UI.HUD.Inventory
             if (disposed) return;
             disposed = true;
 
+            // Outbound
+            playerService.PlayerState.OnInventoryChanged -= RefreshView;
+
             // Inbound
             inventoryView.UnsubscribeToDrop(OnItemDropped);
             inventoryView.OnSelectedItemChanged -= OnSelectedItemChanged;
-
-            // Outbound
-            playerService.PlayerState.OnInventoryChanged -= RefreshView;
         }
 
         private void Bind()
@@ -57,12 +68,12 @@ namespace Assets.UI.HUD.Inventory
             if (disposed)
                 throw new ObjectDisposedException(nameof(InventoryPresenter));
 
+            // Outbound
+            playerService.PlayerState.OnInventoryChanged += RefreshView;
+
             // Inbound
             inventoryView.SubscribeToDrop(OnItemDropped);
             inventoryView.OnSelectedItemChanged += OnSelectedItemChanged;
-
-            // Outbound
-            playerService.PlayerState.OnInventoryChanged += RefreshView;
         }
 
         private void OnItemDropped(
@@ -81,12 +92,15 @@ namespace Assets.UI.HUD.Inventory
             RefreshView();
         }
 
-        private void OnSelectedItemChanged(int visualIndex)
+        private void OnSelectedItemChanged(
+            int visualIndex)
         {
-            var items = playerService.PlayerState.Runtime.Inventory.Items;
+            var inventoryComp = playerService.PlayerState?.Runtime?.Components
+                .OfType<InventoryInstanceDTO>()
+                .FirstOrDefault();
 
+            var items = inventoryComp.Items;
             int runtimeIndex = slotOrder[visualIndex];
-
             var item = items[runtimeIndex];
 
             playerService.PlayerState.SelectedInventoryItemID = item.ID;
@@ -94,7 +108,11 @@ namespace Assets.UI.HUD.Inventory
 
         private void RefreshView()
         {
-            var items = playerService.PlayerState.Runtime.Inventory.Items;
+            var inventoryComp = playerService.PlayerState?.Runtime?.Components
+                .OfType<InventoryInstanceDTO>()
+                .FirstOrDefault();
+
+            var items = inventoryComp.Items;
 
             if (slotOrder == null || slotOrder.Length != items.Count)
             {
@@ -108,14 +126,15 @@ namespace Assets.UI.HUD.Inventory
 
             for (int visualIndex = 0; visualIndex < items.Count; visualIndex++)
             {
-                // Retrive UI item and runtime data item
+                // Retrieve UI item and runtime data item
                 int runtimeIndex = slotOrder[visualIndex];
                 var runtimeItem = items[runtimeIndex];
 
                 if (runtimeItem == null) continue;
                 if (!itemCatalog.TryGet(runtimeItem.DefinitionID, out var itemAsset)) continue;
 
-                displayItems[visualIndex] = new InventoryItemViewModel(itemAsset, runtimeItem.Count);
+                // Notice your DTO uses 'Amount' instead of 'Count' 
+                displayItems[visualIndex] = new InventoryItemViewModel(itemAsset, runtimeItem.Amount);
             }
 
             inventoryView.Bind(displayItems);

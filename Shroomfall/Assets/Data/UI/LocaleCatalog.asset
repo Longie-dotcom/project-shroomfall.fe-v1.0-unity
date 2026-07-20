@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af5d316d38932ae48b63c0b6beaf852a, type: 3}
+  m_Name: LocaleCatalog
+  m_EditorClassIdentifier: 
+  locales:
+  - id: en-US
+    icon: {fileID: 1113752691, guid: d3c378fd1653d4e4386a58c0af2909ca, type: 3}
+    animatorOverride: {fileID: 0}
+  - id: vi-VN
+    icon: {fileID: -5348474635341501660, guid: d3c378fd1653d4e4386a58c0af2909ca, type: 3}
+    animatorOverride: {fileID: 0}

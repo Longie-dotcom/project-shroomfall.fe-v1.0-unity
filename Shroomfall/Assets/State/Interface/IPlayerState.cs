@@ -1,4 +1,4 @@
-﻿using Contract.DTO.Runtime;
+﻿using Contract.DTO.Runtime.EntityDomain;
 using System;
 
 namespace Assets.State.Interface
@@ -8,8 +8,7 @@ namespace Assets.State.Interface
         bool HasJoined { get; }
         string SelectedInventoryItemID { get; set; }
 
-        string PlayerInstanceID { get; }
-        PlayerRuntimeDTO Runtime { get; }
+        EntityInstanceDTO Runtime { get; }
 
         event Action OnPlayerLogout;
         event Action OnPlayerForcedLogout;

@@ -1,29 +1,46 @@
+using Assets.Core;
 using Assets.Network.Interface.Base;
 using Assets.Network.Interface.Receiver;
 using Assets.Service.Interface;
 using Assets.Utility;
 using Contract;
-using Contract.DTO.Game;
-using Contract.DTO.Runtime;
+using Contract.DTO.Feature.Game.Response;
+using Contract.DTO.Runtime.EntityDomain;
+using Contract.DTO.Runtime.EntityDomain.Component;
+using Contract.DTO.Runtime.WorldDomain;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.SignalR.Client;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Assets.Network
 {
+    public enum DisconnectReason
+    {
+        Expected,
+        ConnectionLost,
+        ServerShutdown
+    }
+
+
     public class NetworkService : IService
     {
         #region Attributes
         private readonly Dictionary<Type, object> handlers = new();
         private readonly Dictionary<Type, Queue<Action>> pendingHandlers = new();
-
+        private bool shuttingDown;
         private HubConnection connection;
         private const string HUB_URL = Configuration.HUB_URL;
         #endregion
 
         #region Properties
         public NetworkSessionCoordinator Session { get; private set; }
+
+        public event Action<DisconnectReason> OnDisconnected;
 
         public bool IsReady
         {
@@ -32,8 +49,6 @@ namespace Assets.Network
         public bool IsBinded { get; private set; } = false;
         public bool IsConnected { get; private set; } = false;
         public bool IsInitialized { get; private set; } = false;
-
-        public event Action OnDisconnected;
         #endregion
 
         public NetworkService() { }
@@ -50,6 +65,7 @@ namespace Assets.Network
         {
             handlers.Clear();
             pendingHandlers.Clear();
+            await Session.EndSessionAsync();
 
             if (connection != null)
             {
@@ -67,16 +83,23 @@ namespace Assets.Network
         public async Task ConnectAsync(
             string accessToken)
         {
+            shuttingDown = true;
+
             if (string.IsNullOrEmpty(accessToken))
                 throw new InvalidOperationException("AccessToken missing");
 
-            // Shut down the current to start new cycle
-            await ShutdownAsync();
+            var settings = new JsonSerializerSettings();
+            settings.Converters.Add(new ComponentInstanceConverter());
+            settings.ContractResolver = new CamelCasePropertyNamesContractResolver();
 
             connection = new HubConnectionBuilder()
                 .WithUrl(HUB_URL, options =>
                 {
                     options.AccessTokenProvider = () => Task.FromResult(accessToken);
+                })
+                .AddNewtonsoftJsonProtocol(options =>
+                {
+                    options.PayloadSerializerSettings = settings;
                 })
                 .WithAutomaticReconnect()
                 .Build();
@@ -85,29 +108,52 @@ namespace Assets.Network
 
             connection.Reconnected += id =>
             {
-                IsConnected = true;
-                GameLogger.Info(Channel.Network, "Reconnected");
+                CoroutineRunner.Instance.Schedule(() =>
+                {
+                    IsConnected = true;
+                    GameLogger.Info(Channel.Network, "Reconnected");
+                });
+
                 return Task.CompletedTask;
             };
 
             connection.Reconnecting += ex =>
             {
-                IsConnected = false;
-                GameLogger.Warning(Channel.Network, "Reconnecting...");
+                CoroutineRunner.Instance.Schedule(() =>
+                {
+                    IsConnected = false;
+                    GameLogger.Warning(Channel.Network, "Reconnecting...");
+                });
+
                 return Task.CompletedTask;
             };
 
             connection.Closed += ex =>
             {
-                IsConnected = false;
-                OnDisconnected?.Invoke();
-                GameLogger.Warning(Channel.Network, "Disconnected");
+                CoroutineRunner.Instance.Schedule(() =>
+                {
+                    if (shuttingDown)
+                    {
+                        OnDisconnected?.Invoke(DisconnectReason.Expected);
+                        return;
+                    }
+
+                    var reason = DisconnectReason.ConnectionLost;
+
+                    if (ex is HubException)
+                        reason = DisconnectReason.ServerShutdown;
+
+                    OnDisconnected?.Invoke(reason);
+                });
+
                 return Task.CompletedTask;
             };
 
             await connection.StartAsync();
-            IsConnected = true;
+            await Session.StartSessionAsync();
 
+            IsConnected = true;
+            shuttingDown = false;
             GameLogger.Info(Channel.Network, "Connected");
         }
 
@@ -160,10 +206,10 @@ namespace Assets.Network
             if (IsBinded) return;
 
             // --- Entity Service ---
-            connection.On<EntityRuntimeDTO>(
+            connection.On<EntityInstanceDTO>(
                 NetworkMethod.OnEntitySpawned, dto =>
                 {
-                    Dispatch<IEntityNetworkReceiver, EntityRuntimeDTO>(
+                    Dispatch<IEntityNetworkReceiver, EntityInstanceDTO>(
                         dto, (r, d) => r.OnEntitySpawned(d));
                 });
 
@@ -181,11 +227,48 @@ namespace Assets.Network
                         dto, (r, d) => r.OnEntityActed(d));
                 });
 
-            connection.On<PlayerAppearanceChangedDTO>(
+            connection.On<EntityAppearanceChangedDTO>(
                 NetworkMethod.OnPlayerAppearanceChanged, dto =>
                 {
-                    Dispatch<IEntityNetworkReceiver, PlayerAppearanceChangedDTO>(
+                    Dispatch<IEntityNetworkReceiver, EntityAppearanceChangedDTO>(
                         dto, (r, d) => r.OnPlayerAppearanceChanged(d));
+                });
+
+            connection.On<EntityVitalChangedDTO>(
+                NetworkMethod.OnEntityVitalChanged, dto =>
+                {
+                    Dispatch<IEntityNetworkReceiver, EntityVitalChangedDTO>(
+                        dto, (r, d) => r.OnEntityVitalChanged(d));
+                });
+
+            // --- Player Service ---
+            connection.On<CharacteristicInstanceDTO>(
+                NetworkMethod.OnPlayerCharacteristicSync, dto =>
+                {
+                    Dispatch<IPlayerNetworkReceiver, CharacteristicInstanceDTO>(
+                        dto, (r, d) => r.OnPlayerCharacteristicSync(dto));
+                });
+
+            connection.On<InventoryItemChangedDTO>(
+                NetworkMethod.OnInventoryItemChanged, dto =>
+                {
+                    Dispatch<IPlayerNetworkReceiver, InventoryItemChangedDTO>(
+                        dto, (r, d) => r.OnInventoryItemChanged(dto));
+                });
+
+            connection.On<object>(
+                NetworkMethod.OnInventoryCleared, dto =>
+                {
+                    Dispatch<IPlayerNetworkReceiver, object>(
+                        dto, (r, d) => r.OnInventoryCleared());
+                });
+
+            // --- Setting Service ---
+            connection.On<RoomSpatialDTO>(
+                NetworkMethod.OnRoomSnapshotUpdated, dto =>
+                {
+                    Dispatch<ISettingNetworkReceiver, RoomSpatialDTO>(
+                        dto, (r, d) => r.OnRoomSnapshotUpdated(dto));
                 });
 
             IsBinded = true;

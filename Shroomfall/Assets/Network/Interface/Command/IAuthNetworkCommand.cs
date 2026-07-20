@@ -1,4 +1,4 @@
-﻿using Contract.DTO.Identity;
+﻿using Contract.DTO.Feature.Identity.Response;
 using System;
 using System.Threading.Tasks;
 
@@ -12,8 +12,7 @@ namespace Assets.Network.Interface.Command
         Task<TokenDTO> Register(
             string email,
             string password,
-            string fullName,
-            string preferredLocale);
+            string fullName);
         Task<TokenDTO> SteamAuth();
         Task<TokenDTO> RefreshToken(
             string refreshToken);

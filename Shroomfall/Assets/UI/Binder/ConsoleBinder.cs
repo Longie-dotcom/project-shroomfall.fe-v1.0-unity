@@ -25,25 +25,16 @@ public class ConsoleBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
+        yield return BindWhenReady<ConsoleService>(console => { consoleService = console; });
 
-        yield return BindWhenReady<ConsoleService>(console =>
-        {
-            consoleService = console;
-        });
-
-        // resolve dependencies
+        // Resolve dependencies
         consolePresenter = new ConsolePresenter(
             uiService,
             consoleService,
             consoleView);
 
-        GameLogger.Info(
-            Channel.System, 
-            "HUD: Utils components binded successfully");
+        GameLogger.Info(Channel.System, "HUD: Console components binded successfully");
     }
 
     private void OnDestroy()

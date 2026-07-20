@@ -24,23 +24,17 @@ public class CursorBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
 
         // Resolve dependencies
         cursorPresenter = new CursorPresenter(
             uiService,
             cursorView);
 
+        // Bind targets
         CursorTarget.OnTargetEnabled += cursorPresenter.BindTarget;
         CursorTarget.OnTargetDisabled += cursorPresenter.UnbindTarget;
-
-        var targets = FindObjectsByType<CursorTarget>(
-            FindObjectsSortMode.None);
-
-        foreach (var target in targets)
+        foreach (var target in FindObjectsByType<CursorTarget>(FindObjectsSortMode.None))
         {
             if (target.isActiveAndEnabled)
             {
@@ -48,9 +42,7 @@ public class CursorBinder : ComponentBinder
             }
         }
 
-        GameLogger.Info(
-            Channel.System,
-            "Cursor and cursor targets components binded successfully");
+        GameLogger.Info(Channel.System, $"[{nameof(CursorBinder)}] Cursor and cursor targets components binded successfully");
     }
 
     private void OnDestroy()

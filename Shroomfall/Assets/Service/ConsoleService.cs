@@ -3,7 +3,8 @@ using Assets.Network.Interface.Command;
 using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
-using Contract.DTO.Game;
+using Contract.DTO.Feature.Game.Command;
+using Contract.DTO.Feature.Game.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Service

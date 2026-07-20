@@ -12,8 +12,6 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private TextButton signUpButton;
     [SerializeField] private TextButton settingButton;
     [SerializeField] private TextButton quitButton;
-
-    [Header("Social Buttons")]
     [SerializeField] private Button instagramButton;
     [SerializeField] private Button facebookButton;
     [SerializeField] private Button tiktokButton;
@@ -27,7 +25,6 @@ public class MainMenuView : MonoBehaviour
     public event Action OnSignUpClicked;
     public event Action OnSettingClicked;
     public event Action OnQuitClicked;
-
     public event Action OnInstagramClicked;
     public event Action OnFacebookClicked;
     public event Action OnTiktokClicked;
@@ -44,8 +41,6 @@ public class MainMenuView : MonoBehaviour
         signUpButton.onClick.AddListener(() => { OnSignUpClicked?.Invoke(); });
         settingButton.onClick.AddListener(() => { OnSettingClicked?.Invoke(); });
         quitButton.onClick.AddListener(() => { OnQuitClicked?.Invoke(); });
-
-        // Social buttons
         instagramButton.onClick.AddListener(() => { OnInstagramClicked?.Invoke(); });
         facebookButton.onClick.AddListener(() => { OnFacebookClicked?.Invoke(); });
         tiktokButton.onClick.AddListener(() => { OnTiktokClicked?.Invoke(); });
@@ -58,6 +53,21 @@ public class MainMenuView : MonoBehaviour
     {
         gameObject.SetActive(visible);
         if (visible) RefreshLocalizedText();
+    }
+
+    public void SetInteractable(
+        bool interactable)
+    {
+        steamAuthButton.interactable = interactable;
+        signInButton.interactable = interactable;
+        signUpButton.interactable = interactable;
+        settingButton.interactable = interactable;
+        quitButton.interactable = interactable;
+        instagramButton.interactable = interactable;
+        facebookButton.interactable = interactable;
+        tiktokButton.interactable = interactable;
+        discordButton.interactable = interactable;
+        youtubeButton.interactable = interactable;
     }
 
     private void RefreshLocalizedText()

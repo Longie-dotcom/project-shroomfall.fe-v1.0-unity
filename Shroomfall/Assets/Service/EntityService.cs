@@ -3,8 +3,9 @@ using Assets.Network.Interface.Command;
 using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
-using Contract.DTO.Game;
-using Contract.DTO.Runtime;
+using Contract.DTO.Feature.Game.Response;
+using Contract.DTO.Runtime.EntityDomain;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -52,12 +53,18 @@ namespace Assets.Service
             entityState.UnloadEntitiesData();
         }
 
+        public void LoadEntitiesData(
+            IEnumerable<EntityInstanceDTO> entityList)
+        {
+            entityState.LoadEntitiesData(entityList);
+        }
+
         #region Senders
         #endregion
 
         #region Receivers
         public void OnEntityAdded(
-            EntityRuntimeDTO dto)
+            EntityInstanceDTO dto)
         {
             CoroutineRunner.Instance.Schedule(() =>
                 entityState.AddEntity(dto)
@@ -77,7 +84,7 @@ namespace Assets.Service
         {
             CoroutineRunner.Instance.Schedule(() => {
                 entityState.UpdateEntityPosition(
-                    dto.EntityInstanceID, 
+                    dto.EntityInstanceID,
                     new Vector2(dto.X, dto.Y),
                     dto.Direction,
                     dto.Action);
@@ -85,10 +92,12 @@ namespace Assets.Service
         }
 
         public void OnPlayerAppearanceUpdated(
-            PlayerAppearanceChangedDTO dto)
+            EntityAppearanceChangedDTO dto)
         {
             CoroutineRunner.Instance.Schedule(() => {
-                
+                entityState.UpdateEntityAppearance(
+                    dto.EntityInstanceID, 
+                    dto.Appearance);
             });
         }
         #endregion

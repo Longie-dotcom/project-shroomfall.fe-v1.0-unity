@@ -2,7 +2,7 @@
 using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
-using Contract.DTO.Connection;
+using Contract.DTO.Feature.Connection.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Service
@@ -56,11 +56,9 @@ namespace Assets.Service
         }
 
         public async Task CreateSession(
-            string playerDefinitionId,
             string roomDefinitionId)
         {
             await sessionNetworkCommand.CreateSession(
-                playerDefinitionId,
                 roomDefinitionId);
         }
         #endregion

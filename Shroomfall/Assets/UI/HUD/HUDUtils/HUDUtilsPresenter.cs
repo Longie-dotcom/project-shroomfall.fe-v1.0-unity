@@ -7,7 +7,7 @@ namespace Assets.UI.HUD.HUDUtils
     public class HUDUtilsPresenter : IDisposable
     {
         #region Attributes
-        private readonly PlayerService playerService;
+        private readonly GameService gameService;
         private readonly UIService uiService;
         private readonly HUDUtilsView hudUtilsView;
 
@@ -18,11 +18,11 @@ namespace Assets.UI.HUD.HUDUtils
         #endregion
 
         public HUDUtilsPresenter(
-            PlayerService playerService,
+            GameService gameService,
             UIService uiService,
             HUDUtilsView hudUtilsView)
         {
-            this.playerService = playerService;
+            this.gameService = gameService;
             this.uiService = uiService;
             this.hudUtilsView = hudUtilsView;
 
@@ -56,7 +56,10 @@ namespace Assets.UI.HUD.HUDUtils
 
         private void OnLogoutClicked()
         {
-            AsyncHelper.Run(async () => await playerService.LogoutAsync());
+            AsyncHelper.Run(uiService, async () =>
+            {
+                await gameService.PlayerLogout();
+            });
         }
         #endregion
     }

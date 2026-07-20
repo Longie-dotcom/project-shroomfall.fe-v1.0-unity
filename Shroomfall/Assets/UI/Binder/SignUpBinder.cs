@@ -13,7 +13,6 @@ public class SignUpBinder : ComponentBinder
 
     private UIService uiService;
     private GameService gameService;
-    private DefinitionService definitionService;
     #endregion
 
     #region Properties
@@ -26,31 +25,16 @@ public class SignUpBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
-
-        yield return BindWhenReady<GameService>(game =>
-        {
-            gameService = game;
-        });
-
-        yield return BindWhenReady<DefinitionService>(definition =>
-        {
-            definitionService = definition;
-        });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
+        yield return BindWhenReady<GameService>(game => { gameService = game; });
 
         // Resolve dependencies
         signUpPresenter = new SignUpPresenter(
             uiService,
             gameService,
-            definitionService,
             signUpView);
 
-        GameLogger.Info(
-            Channel.System,
-            "Sign Up UI components binded successfully");
+        GameLogger.Info(Channel.System, $"[{nameof(SignUpBinder)}] Sign Up UI components binded successfully");
     }
 
     private void OnDestroy()

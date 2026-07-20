@@ -4,8 +4,7 @@ using Assets.Network.Interface.Command;
 using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
-using Contract.DTO.Definition;
-using Contract.DTO.Design;
+using Assets.Utility;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -88,11 +87,6 @@ namespace Assets.Service
             return key;
         }
 
-        public async Task<ExistLocalesDTO> FetchLocales()
-        {
-            return await definitionNetworkCommand.FetchLocales(); 
-        }
-
         #region Senders
         public async Task RefreshDefinitions()
         {
@@ -100,7 +94,10 @@ namespace Assets.Service
 
             // Already latest version
             if (result == null)
+            {
+                GameLogger.Warning(Channel.Service, $"[{nameof(DefinitionService)}] No new definition updated.");
                 return;
+            }
 
             // Pernamently save to local file
             DefinitionStorage.Save(result);

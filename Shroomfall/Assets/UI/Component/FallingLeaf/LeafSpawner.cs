@@ -19,6 +19,9 @@ public class LeafSpawner : MonoBehaviour
     private const float Padding = 150f; // Off-screen clearance offset margin
     #endregion
 
+    #region Properties
+    #endregion
+
     #region Methods
     private void Awake()
     {
@@ -37,17 +40,21 @@ public class LeafSpawner : MonoBehaviour
 
     private void SpawnLeaf()
     {
-        if (leafPrefabs == null || leafPrefabs.Length == 0) return;
+        if (leafPrefabs == null || leafPrefabs.Length == 0)
+        {
+            Debug.LogError($"[{gameObject.name}] Cannot spawn leaf! The leafPrefabs array is empty or unassigned.", this);
+            return;
+        }
 
-        // 1. Calculate parent Canvas dimensions bounds
+        // Calculate parent Canvas dimensions bounds
         float halfWidth = canvasRect.rect.width / 2f;
         float halfHeight = canvasRect.rect.height / 2f;
 
         Vector2 startPoint = Vector2.zero;
         Vector2 endPoint = Vector2.zero;
 
-        // 2. Full-Screen Coverage Calculation:
-        // We randomly pick whether a leaf spawns along the Top boundary or the Right boundary.
+        // Full-Screen Coverage Calculation:
+        // Randomly pick whether a leaf spawns along the Top boundary or the Right boundary.
         // This distributes them evenly across the entire diagonal flow.
         if (Random.value > 0.5f)
         {
@@ -68,12 +75,12 @@ public class LeafSpawner : MonoBehaviour
             endPoint = new Vector2(-halfWidth - Padding, randomY - (halfHeight * 2f));
         }
 
-        // 3. Select and Instantiate a random animated Prefab asset
+        // Select and Instantiate a random animated Prefab asset
         GameObject chosenPrefab = leafPrefabs[Random.Range(0, leafPrefabs.Length)];
         GameObject leafGo = Instantiate(chosenPrefab, transform, false);
         leafGo.name = "FallingLeaf_Animated";
 
-        // 4. Force uniform UI positioning and randomized scale parameters
+        // Force uniform UI positioning and randomized scale parameters
         RectTransform leafRect = leafGo.GetComponent<RectTransform>();
         leafRect.anchorMin = new Vector2(0.5f, 0.5f);
         leafRect.anchorMax = new Vector2(0.5f, 0.5f);
@@ -82,7 +89,7 @@ public class LeafSpawner : MonoBehaviour
         float randomScale = Random.Range(leafScaleRange.x, leafScaleRange.y);
         leafRect.localScale = new Vector3(randomScale, randomScale, 1f);
 
-        // 5. Initialize the movement logic tracking
+        // Initialize the movement logic tracking
         if (!leafGo.TryGetComponent(out FallingLeaf leaf))
         {
             leaf = leafGo.AddComponent<FallingLeaf>();

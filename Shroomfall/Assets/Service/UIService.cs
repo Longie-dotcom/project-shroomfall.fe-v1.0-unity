@@ -34,17 +34,29 @@ namespace Assets.Service
             return Task.CompletedTask;
         }
 
-        public void ShowPopUp(
-            PopUpType type,
-            string message)
-        {
-            uiState.ShowPopUp(type, message);
-        }
-
         public void ApplyGameState(
             IGameState game)
         {
             uiState.ApplyGameState(game);
+        }
+
+        public void ShowToast(
+            ToastType type,
+            string message)
+        {
+            uiState.ShowToast(type, message);
+        }
+
+        public void ShowLoading(
+            bool isShown)
+        {
+            uiState.ShowLoading(isShown);
+        }
+
+        public void SetGlobalInteractable(
+            bool interactable)
+        {
+            uiState.SetGlobalInteractable(interactable);
         }
 
         public void SetCursor(

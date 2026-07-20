@@ -5,8 +5,9 @@ using UnityEngine;
 [Serializable]
 public class ItemAsset
 {
-    public string itemID;
+    public string id;
     public Sprite icon;
+    public AnimatorOverrideController animatorOverride;
 }
 
 [CreateAssetMenu(menuName = "Item/Item Catalog")]
@@ -27,23 +28,32 @@ public class ItemCatalogSO : ScriptableObject
         BuildLookup();
     }
 
-    public void BuildLookup()
+    public bool TryGet(
+        string id,
+        out ItemAsset asset)
+    {
+        return lookup.TryGetValue(id, out asset);
+    }
+
+    public IReadOnlyList<ItemAsset> GetAll()
+    {
+        return items;
+    }
+
+    private void BuildLookup()
     {
         lookup = new Dictionary<string, ItemAsset>();
 
-        foreach (var i in items)
+        foreach (var item in items)
         {
-            lookup[i.itemID] = i;
-        }
-    }
+            if (item == null)
+                continue;
 
-    public bool TryGet(
-        string tileID,
-        out ItemAsset asset)
-    {
-        return lookup.TryGetValue(
-            tileID,
-            out asset);
+            if (string.IsNullOrEmpty(item.id))
+                continue;
+
+            lookup[item.id] = item;
+        }
     }
     #endregion
 }

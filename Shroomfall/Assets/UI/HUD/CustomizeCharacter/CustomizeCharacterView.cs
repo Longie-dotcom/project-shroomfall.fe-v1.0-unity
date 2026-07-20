@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Contract.Enum.EntityDomain;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,22 +13,13 @@ public class CustomizeCharacterView : MonoBehaviour
     [SerializeField] private Button skinToRightButton;
 
     [Header("Scrolls")]
-    [SerializeField] private ScrollCollector hairScroll;
-    [SerializeField] private ScrollCollector eyesScroll;
-    [SerializeField] private ScrollCollector shirtScroll;
-    [SerializeField] private ScrollCollector pantScroll;
+    [SerializeField] private ScrollCollector skinScroll;
 
-    [Header("HSVs")]
-    [SerializeField] private HSVCollector hairColorCollector;
-    [SerializeField] private HSVCollector pantColorCollector;
+    [Header("Colors")]
     [SerializeField] private HSVCollector skinColorCollector;
 
-    [Header("Previews")]
-    [SerializeField] private Image hair;
-    [SerializeField] private Image eyes;
-    [SerializeField] private Image shirt;
-    [SerializeField] private Image pant;
-    [SerializeField] private Image skin;
+    [Header("Preview")]
+    [SerializeField] private EntityPreviewView preview;
     #endregion
 
     #region Properties
@@ -35,14 +27,7 @@ public class CustomizeCharacterView : MonoBehaviour
     public event Action OnSkinToLeftClicked;
     public event Action OnSkinToRightClicked;
     public event Action OnViewShown;
-
-    public event Action<string> OnHairChanged;
-    public event Action<string> OnEyesChanged;
-    public event Action<string> OnShirtChanged;
-    public event Action<string> OnPantChanged;
-
-    public event Action<Color> OnHairColorChanged;
-    public event Action<Color> OnPantColorChanged;
+    public event Action<string> OnSkinChanged;
     public event Action<Color> OnSkinColorChanged;
     #endregion
 
@@ -55,25 +40,10 @@ public class CustomizeCharacterView : MonoBehaviour
         skinToRightButton.onClick.AddListener(() => OnSkinToRightClicked?.Invoke());
 
         // Scrolls
-        hairScroll.OnValueChanged += v => OnHairChanged?.Invoke(v);
-        eyesScroll.OnValueChanged += v => OnEyesChanged?.Invoke(v);
-        shirtScroll.OnValueChanged += v => OnShirtChanged?.Invoke(v);
-        pantScroll.OnValueChanged += v => OnPantChanged?.Invoke(v);
+        skinScroll.OnValueChanged += v => OnSkinChanged?.Invoke(v);
 
         // Colors
-        hairColorCollector.OnColorChanged += c => OnHairColorChanged?.Invoke(c);
-        pantColorCollector.OnColorChanged += c => OnPantColorChanged?.Invoke(c);
         skinColorCollector.OnColorChanged += c => OnSkinColorChanged?.Invoke(c);
-    }
-
-    void Start()
-    {
-
-    }
-
-    void Update()
-    {
-
     }
 
     void OnEnable()
@@ -82,97 +52,31 @@ public class CustomizeCharacterView : MonoBehaviour
     }
 
     public void ApplyCurrentSelection(
-        string hairId,
-        string eyesId,
-        string shirtId,
-        string pantId,
-
-        Color hairColor,
-        Color pantColor,
+        string skinId,
         Color skinColor)
     {
-        hairScroll.SetCurrentByID(hairId);
-        eyesScroll.SetCurrentByID(eyesId);
-        shirtScroll.SetCurrentByID(shirtId);
-        pantScroll.SetCurrentByID(pantId);
-
-        hairColorCollector.SetCurrentByColor(hairColor);
-        pantColorCollector.SetCurrentByColor(pantColor);
+        skinScroll.SetCurrentByID(skinId);
         skinColorCollector.SetCurrentByColor(skinColor);
     }
 
-    public void SetHairValues(
+    public void SetSkinValues(
         List<ScrollValue> values, int startIndex = 0)
     {
-        hairScroll.SetValues(values, startIndex);
-    }
-
-    public void SetEyesValues(
-        List<ScrollValue> values, int startIndex = 0)
-    {
-        eyesScroll.SetValues(values, startIndex);
-    }
-
-    public void SetShirtValues(
-        List<ScrollValue> values, int startIndex = 0)
-    {
-        shirtScroll.SetValues(values, startIndex);
-    }
-
-    public void SetPantValues(
-        List<ScrollValue> values, int startIndex = 0)
-    {
-        pantScroll.SetValues(values, startIndex);
-    }
-
-    public void SetHairPreview(
-        Sprite sprite,
-        Color color)
-    {
-        hair.sprite = sprite;
-        hair.color = color;
-        hair.enabled = sprite != null;
-    }
-
-    public void SetEyesPreview(
-        Sprite sprite)
-    {
-        eyes.sprite = sprite;
-        eyes.enabled = sprite != null;
-    }
-
-    public void SetShirtPreview(
-        Sprite sprite)
-    {
-        shirt.sprite = sprite;
-        shirt.enabled = sprite != null;
-    }
-
-    public void SetPantPreview(
-        Sprite sprite, 
-        Color color)
-    {
-        pant.sprite = sprite;
-        pant.color = color;
-        pant.enabled = sprite != null;
+        skinScroll.SetValues(values, startIndex);
     }
 
     public void SetSkinPreview(
-        Sprite sprite, 
-        Color color)
+        EntityAsset entity,
+        Color color,
+        EntityDirection direction)
     {
-        skin.sprite = sprite;
-        skin.color = color;
-        skin.enabled = sprite != null;
+        preview.Apply(entity, color, direction);
     }
 
-    public void SetFinishButtonEnabled(
-        bool enabled)
+    public void SetInteractable(
+        bool interactable)
     {
-        if (finishButton == null)
-            return;
-
-        finishButton.interactable = enabled;
+        finishButton.interactable = interactable;
     }
     #endregion
 }

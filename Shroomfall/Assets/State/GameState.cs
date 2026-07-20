@@ -19,6 +19,7 @@ namespace Assets.State
 
         public event Action<IGameState> OnRequestedNewScene;
         public event Action<IGameState> OnChangedPhase;
+        public event Action<string> OnWorldLoaded;
         #endregion
 
         public GameState() { }
@@ -95,6 +96,12 @@ namespace Assets.State
 
             Phase = phaseStack.Pop();
             OnChangedPhase?.Invoke(this);
+        }
+
+        public void LoadWorld(
+            string roomDefinitionId)
+        {
+            OnWorldLoaded?.Invoke(roomDefinitionId);
         }
         #endregion
     }

@@ -5,8 +5,8 @@ using UnityEngine;
 public class InventoryView : MonoBehaviour
 {
     #region Attributes
-    [SerializeField] private SlotView[] slots;
-    [SerializeField] private SlotItemView slotItemPrefab;
+    [SerializeField] private Slot[] slots;
+    [SerializeField] private SlotItem slotItemPrefab;
 
     private int selectedIndex = 0;
     #endregion
@@ -60,7 +60,8 @@ public class InventoryView : MonoBehaviour
         }
     }
 
-    public void Bind(InventoryItemViewModel[] items)
+    public void Bind(
+        InventoryItemViewModel[] items)
     {
         for (int i = 0; i < slots.Length; i++)
         {
@@ -75,13 +76,15 @@ public class InventoryView : MonoBehaviour
         }
     }
 
-    public void SubscribeToDrop(System.Action<int, int> callback)
+    public void SubscribeToDrop(
+        Action<int, int> callback)
     {
         foreach (var slot in slots)
             slot.OnItemDropped += callback;
     }
 
-    public void UnsubscribeToDrop(System.Action<int, int> callback)
+    public void UnsubscribeToDrop(
+        Action<int, int> callback)
     {
         foreach (var slot in slots)
             slot.OnItemDropped -= callback;
@@ -95,7 +98,8 @@ public class InventoryView : MonoBehaviour
         }
     }
 
-    private void SelectIndex(int index)
+    private void SelectIndex(
+        int index)
     {
         selectedIndex = index;
 

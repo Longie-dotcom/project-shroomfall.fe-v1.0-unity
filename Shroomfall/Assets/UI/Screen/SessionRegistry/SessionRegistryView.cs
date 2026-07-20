@@ -9,27 +9,36 @@ using UnityEngine.UI;
 public class SessionRegistryView : MonoBehaviour
 {
     #region Attributes
-    [Header("Sub Views")]
-    [SerializeField] private SessionListView sessionListView;
-    [SerializeField] private SessionCreateView sessionCreateView;
+    [Header("Background")]
+    [SerializeField] private GameObject background;
 
-    [Header("Label")]
-    [SerializeField] private TMP_Text titleLabel;
+    [Header("Sub Views")]
+    [SerializeField] private SessionList sessionList;
+    [SerializeField] private SessionCreate sessionCreate;
+
+    [Header("Labels")]
+    [SerializeField] private TMP_Text viewLabel;
 
     [Header("Buttons")]
     [SerializeField] private Button backButton;
-    [SerializeField] private TextButton showListButton;
-    [SerializeField] private TextButton showCreateButton;
+
+    [Header("Selector")]
+    [SerializeField] private Selector tabSelector;
+
+    [Header("Tab Configuration Icons")]
+    [SerializeField] private Sprite listTabIcon;
+    [SerializeField] private Sprite createTabIcon;
+
+    private List<IconSelectModel> tabModels;
     #endregion
 
     #region Properties
     public event Action OnBackClicked;
-    public event Action<string> OnLoadSessionRequested;
     public event Action OnListViewShowned;
-    public event Action OnCreateSessionRequested;
     public event Action OnCreateViewShowned;
-    public event Action<string> OnPlayerSelected;
-    public event Action<string> OnRoomSelected;
+    public event Action<string> OnLoadSessionRequested;
+    public event Action OnCreateSessionRequested;
+    public event Action<string, bool> OnRoomSelected;
     #endregion
 
     #region Methods
@@ -37,88 +46,98 @@ public class SessionRegistryView : MonoBehaviour
     {
         // Buttons
         backButton.onClick.AddListener(() => { OnBackClicked?.Invoke(); });
-        showListButton.onClick.AddListener(() => { ShowListView(); });
-        showCreateButton.onClick.AddListener(() => { ShowCreateView(); });
+
+        // Selectors
+        tabSelector.Mode = SelectionMode.Single;
+        tabSelector.OnItemToggled += HandleTabChanged;
 
         // Forward list events
-        sessionListView.OnLoadSession += HandleLoadSession;
+        sessionList.OnLoadSession += (string id) => OnLoadSessionRequested?.Invoke(id);
 
         // Forward create events
-        sessionCreateView.OnCreateSession += HandleCreateSession;
-        sessionCreateView.OnPlayerSelected += HandlePlayerSelected;
-        sessionCreateView.OnRoomSelected += HandleRoomSelected;
+        sessionCreate.OnCreateSession += () => OnCreateSessionRequested?.Invoke();
+        sessionCreate.OnRoomSelectionChanged += (string id, bool isSelected) => OnRoomSelected?.Invoke(id, isSelected);
     }
 
     public void SetVisible(
         bool visible)
     {
+        background.SetActive(visible);
         gameObject.SetActive(visible);
-
         if (visible)
         {
+            // Initialize or update tab data structures
+            InitializeTabs();
+            tabSelector.Bind(tabModels, "list");
+
             RefreshLocalizedText();
             ShowListView();
         }
     }
 
-    public void ShowListView()
-    {
-        sessionListView.SetVisible(true);
-        sessionCreateView.SetVisible(false);
-        
-        OnListViewShowned?.Invoke();
-    }
-
-    public void ShowCreateView()
-    {
-        sessionListView.SetVisible(false);
-        sessionCreateView.SetVisible(true);
-
-        OnCreateViewShowned?.Invoke();
-    }
-
     public void RenderSessions(
-        List<SessionEntryViewModel> models)
+        List<SessionEntryModel> models)
     {
-        sessionListView.SetSessions(models);
+        sessionList.SetSessions(models);
     }
 
     public void RenderCreateIcons(
-        List<IconSelectViewModel> players,
-        List<IconSelectViewModel> rooms)
+        List<IconSelectModel> rooms)
     {
-        sessionCreateView.BindRoomIcons(rooms);
-        sessionCreateView.BindPlayerIcons(players);
+        sessionCreate.BindRoomIcons(rooms);
     }
 
-    private void HandleLoadSession(string sessionId)
+    public void SetInteractable(
+        bool interactable)
     {
-        OnLoadSessionRequested?.Invoke(sessionId);
+        sessionList.SetInteractable(interactable);
+        sessionCreate.SetInteractable(interactable);
     }
 
-    private void HandleCreateSession()
+    private void ShowListView()
     {
-        OnCreateSessionRequested?.Invoke();
+        sessionList.SetVisible(true);
+        sessionCreate.SetVisible(false);
+        OnListViewShowned?.Invoke();
     }
 
-    private void HandlePlayerSelected(string playerId)
+    private void ShowCreateView()
     {
-        OnPlayerSelected?.Invoke(playerId);
+        sessionList.SetVisible(false);
+        sessionCreate.SetVisible(true);
+        OnCreateViewShowned?.Invoke();
     }
 
-    private void HandleRoomSelected(string roomId)
+    private void HandleTabChanged(
+        IconSelectModel selectedItem,
+        bool isSelected)
     {
-        OnRoomSelected?.Invoke(roomId);
+        if (!isSelected) return;
+
+        switch (selectedItem.Id)
+        {
+            case "list":
+                ShowListView();
+                break;
+            case "create":
+                ShowCreateView();
+                break;
+        }
+    }
+
+    private void InitializeTabs()
+    {
+        tabModels = new List<IconSelectModel>
+        {
+            new IconSelectModel { Id = "list", Icon = listTabIcon, Name = UILocalizationTable.Get("session-registry.btn-list") },
+            new IconSelectModel { Id = "create", Icon = createTabIcon, Name = UILocalizationTable.Get("session-registry.btn-create") }
+        };
     }
 
     private void RefreshLocalizedText()
     {
         // Labels
-        titleLabel.text = UILocalizationTable.Get("session-registry.label-title");
-
-        // Buttons
-        showListButton.SetText(UILocalizationTable.Get("session-registry.btn-list"));
-        showCreateButton.SetText(UILocalizationTable.Get("session-registry.btn-create"));
+        viewLabel.text = UILocalizationTable.Get("session-registry.label-view");
     }
     #endregion
 }

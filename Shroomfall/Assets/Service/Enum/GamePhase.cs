@@ -4,16 +4,15 @@
     {
         // --- Menu Scene ---
         MainMenu,
-        SessionRegistry,
         SettingMenu,
         SignIn,
         SignUp,
 
         // --- Game Scene ---
+        SessionRegistry,
         InGame,
 
         // --- Global ---
-        Loading,
         Paused,
     }
 }

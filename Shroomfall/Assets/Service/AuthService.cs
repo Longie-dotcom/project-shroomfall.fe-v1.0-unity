@@ -4,7 +4,7 @@ using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
 using Assets.Utility;
-using Contract.DTO.Identity;
+using Contract.DTO.Feature.Identity.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Service
@@ -60,27 +60,24 @@ namespace Assets.Service
         public async Task Register(
             string email,
             string password,
-            string fullName,
-            string preferredLocale)
+            string fullName)
         {
             var result = await authNetworkCommand.Register(
                 email: email, 
                 password: password, 
-                fullName: fullName,
-                preferredLocale: preferredLocale);
+                fullName: fullName);
 
             ConfigToken(result);
         }
 
-        public async Task<bool> Refresh(
-            TokenDTO cachedToken)
+        public async Task<bool> Refresh()
         {
             try
             {
                 // Prime the HTTP client header with the old access token so the backend permits the call
-                HttpCaller.SetBearerToken(cachedToken.AccessToken);
+                HttpCaller.SetBearerToken(authState.Token);
 
-                var result = await authNetworkCommand.RefreshToken(cachedToken.RefreshToken);
+                var result = await authNetworkCommand.RefreshToken(authState.Token);
 
                 ConfigToken(result);
 
@@ -98,12 +95,6 @@ namespace Assets.Service
 
             ConfigToken(result);
         }
-
-        public void ApplyCachedToken(
-            TokenDTO token)
-        {
-            ConfigToken(token);
-        }
         #endregion
 
         #region Receivers
@@ -112,9 +103,6 @@ namespace Assets.Service
         private void ConfigToken(
             TokenDTO token)
         {
-            // Persist token
-            SecureStorage.Save(token);
-            
             // Configure http
             HttpCaller.SetBearerToken(token.AccessToken);
             

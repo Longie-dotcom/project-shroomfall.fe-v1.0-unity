@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1541ee914b6c3449b7bd21066cd531, type: 3}
+  m_Name: RoomCatalog
+  m_EditorClassIdentifier: 
+  rooms:
+  - id: forest
+    icon: {fileID: 8870926279964906482, guid: 547cf475fa3017f439ee0a1879185ce3, type: 3}
+    roomPrefab: {fileID: 2674681089124376134, guid: e330664a3c8e70644b0d54ac06677ec7, type: 3}
+  - id: island
+    icon: {fileID: 488459130, guid: 547cf475fa3017f439ee0a1879185ce3, type: 3}
+    roomPrefab: {fileID: 7197862487767745562, guid: a5ae1fa17419c7347b5442f18849db04, type: 3}
+  - id: village
+    icon: {fileID: 488459130, guid: 547cf475fa3017f439ee0a1879185ce3, type: 3}
+    roomPrefab: {fileID: 4724268051159474529, guid: d221990a9c30a524895c9e817794febb, type: 3}

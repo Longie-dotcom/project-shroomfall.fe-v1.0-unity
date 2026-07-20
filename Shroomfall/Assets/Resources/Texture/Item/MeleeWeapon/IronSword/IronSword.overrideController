@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: IronSword
+  m_Controller: {fileID: 9100000, guid: d8a1140b5290619468f6ba1f6e6edaa6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 83dd29d3dda0d9443a97397dbabbe9b9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a6f472bc3b5054c489e60eab9aef5f8d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: bebb930da189e7842a2ff371003380b6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b129c5b3a0d35d14eb6f33012f4d1331, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 90cd66f0af5117c4fbe269ec3778e1a1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a0ced1bc8a0ec674ea5cef1657c8ba53, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 447d5a1c9b02fb743aafab2908f3aaaa, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4da82d4c2fc07db40841a7a4c53dd7e9, type: 2}

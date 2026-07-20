@@ -1,3 +1,4 @@
+using Assets.LocalStorage;
 using Assets.Network;
 using Assets.Network.Handler;
 using Assets.Service;
@@ -19,22 +20,22 @@ namespace Assets.Core
         #region Methods
         private void Awake()
         {
-            GameLogger.Info(
-                Channel.System, 
-                "Game services are initializing");
+            GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] Game services are initializing");
 
             // Make sure coroutine runner exists
             var runner = CoroutineRunner.Instance;
 
+            // Initialize Storage Path
+            UserProfileStorage.Initialize();
+            DefinitionStorage.Initialize();
+
+            GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] Storage path initialization successfully.");
+
             // Initialize Steam API
             if (!SteamAPI.Init())
-                GameLogger.Info(
-                    Channel.System,
-                    "SteamAPI initialization failed, did you just turn off Steam? ;)");
+                GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] SteamAPI initialization failed, did you just turn off Steam? ;)");
 
-            GameLogger.Info(
-                Channel.System,
-                "SteamAPI initialization successfully.");
+            GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] SteamAPI initialization successfully.");
 
             // --- Instantiate services ---
             var authService = new AuthService();
@@ -48,9 +49,7 @@ namespace Assets.Core
             var uiService = new UIService();
             var networkService = new NetworkService();
 
-            GameLogger.Info(
-                Channel.System,
-                "Instantiate services successfully");
+            GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] Instantiate services successfully");
 
             // --- Pre-network Auth (HTTP) ---
             var preAuthSession = new AuthNetworkHandler();
@@ -59,9 +58,7 @@ namespace Assets.Core
             var preDefinitionSession = new DefinitionNetworkHandler();
             definitionService.BindNetworkCommand(preDefinitionSession);
 
-            GameLogger.Info(
-                Channel.System,
-                "Bind http pre-session for Auth Service successfully");
+            GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] Bind http pre-session for Auth Service successfully");
 
             // --- Register services --- 
 
@@ -76,9 +73,7 @@ namespace Assets.Core
             ServiceLocator.Register<UIService>(uiService);
             ServiceLocator.Register<NetworkService>(networkService);
 
-            GameLogger.Info(
-                Channel.System,
-                "Register services to service locator successfully");
+            GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] Register services to service locator successfully");
 
             // --- Initialize services ---
             runner.StartCoroutine(
@@ -121,9 +116,7 @@ namespace Assets.Core
             yield return uiService.InitializeAsync().AsCoroutine();
             yield return networkService.InitializeAsync().AsCoroutine();
 
-            GameLogger.Info(
-                Channel.System, 
-                "All services initialized successfully");
+            GameLogger.Info(Channel.System, $"[{nameof(Bootstrapper)}] All services initialized successfully");
 
             // --- Start game ---
             yield return gameService.StartApplication();

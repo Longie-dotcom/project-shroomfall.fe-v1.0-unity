@@ -1,4 +1,4 @@
-﻿using Contract.DTO.Design;
+﻿using Contract.DTO.Feature.Design.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Network.Interface.Command
@@ -8,6 +8,5 @@ namespace Assets.Network.Interface.Command
         #nullable enable
         Task<DefinitionSnapshotDTO?> Refresh(
             long version);
-        Task<ExistLocalesDTO> FetchLocales();
     }
 }

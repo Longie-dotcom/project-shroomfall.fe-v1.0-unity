@@ -1,8 +1,8 @@
 ﻿using Assets.Network.Interface.Command;
 using Assets.Network.Interface.Receiver;
 using Assets.Service;
-using Contract.DTO.Game;
-using Contract.DTO.Runtime;
+using Contract.DTO.Feature.Game.Response;
+using Contract.DTO.Runtime.EntityDomain;
 
 namespace Assets.Network.Handler
 {
@@ -29,7 +29,7 @@ namespace Assets.Network.Handler
         }
 
         public void OnEntitySpawned(
-            EntityRuntimeDTO dto)
+            EntityInstanceDTO dto)
         {
             entityService.OnEntityAdded(dto);
         }
@@ -47,9 +47,15 @@ namespace Assets.Network.Handler
         }
 
         public void OnPlayerAppearanceChanged(
-            PlayerAppearanceChangedDTO dto)
+            EntityAppearanceChangedDTO dto)
         {
             entityService.OnPlayerAppearanceUpdated(dto);
+        }
+
+        public void OnEntityVitalChanged(
+            EntityVitalChangedDTO dto)
+        {
+            throw new System.NotImplementedException();
         }
         #endregion
     }

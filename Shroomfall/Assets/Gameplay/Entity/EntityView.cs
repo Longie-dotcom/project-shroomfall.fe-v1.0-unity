@@ -1,37 +1,52 @@
 ﻿using Contract.Enum.EntityDomain;
-using System;
 using UnityEngine;
 
-public abstract class EntityView : MonoBehaviour
+public class EntityView : MonoBehaviour
 {
     #region Attributes
-    [SerializeField] private EntityVisualView visualView;
-    [SerializeField] private EntityAnimationController animationController;
+    [SerializeField] private VisualView visualView;
     #endregion
 
     #region Properties
-    public Guid ID { get; private set; }
+    public string ID { get; private set; }
     #endregion
 
     #region Methods
-    public virtual void Initialize(
-        Guid id, 
-        Vector2 startPosition)
+    public void Initialize(
+        string id,
+        Vector2 startPosition,
+        EntityDirection dir,
+        EntityAction action,
+        EntityAsset entity,
+        Color color,
+        string name = null)
     {
         ID = id;
-        transform.position = startPosition;
+
+        ApplyPosition(startPosition);
+
+        ApplyAppearance(entity, color, name);
+
+        SetDirection(dir);
+        SetAction(action);
     }
 
     public void SetDirection(
         EntityDirection dir)
     {
-        animationController.SetDirection(dir);
+        visualView.SetDirection(dir);
     }
 
     public void SetAction(
         EntityAction action)
     {
-        animationController.SetAction(action);
+        visualView.SetAction(action);
+    }
+
+    public void HoldItem(
+        ItemAsset item)
+    {
+        visualView.HoldItem(item);
     }
 
     public virtual void ApplyPosition(
@@ -39,6 +54,14 @@ public abstract class EntityView : MonoBehaviour
     {
         Vector3 targetPos = new Vector3(pos.x, pos.y, 0);
         transform.position = targetPos;
+    }
+
+    public void ApplyAppearance(
+        EntityAsset entity,
+        Color color,
+        string name)
+    {
+        visualView.ApplyAppearance(entity, color, name);
     }
     #endregion
 }

@@ -20,6 +20,13 @@ namespace Assets.Utility
 {
     public static class CoroutineTaskExtension
     {
+        #region Attributes
+        #endregion
+
+        #region Properties
+        #endregion
+
+        #region Methods
         public static IEnumerator AsCoroutine(this Task task)
         {
             while (!task.IsCompleted)
@@ -28,5 +35,6 @@ namespace Assets.Utility
             if (task.IsFaulted)
                 throw task.Exception;
         }
+        #endregion
     }
 }

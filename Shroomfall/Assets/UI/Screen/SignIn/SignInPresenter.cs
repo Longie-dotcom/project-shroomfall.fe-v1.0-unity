@@ -1,7 +1,5 @@
-﻿using Assets.Network.NetworkException;
-using Assets.Service;
+﻿using Assets.Service;
 using Assets.State;
-using Assets.UI.Enum;
 using Assets.Utility;
 using System;
 
@@ -47,11 +45,11 @@ namespace Assets.UI.Screen.SignIn
 
             // Outbound
             uiService.UIState.OnUIStateChanged -= OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged -= signInView.SetInteractable;
 
             // Inbound
             signInView.OnBackClicked -= OnBackClicked;
             signInView.OnSignInClicked -= OnSignInClicked;
-
             signInView.OnEmailChanged -= OnEmailChanged;
             signInView.OnPasswordChanged -= OnPasswordChanged;
         }
@@ -63,67 +61,13 @@ namespace Assets.UI.Screen.SignIn
 
             // Outbound
             uiService.UIState.OnUIStateChanged += OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged += signInView.SetInteractable;
 
             // Inbound
             signInView.OnBackClicked += OnBackClicked;
             signInView.OnSignInClicked += OnSignInClicked;
-
             signInView.OnEmailChanged += OnEmailChanged;
             signInView.OnPasswordChanged += OnPasswordChanged;
-        }
-
-        private void OnSignInClicked()
-        {
-            AsyncHelper.Run(async () =>
-            {
-                try
-                {
-                    await gameService.PlayerSignIn(email, password);
-                }
-                catch (AuthException ex)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        ex.Message
-                    );
-                }
-                catch (Exception)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        "Something went wrong. Please try again."
-                    );
-                }
-            });
-        }
-
-        private void OnEmailChanged(string v)
-        {
-            email = v;
-
-            isEmailValid = !string.IsNullOrWhiteSpace(email) && email.Contains("@");
-            signInView.SetEmailValid(isEmailValid);
-
-            UpdateSignInButton();
-        }
-
-        private void OnPasswordChanged(string v)
-        {
-            password = v;
-
-            isPasswordValid = !string.IsNullOrWhiteSpace(password);
-            signInView.SetPasswordValid(isPasswordValid);
-
-            UpdateSignInButton();
-        }
-
-        private void UpdateSignInButton()
-        {
-            bool canSignIn = 
-                isEmailValid && 
-                isPasswordValid;
-
-            signInView.SetSignInInteractable(canSignIn);
         }
 
         private void OnUIStateChanged(
@@ -135,6 +79,38 @@ namespace Assets.UI.Screen.SignIn
         private void OnBackClicked()
         {
             gameService.PopPhase();
+        }
+
+        private void OnSignInClicked()
+        {
+            AsyncHelper.Run(uiService, async () =>
+            {
+                await gameService.PlayerSignIn(email, password);
+            });
+        }
+
+        private void OnEmailChanged(
+            string v)
+        {
+            email = v;
+            isEmailValid = !string.IsNullOrWhiteSpace(email) && email.Contains("@");
+            signInView.SetEmailValid(isEmailValid);
+            UpdateSignInButton();
+        }
+
+        private void OnPasswordChanged(
+            string v)
+        {
+            password = v;
+            isPasswordValid = !string.IsNullOrWhiteSpace(password);
+            signInView.SetPasswordValid(isPasswordValid);
+            UpdateSignInButton();
+        }
+
+        private void UpdateSignInButton()
+        {
+            bool canSignIn = isEmailValid && isPasswordValid;
+            signInView.SetSignInInteractable(canSignIn);
         }
         #endregion
     }

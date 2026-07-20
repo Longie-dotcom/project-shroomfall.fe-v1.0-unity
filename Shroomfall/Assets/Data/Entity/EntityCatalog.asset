@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b87b6e9516332740909308eacd87527, type: 3}
+  m_Name: EntityCatalog
+  m_EditorClassIdentifier: 
+  entities:
+  - id: archer
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: ec4401ebda093e64b8152cb8687d5de1, type: 2}
+  - id: warrior
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: c42cde406f0f7ed459e43f0f036c5ac9, type: 2}
+  - id: witch
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: bb1b1ca48fa19b946b2e4c0b3ed07320, type: 2}
+  - id: gray-shroom
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: 2fbe948d81f5850448649a165dcc4eda, type: 2}

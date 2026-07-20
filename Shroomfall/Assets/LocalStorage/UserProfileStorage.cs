@@ -9,49 +9,49 @@ namespace Assets.LocalStorage
     public static class UserProfileStorage
     {
         #region Attributes
+        private static string path;
         #endregion
 
         #region Properties
         #endregion
 
         #region Methods
+        public static void Initialize()
+        {
+            path = Path.Combine(
+                Application.persistentDataPath,
+                Configuration.SECURE_FILE_NAME);
+        }
+
         public static void Save(UserProfileDTO profile)
         {
             var json = JsonConvert.SerializeObject(profile, Formatting.Indented);
 
-            File.WriteAllText(GetPath(), json);
+            File.WriteAllText(path, json);
 
-            GameLogger.Info(Channel.Service,
-                $"[UserProfileStorage] Saved → {GetPath()}");
+            GameLogger.Info(Channel.Service, $"[{nameof(UserProfileStorage)}] Saved to {path}");
         }
 
         public static UserProfileDTO Load()
         {
-            if (!File.Exists(GetPath()))
+            if (!File.Exists(path))
                 return null;
 
-            var json = File.ReadAllText(GetPath());
+            var json = File.ReadAllText(path);
 
             var data = JsonConvert.DeserializeObject<UserProfileDTO>(json);
 
-            GameLogger.Info(Channel.Service,
-                "[UserProfileStorage] Loaded profile");
+            GameLogger.Info(Channel.Service, $"[{nameof(UserProfileStorage)}] Loaded profile");
 
             return data;
         }
 
         public static void Clear()
         {
-            if (File.Exists(GetPath()))
-                File.Delete(GetPath());
+            if (File.Exists(path))
+                File.Delete(path);
 
-            GameLogger.Info(Channel.Service,
-                "[UserProfileStorage] Cleared");
-        }
-
-        private static string GetPath()
-        {
-            return Path.Combine(Application.persistentDataPath, Configuration.USER_PROFILE_FILE_NAME);
+            GameLogger.Info(Channel.Service, $"[{nameof(UserProfileStorage)}] Cleared");
         }
         #endregion
     }

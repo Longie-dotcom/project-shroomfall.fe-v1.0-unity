@@ -7,6 +7,9 @@ using UnityEngine;
 public class SettingMenuBinder : ComponentBinder
 {
     #region Attributes
+    [Header("Asset Catalogs")]
+    [SerializeField] private LocaleCatalogSO localeCatalog;
+
     [SerializeField]
     private SettingMenuView settingMenuView;
     private SettingMenuPresenter settingMenuPresenter;
@@ -26,31 +29,19 @@ public class SettingMenuBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<GameService>(game =>
-        {
-            gameService = game;
-        });
-        
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
-
-        yield return BindWhenReady<SettingService>(setting =>
-        {
-            settingService = setting;
-        });
+        yield return BindWhenReady<GameService>(game => { gameService = game; });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
+        yield return BindWhenReady<SettingService>(setting => { settingService = setting; });
 
         // Resolve dependencies
         settingMenuPresenter = new SettingMenuPresenter(
             gameService,
             uiService,
             settingService,
-            settingMenuView);
+            settingMenuView,
+            localeCatalog);
 
-        GameLogger.Info(
-            Channel.System,
-            "Setting Menu UI components binded successfully");
+        GameLogger.Info(Channel.System, $"[{nameof(SettingMenuBinder)}] Setting Menu UI components binded successfully");
     }
 
     private void OnDestroy()

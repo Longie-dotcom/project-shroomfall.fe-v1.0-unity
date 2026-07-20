@@ -10,7 +10,6 @@ public class SignInView : MonoBehaviour
     [Header("Icons")]
     [SerializeField] private Sprite tickIcon;
     [SerializeField] private Sprite crossIcon;
-
     [SerializeField] private Image emailWarnIcon;
     [SerializeField] private Image passwordWarnIcon;
 
@@ -18,16 +17,16 @@ public class SignInView : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private TextButton signInButton;
 
-    [Header("Header")]
-    [SerializeField] private TMP_Text viewHeader;
-    [SerializeField] private TMP_Text emailHeader;
-    [SerializeField] private TMP_Text passwordHeader;
+    [Header("Labels")]
+    [SerializeField] private TMP_Text viewLabel;
+    [SerializeField] private TMP_Text emailLabel;
+    [SerializeField] private TMP_Text passwordLabel;
 
     [Header("Placeholders")]
     [SerializeField] private TMP_Text emailPlaceholder;
     [SerializeField] private TMP_Text passwordPlaceholder;
 
-    [Header("Inputs")]
+    [Header("Text Fields")]
     [SerializeField] private TMP_InputField emailTextField;
     [SerializeField] private TMP_InputField passwordTextField;
     #endregion
@@ -35,7 +34,6 @@ public class SignInView : MonoBehaviour
     #region Properties
     public event Action OnBackClicked;
     public event Action OnSignInClicked;
-
     public event Action<string> OnEmailChanged;
     public event Action<string> OnPasswordChanged;
     #endregion
@@ -56,7 +54,6 @@ public class SignInView : MonoBehaviour
         bool visible)
     {
         gameObject.SetActive(visible);
-
         if (visible) RefreshLocalizedText();
     }
 
@@ -80,19 +77,28 @@ public class SignInView : MonoBehaviour
         passwordWarnIcon.sprite = isValid ? tickIcon : crossIcon;
     }
 
+    public void SetInteractable(
+        bool interactable)
+    {
+        backButton.interactable = interactable;
+        signInButton.interactable = interactable;
+        emailTextField.interactable = interactable;
+        passwordTextField.interactable = interactable;
+    }
+
     private void RefreshLocalizedText()
     {
         // Button
         signInButton.SetText(UILocalizationTable.Get("sign-in.btn-signin"));
 
-        // Inputs
+        // Placeholders
         emailPlaceholder.text = UILocalizationTable.Get("sign-in.placeholder-email");
         passwordPlaceholder.text = UILocalizationTable.Get("sign-in.placeholder-password");
 
-        // Headers
-        viewHeader.text = UILocalizationTable.Get("sign-in.header");
-        emailHeader.text = UILocalizationTable.Get("sign-in.header-email");
-        passwordHeader.text = UILocalizationTable.Get("sign-in.header-password");
+        // Labels
+        viewLabel.text = UILocalizationTable.Get("sign-in.label-view");
+        emailLabel.text = UILocalizationTable.Get("sign-in.label-email");
+        passwordLabel.text = UILocalizationTable.Get("sign-in.label-password");
     }
     #endregion
 }

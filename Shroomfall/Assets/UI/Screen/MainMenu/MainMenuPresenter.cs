@@ -1,8 +1,6 @@
-﻿using Assets.Network.NetworkException;
-using Assets.Service;
+﻿using Assets.Service;
 using Assets.Service.Enum;
 using Assets.State;
-using Assets.UI.Enum;
 using Assets.Utility;
 using System;
 using UnityEngine;
@@ -42,6 +40,7 @@ namespace Assets.UI.Screen.SettingMenu
 
             // Outbound
             uiService.UIState.OnUIStateChanged -= OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged -= mainMenuView.SetInteractable;
 
             // Inbound
             mainMenuView.OnSteamAuthClicked -= OnSteamAuthClicked;
@@ -63,6 +62,7 @@ namespace Assets.UI.Screen.SettingMenu
 
             // Outbound
             uiService.UIState.OnUIStateChanged += OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged += mainMenuView.SetInteractable;
 
             // Inbound
             mainMenuView.OnSteamAuthClicked += OnSteamAuthClicked;
@@ -77,28 +77,17 @@ namespace Assets.UI.Screen.SettingMenu
             mainMenuView.OnYoutubeClicked += OnYoutubeClicked;
         }
 
+        private void OnUIStateChanged(
+            UIState state)
+        {
+            mainMenuView.SetVisible(state.ShowMainMenu);
+        }
+
         private void OnSteamAuthClicked()
         {
-            AsyncHelper.Run(async () =>
+            AsyncHelper.Run(uiService, async () =>
             {
-                try
-                {
-                    await gameService.PlayerSteamAuthenticate();
-                }
-                catch (AuthException ex)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        ex.Message
-                    );
-                }
-                catch (Exception)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        "Something went wrong. Please try again."
-                    );
-                }
+                await gameService.PlayerSteamAuthenticate();
             });
         }
 
@@ -119,26 +108,9 @@ namespace Assets.UI.Screen.SettingMenu
 
         private void OnQuitClicked()
         {
-            AsyncHelper.Run(async () =>
+            AsyncHelper.Run(uiService, async () =>
             {
-                try
-                {
-                    await gameService.QuitGame();
-                }
-                catch (AuthException ex)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        ex.Message
-                    );
-                }
-                catch (Exception)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        "Something went wrong. Please try again."
-                    );
-                }
+                await gameService.QuitGame();
             });
         }
 
@@ -167,18 +139,13 @@ namespace Assets.UI.Screen.SettingMenu
             OpenSocialLink(Configuration.YOUTUBE_URL);
         }
 
-        private static void OpenSocialLink(string url)
+        private static void OpenSocialLink(
+            string url)
         {
             if (string.IsNullOrWhiteSpace(url))
                 return;
 
             Application.OpenURL(url);
-        }
-
-        private void OnUIStateChanged(
-            UIState state)
-        {
-            mainMenuView.SetVisible(state.ShowMainMenu);
         }
         #endregion
     }

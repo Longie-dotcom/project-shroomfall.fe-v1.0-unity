@@ -8,22 +8,16 @@ public class SessionRegistryBinder : ComponentBinder
 {
     #region Attributes
     [Header("Asset Catalogs")]
-    [SerializeField] private EntityPartCatalog skinCatalog;
-    [SerializeField] private EntityPartCatalog hairCatalog;
-    [SerializeField] private EntityPartCatalog eyesCatalog;
-    [SerializeField] private EntityPartCatalog shirtCatalog;
-    [SerializeField] private EntityPartCatalog pantCatalog;
-
-    [SerializeField] private RoomIconCatalogSO roomIconCatalog;
-    [SerializeField] private PlayerIconCatalogSO playerIconCatalog;
+    [SerializeField] private EntityCatalogSO entityCatalog;
+    [SerializeField] private RoomCatalogSO roomCatalog;
 
     [SerializeField]
     private SessionRegistryView sessionRegistryView;
     private SessionRegistryPresenter sessionRegistryPresenter;
 
     private UIService uiService;
-    private GameService gameService;
     private SessionService sessionService;
+    private GameService gameService;
     private DefinitionService definitionService;
     #endregion
 
@@ -37,25 +31,10 @@ public class SessionRegistryBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<UIService>(ui =>
-        {
-            uiService = ui;
-        });
-
-        yield return BindWhenReady<GameService>(game =>
-        {
-            gameService = game;
-        });
-
-        yield return BindWhenReady<SessionService>(session =>
-        {
-            sessionService = session;
-        });
-
-        yield return BindWhenReady<DefinitionService>(definition =>
-        {
-            definitionService = definition;
-        });
+        yield return BindWhenReady<UIService>(ui => { uiService = ui; });
+        yield return BindWhenReady<SessionService>(session => { sessionService = session; });
+        yield return BindWhenReady<GameService>(game => { gameService = game; });
+        yield return BindWhenReady<DefinitionService>(definition => { definitionService = definition; });
 
         // Resolve dependencies
         sessionRegistryPresenter = new SessionRegistryPresenter(
@@ -64,17 +43,10 @@ public class SessionRegistryBinder : ComponentBinder
             gameService,
             definitionService,
             sessionRegistryView,
-            skinCatalog,
-            hairCatalog,
-            eyesCatalog,
-            shirtCatalog,
-            pantCatalog,
-            roomIconCatalog,
-            playerIconCatalog);
+            entityCatalog,
+            roomCatalog);
 
-        GameLogger.Info(
-            Channel.System,
-            "Session Registry UI components binded successfully");
+        GameLogger.Info(Channel.System, $"[{nameof(SessionRegistryBinder)}] Session Registry UI components binded successfully");
     }
 
     private void OnDestroy()

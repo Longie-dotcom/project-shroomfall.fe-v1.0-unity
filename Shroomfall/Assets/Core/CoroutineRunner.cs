@@ -18,9 +18,7 @@ namespace Assets.Core
             {
                 if (instance == null)
                 {
-                    instance = new GameObject("[CoroutineRunner]")
-                        .AddComponent<CoroutineRunner>();
-
+                    instance = new GameObject("[CoroutineRunner]").AddComponent<CoroutineRunner>();
                     DontDestroyOnLoad(instance.gameObject);
                 }
                 return instance;
@@ -29,14 +27,6 @@ namespace Assets.Core
         #endregion
 
         #region Methods
-        public void Schedule(Action action)
-        {
-            lock (actions)
-            {
-                actions.Enqueue(action);
-            }
-        }
-
         private void Update()
         {
             while (true)
@@ -57,6 +47,15 @@ namespace Assets.Core
         private void OnApplicationQuit()
         {
             _ = ServiceLocator.ShutdownAll();
+        }
+
+        public void Schedule(
+            Action action)
+        {
+            lock (actions)
+            {
+                actions.Enqueue(action);
+            }
         }
         #endregion
     }

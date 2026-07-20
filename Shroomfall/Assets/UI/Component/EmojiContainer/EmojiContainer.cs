@@ -10,7 +10,7 @@ public class EmojiContainer : MonoBehaviour
     [SerializeField] private RectTransform content;
 
     [Header("Data")]
-    [SerializeField] private EmojiCatalog database;
+    [SerializeField] private EmojiCatalogSO database;
     [SerializeField] private EmojiItem itemPrefab;
 
     [Header("Inputs")]
@@ -47,7 +47,7 @@ public class EmojiContainer : MonoBehaviour
 
         string lowerFilter = filter.ToLower();
 
-        foreach (var emoji in database.emojis)
+        foreach (var emoji in database.GetAll())
         {
             // If filter exists, skip non-matching emojis
             if (!string.IsNullOrEmpty(lowerFilter))

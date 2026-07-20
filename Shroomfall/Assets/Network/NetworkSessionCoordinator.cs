@@ -85,9 +85,7 @@ namespace Assets.Network
             // --- Ensure everything is ready ---
             await networkService.WaitUntilReady();
 
-            GameLogger.Info(
-                Channel.System, 
-                "Network session started successfully");
+            GameLogger.Info(Channel.System, $"[{nameof(NetworkSessionCoordinator)}] Network session started successfully");
         }
 
         public Task EndSessionAsync()
@@ -110,9 +108,7 @@ namespace Assets.Network
             session = null;
             setting = null;
 
-            GameLogger.Info(
-                Channel.System, 
-                "Network session ended");
+            GameLogger.Info(Channel.System, $"[{nameof(NetworkSessionCoordinator)}] Network session ended");
 
             // --- Pre-network Auth and Definition (HTTP) ---
             var authService = ServiceLocator.Get<AuthService>();
@@ -123,9 +119,7 @@ namespace Assets.Network
             var preDefinitionSession = new DefinitionNetworkHandler();
             definitionService.BindNetworkCommand(preDefinitionSession);
 
-            GameLogger.Info(
-                Channel.System, 
-                "Re-bind http pre-session for Auth Service successfully");
+            GameLogger.Info(Channel.System, $"[{nameof(NetworkSessionCoordinator)}] Re-bind http pre-session for Auth Service successfully");
 
             return Task.CompletedTask;
         }

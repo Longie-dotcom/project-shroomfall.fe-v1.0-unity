@@ -1,5 +1,5 @@
 ﻿using Assets.Network.Interface.Base;
-using Contract.DTO.Game;
+using Contract.DTO.Feature.Game.Response;
 
 namespace Assets.Network.Interface.Receiver
 {

@@ -8,8 +8,8 @@ public class CursorView : MonoBehaviour
     [SerializeField] private Texture2D defaultCursor;
     [SerializeField] private Texture2D hoverCursor;
     [SerializeField] private Texture2D clickCursor;
-    [SerializeField] private Texture2D disabledCursor;
     [SerializeField] private Texture2D dragCursor;
+    [SerializeField] private Texture2D textCursor;
 
     [SerializeField] private Vector2 hotSpot = Vector2.zero;
 
@@ -32,24 +32,15 @@ public class CursorView : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
-
-    public void Apply(CursorType type)
+    public void Apply(
+        CursorType type)
     {
         Texture2D texture = type switch
         {
             CursorType.Hover => hoverCursor,
             CursorType.Click => clickCursor,
-            CursorType.Disabled => disabledCursor,
             CursorType.Drag => dragCursor,
+            CursorType.Text => textCursor,
             _ => defaultCursor
         };
 

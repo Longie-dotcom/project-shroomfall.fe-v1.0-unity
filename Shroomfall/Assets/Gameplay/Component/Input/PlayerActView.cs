@@ -26,7 +26,9 @@ public class PlayerActView : MonoBehaviour
     public event Action<Vector2> OnMoved;
 
     // LOW-FREQUENCY ROUTE: Handled by your Inventory/Combat System via HTTP
-    public event Action OnItemUsed;
+    public event Action<Vector2> OnItemUsed;
+
+    public event Action OnInteract;
     #endregion
 
     #region Methods
@@ -43,10 +45,17 @@ public class PlayerActView : MonoBehaviour
 
         bool isClicked = Input.GetMouseButtonDown(0);
         bool isMoving = dir != Vector2.zero;
+        bool isInteract = Input.GetKeyDown(KeyCode.E);
 
         if (isMoving)
         {
             currentDirection = Vector2ToDirection(dir, currentDirection);
+        }
+
+        if (isInteract)
+        {
+            OnInteract?.Invoke();
+            return;
         }
 
         // ========================================================
@@ -54,11 +63,21 @@ public class PlayerActView : MonoBehaviour
         // ========================================================
         if (isClicked)
         {
-            // Instantly predict visual swing locally for a snappy game feel
-            // OnUpdatePredictedVisual?.Invoke(currentDirection, EntityAction.SWING_SWORD); // LATER ON IF YOU CAN PASS THE ENTITY ACTION
+            Vector3 mouse =
+                Camera.main.ScreenToWorldPoint(
+                    Input.mousePosition);
 
-            // Notify listeners (Inventory/Combat Manager handles the HTTP request payload)
-            OnItemUsed?.Invoke();
+            mouse.z = 0;
+
+            Vector2 attackDirection =
+                (
+                    (Vector2)mouse -
+                    (Vector2)transform.position
+                ).normalized;
+
+            OnItemUsed?.Invoke(
+                attackDirection);
+
             return;
         }
 
@@ -99,7 +118,6 @@ public class PlayerActView : MonoBehaviour
         moveSendRate = settings.MoveSendRate;
     }
 
-    #region Helpers
     private EntityDirection Vector2ToDirection(Vector2 moveVector, EntityDirection fallback)
     {
         if (moveVector == Vector2.zero) return fallback;
@@ -120,6 +138,5 @@ public class PlayerActView : MonoBehaviour
         var selected = EventSystem.current.currentSelectedGameObject;
         return selected != null && selected.GetComponent<TMP_InputField>() != null;
     }
-    #endregion
     #endregion
 }

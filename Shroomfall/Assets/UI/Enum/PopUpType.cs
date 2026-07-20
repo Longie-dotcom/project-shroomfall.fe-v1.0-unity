@@ -1,6 +1,6 @@
 ﻿namespace Assets.UI.Enum
 {
-    public enum PopUpType
+    public enum ToastType
     {
         Information,
         Error,

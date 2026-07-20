@@ -2,7 +2,8 @@
 using Assets.Network.Interface.Receiver;
 using Assets.Service;
 using Assets.Utility;
-using Contract.DTO.Identity;
+using Contract.DTO.Feature.Identity.Command;
+using Contract.DTO.Runtime.WorldDomain;
 using System;
 using System.Threading.Tasks;
 
@@ -13,7 +14,7 @@ namespace Assets.Network.Handler
         ISettingNetworkCommand
     {
         #region Attributes
-        private SettingService sessionService;
+        private SettingService settingService;
         private NetworkCommandSender sender = new();
         #endregion
 
@@ -26,7 +27,7 @@ namespace Assets.Network.Handler
             SettingService service,
             NetworkService network)
         {
-            sessionService = service;
+            settingService = service;
             sender.BindNetwork(network);
         }
 
@@ -48,13 +49,10 @@ namespace Assets.Network.Handler
             );
         }
 
-        public async Task UpdatePreferredLocale(
-            string preferredLocale)
+        public void OnRoomSnapshotUpdated(
+            RoomSpatialDTO dto)
         {
-            await HttpCaller.PutAsync<object, VoidResponse>(
-                $"{Configuration.IDENTITY_CONTROLLER}preferred-locale/{preferredLocale}",
-                new { }
-            );
+            throw new NotImplementedException();
         }
         #endregion
     }

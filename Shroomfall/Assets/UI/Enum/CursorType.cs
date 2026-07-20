@@ -5,7 +5,10 @@
         Default,
         Hover,
         Click,
-        Disabled,
-        Drag
+        Drag,
+
+        // Hover-only variants
+        Enter,
+        Text
     }
 }

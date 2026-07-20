@@ -24,19 +24,14 @@ public class HUDSettingBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<SettingService>(setting =>
-        {
-            settingService = setting;
-        });
+        yield return BindWhenReady<SettingService>(setting => { settingService = setting; });
 
         // Resolve dependencies
         hudSettingPresenter = new HUDSettingPresenter(
-            settingService,
+            settingService, 
             hudSettingView);
 
-        GameLogger.Info(
-            Channel.System,
-            "Setting UI components binded successfully");
+        GameLogger.Info( Channel.System, "HUD: Setting UI components binded successfully");
     }
 
     private void OnDestroy()

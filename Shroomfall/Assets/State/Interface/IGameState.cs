@@ -11,5 +11,6 @@ namespace Assets.State.Interface
 
         event Action<IGameState> OnRequestedNewScene;
         event Action<IGameState> OnChangedPhase;
+        event Action<string> OnWorldLoaded;
     }
 }

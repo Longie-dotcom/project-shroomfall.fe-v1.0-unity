@@ -2,8 +2,8 @@
 using Assets.State;
 using Assets.UI.Enum;
 using Assets.Utility;
-using Contract.DTO.Connection;
-using Contract.Enum.EntityDomain;
+using Contract.DTO.Feature.Connection.Response;
+using Contract.Enum.WorldDomain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,25 +11,11 @@ using UnityEngine;
 
 namespace Assets.UI.Screen.SessionRegistry
 {
-    public class SessionEntryViewModel
+    public class SessionEntryModel
     {
         public string SessionId;
-        public Sprite SkinSprite;
+        public EntityAsset Entity;
         public Color SkinColor;
-        public Sprite HairSprite;
-        public Color HairColor;
-        public Sprite EyesSprite;
-        public Sprite ShirtSprite;
-        public Sprite PantSprite;
-        public Color PantColor;
-    }
-
-    public class IconSelectViewModel
-    {
-        public string Id;
-        public Sprite Icon;
-        public string Name;
-        public string Description;
     }
 
     public class SessionRegistryPresenter : IDisposable
@@ -41,16 +27,11 @@ namespace Assets.UI.Screen.SessionRegistry
         private readonly DefinitionService definitionService;
         private readonly SessionRegistryView sessionRegistryView;
 
-        private readonly EntityPartCatalog skinCatalog;
-        private readonly EntityPartCatalog hairCatalog;
-        private readonly EntityPartCatalog eyesCatalog;
-        private readonly EntityPartCatalog shirtCatalog;
-        private readonly EntityPartCatalog pantCatalog;
-        private readonly RoomIconCatalogSO roomIconCatalog;
-        private readonly PlayerIconCatalogSO playerIconCatalog;
+        private readonly EntityCatalogSO entityCatalog;
+        private readonly RoomCatalogSO roomCatalog;
 
-        private string selectedPlayerDefinitionId;
         private string selectedRoomDefinitionId;
+
         private bool disposed;
         #endregion
 
@@ -63,13 +44,9 @@ namespace Assets.UI.Screen.SessionRegistry
             GameService gameService,
             DefinitionService definitionService,
             SessionRegistryView sessionRegistryView,
-            EntityPartCatalog skinCatalog,
-            EntityPartCatalog hairCatalog,
-            EntityPartCatalog eyesCatalog,
-            EntityPartCatalog shirtCatalog,
-            EntityPartCatalog pantCatalog,
-            RoomIconCatalogSO roomIconCatalog,
-            PlayerIconCatalogSO playerIconCatalog)
+
+            EntityCatalogSO entityCatalog,
+            RoomCatalogSO roomCatalog)
         {
             this.uiService = uiService;
             this.sessionService = sessionService;
@@ -77,14 +54,9 @@ namespace Assets.UI.Screen.SessionRegistry
             this.definitionService = definitionService;
             this.sessionRegistryView = sessionRegistryView;
 
-            this.skinCatalog = skinCatalog;
-            this.hairCatalog = hairCatalog;
-            this.eyesCatalog = eyesCatalog;
-            this.shirtCatalog = shirtCatalog;
-            this.pantCatalog = pantCatalog;
-            this.roomIconCatalog = roomIconCatalog;
-            this.playerIconCatalog = playerIconCatalog;
-            
+            this.entityCatalog = entityCatalog;
+            this.roomCatalog = roomCatalog;
+
             Bind();
         }
 
@@ -96,6 +68,7 @@ namespace Assets.UI.Screen.SessionRegistry
 
             // Outbound
             uiService.UIState.OnUIStateChanged -= OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged -= sessionRegistryView.SetInteractable;
 
             // Inbound
             sessionRegistryView.OnBackClicked -= OnBackClicked;
@@ -103,7 +76,6 @@ namespace Assets.UI.Screen.SessionRegistry
             sessionRegistryView.OnListViewShowned -= OnListViewShowned;
             sessionRegistryView.OnCreateSessionRequested -= OnCreateSessionRequested;
             sessionRegistryView.OnCreateViewShowned -= OnCreateViewShowned;
-            sessionRegistryView.OnPlayerSelected -= OnPlayerSelected;
             sessionRegistryView.OnRoomSelected -= OnRoomSelected;
         }
 
@@ -114,6 +86,7 @@ namespace Assets.UI.Screen.SessionRegistry
 
             // Outbound
             uiService.UIState.OnUIStateChanged += OnUIStateChanged;
+            uiService.UIState.OnGlobalInteractableChanged += sessionRegistryView.SetInteractable;
 
             // Inbound
             sessionRegistryView.OnBackClicked += OnBackClicked;
@@ -121,62 +94,7 @@ namespace Assets.UI.Screen.SessionRegistry
             sessionRegistryView.OnListViewShowned += OnListViewShowned;
             sessionRegistryView.OnCreateSessionRequested += OnCreateSessionRequested;
             sessionRegistryView.OnCreateViewShowned += OnCreateViewShowned;
-            sessionRegistryView.OnPlayerSelected += OnPlayerSelected;
             sessionRegistryView.OnRoomSelected += OnRoomSelected;
-        }
-
-        private void OnLoadSessionRequested(
-            string sessionId)
-        {
-            AsyncHelper.Run(async () =>
-            {
-                try
-                {
-                    await sessionService.LoadSession(sessionId);
-                }
-                catch (Exception)
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error,
-                        "Failed to load session."
-                    );
-                }
-            });
-        }
-
-        private void OnCreateSessionRequested()
-        {
-            if (string.IsNullOrEmpty(selectedPlayerDefinitionId))
-                return;
-
-            if (string.IsNullOrEmpty(selectedRoomDefinitionId))
-                return;
-
-            AsyncHelper.Run(async () =>
-            {
-                try
-                {
-                    await sessionService.CreateSession(selectedPlayerDefinitionId, selectedRoomDefinitionId);
-                }
-                catch
-                {
-                    uiService.ShowPopUp(
-                        PopUpType.Error, 
-                        "Failed to create session.");
-                }
-            });
-        }
-
-        private void OnPlayerSelected(
-            string v)
-        {
-            selectedPlayerDefinitionId = v;
-        }
-
-        private void OnRoomSelected(
-            string v)
-        {
-            selectedRoomDefinitionId = v;
         }
 
         private void OnUIStateChanged(
@@ -187,100 +105,102 @@ namespace Assets.UI.Screen.SessionRegistry
 
         private void OnBackClicked()
         {
-            gameService.PopPhase();
+            gameService.BackToMenu();
+        }
+
+        private void OnLoadSessionRequested(
+            string sessionId)
+        {
+            AsyncHelper.Run(uiService, async () =>
+            {
+                await gameService.LoadSessionAndWorld(sessionId);
+            });
         }
 
         private void OnListViewShowned()
         {
-            AsyncHelper.Run(async () =>
+            AsyncHelper.Run(uiService, async () =>
             {
-                try
-                {
-                    var session = await sessionService.FetchSessions();
-                    var models = session.Sessions
-                        .Select(MapToViewModel)
-                        .ToList();
+                var session = await sessionService.FetchSessions();
+                var models = session.Sessions.Select(MapToViewModel).ToList();
+                sessionRegistryView.RenderSessions(models);
+            });
+        }
 
-                    sessionRegistryView.RenderSessions(models);
-                }
-                catch
-                {
-                    uiService.ShowPopUp(PopUpType.Error, "Failed to load sessions.");
-                }
+        private void OnCreateSessionRequested()
+        {
+            if (string.IsNullOrEmpty(selectedRoomDefinitionId))
+                return;
+
+            AsyncHelper.Run(uiService, async () =>
+            {
+                GameLogger.Info(
+                    Channel.Service,
+                    $"[{nameof(SessionRegistryPresenter)}] Creating session for room '{selectedRoomDefinitionId}'...");
+
+                await sessionService.CreateSession(selectedRoomDefinitionId);
+
+                GameLogger.Info(
+                    Channel.Service,
+                    $"[{nameof(SessionRegistryPresenter)}] Session created successfully for room '{selectedRoomDefinitionId}'.");
+
+                uiService.ShowToast(
+                    ToastType.Information,
+                    "Session created successfully!");
             });
         }
 
         private void OnCreateViewShowned()
         {
-            sessionRegistryView.RenderCreateIcons(BuildPlayerIcons(), BuildRoomIcons());
+            selectedRoomDefinitionId = null;
+            sessionRegistryView.RenderCreateIcons(BuildRoomIcons());
         }
 
-        private SessionEntryViewModel MapToViewModel(
+        private void OnRoomSelected(
+            string id, 
+            bool isSelected)
+        {
+            if (isSelected)
+                selectedRoomDefinitionId = id;
+            else if (selectedRoomDefinitionId == id)
+                selectedRoomDefinitionId = null; 
+        }
+
+        private SessionEntryModel MapToViewModel(
             ExistedSessionEntryDTO dto)
         {
-            var a = dto.PlayerAppearance;
-
-            var skin = skinCatalog.GetPartFrame(a.SkinID);
-            var hair = hairCatalog.GetPartFrame(a.HairID);
-            var eyes = eyesCatalog.GetPartFrame(a.EyesID);
-            var shirt = shirtCatalog.GetPartFrame(a.ShirtID);
-            var pant = pantCatalog.GetPartFrame(a.PantID);
-
-            return new SessionEntryViewModel
+            var entry = new SessionEntryModel
             {
                 SessionId = dto.PlayerInstanceID,
-
-                SkinSprite = skin?.Sprites?[0],
-                SkinColor = ColorHelper.ToColor(a.SkinColor),
-
-                HairSprite = hair?.Sprites?[0],
-                HairColor = ColorHelper.ToColor(a.HairColor),
-
-                EyesSprite = eyes?.Sprites?[0],
-                ShirtSprite = shirt?.Sprites?[0],
-
-                PantSprite = pant?.Sprites?[0],
-                PantColor = ColorHelper.ToColor(a.PantColor)
+                SkinColor = ColorHelper.ToColor(dto.PlayerAppearance.SkinColor),
             };
+
+            if (entityCatalog.TryGet(dto.PlayerAppearance.SkinID, out var entityAsset))
+            {
+                entry.Entity = entityAsset;
+            }
+
+            return entry;
         }
 
-        private List<IconSelectViewModel> BuildRoomIcons()
+        private List<IconSelectModel> BuildRoomIcons()
         {
-            var result = new List<IconSelectViewModel>();
+            var result = new List<IconSelectModel>();
 
             foreach (var room in definitionService.DefinitionState.Snapshot.Rooms)
             {
-                roomIconCatalog.TryGet(room.ID, out var iconAsset);
+                if (room.Type != RoomType.PersonalSpace) continue;
 
-                result.Add(new IconSelectViewModel
+                if(roomCatalog.TryGet(room.Id, out var iconAsset))
                 {
-                    Id = room.ID,
-                    Icon = iconAsset?.icon,
-                    Name = definitionService.GetLocalizedText(room.LocalizedText.NameKey),
-                    Description = definitionService.GetLocalizedText(room.LocalizedText.DescriptionKey)
-                });
-            }
-
-            return result;
-        }
-
-        private List<IconSelectViewModel> BuildPlayerIcons()
-        {
-            var result = new List<IconSelectViewModel>();
-
-            foreach (var entity in definitionService.DefinitionState.Snapshot.Entities)
-            {
-                if (entity.Type != EntityType.Player) continue;
-
-                playerIconCatalog.TryGet(entity.ID, out var iconAsset);
-
-                result.Add(new IconSelectViewModel
-                {
-                    Id = entity.ID,
-                    Icon = iconAsset?.icon,
-                    Name = definitionService.GetLocalizedText(entity.LocalizedText.NameKey),
-                    Description = definitionService.GetLocalizedText(entity.LocalizedText.DescriptionKey)
-                });
+                    result.Add(new IconSelectModel
+                    {
+                        Id = room.Id,
+                        Icon = iconAsset?.icon,
+                        Name = definitionService.GetLocalizedText(room.Presentation.LocalizedText.NameKey),
+                        Description = definitionService.GetLocalizedText(room.Presentation.LocalizedText.DescriptionKey)
+                    });
+                }
             }
 
             return result;

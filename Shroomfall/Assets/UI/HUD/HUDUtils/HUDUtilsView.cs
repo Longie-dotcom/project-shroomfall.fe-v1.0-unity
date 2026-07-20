@@ -1,5 +1,6 @@
-using System;
 using Assets.State;
+using Assets.UI.HUD.Characteristic;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,11 +14,13 @@ public class HUDUtilsView : MonoBehaviour
     [SerializeField] private Button customizeCharacterButton;
     [SerializeField] private Button settingButton;
     [SerializeField] private Button inventoryViewButton;
+    [SerializeField] private Button characteristicButton;
 
     [Header("Panels")]
     [SerializeField] private CustomizeCharacterView customizeCharacterView;
     [SerializeField] private HUDSettingView settingView;
     [SerializeField] private InventoryView inventoryView;
+    [SerializeField] private CharacteristicView characteristicView;
     #endregion
 
     #region Properties
@@ -31,11 +34,7 @@ public class HUDUtilsView : MonoBehaviour
         customizeCharacterButton.onClick.AddListener(() => Open(customizeCharacterView, customizeCharacterButton));
         settingButton.onClick.AddListener(() => Open(settingView, settingButton));
         inventoryViewButton.onClick.AddListener(() => Open(inventoryView, inventoryViewButton));
-    }
-
-    void Start()
-    {
-
+        characteristicButton.onClick.AddListener(() => Open(characteristicView, characteristicButton));
     }
 
     void Update()
@@ -63,23 +62,20 @@ public class HUDUtilsView : MonoBehaviour
         customizeCharacterView.gameObject.SetActive(false);
         settingView.gameObject.SetActive(false);
         inventoryView.gameObject.SetActive(false);
+        characteristicView.gameObject.SetActive(false);
 
         customizeCharacterButton.interactable = true;
         settingButton.interactable = true;
         inventoryViewButton.interactable = true;
+        characteristicButton.interactable = true; 
     }
 
     private void UpdateButtons(Button activeButton)
     {
-        // Interactable
-        customizeCharacterButton.interactable =
-            customizeCharacterButton != activeButton;
-
-        settingButton.interactable =
-            settingButton != activeButton;
-
-        inventoryViewButton.interactable =
-            inventoryViewButton != activeButton;
+        customizeCharacterButton.interactable = customizeCharacterButton != activeButton;
+        settingButton.interactable = settingButton != activeButton;
+        inventoryViewButton.interactable = inventoryViewButton != activeButton;
+        characteristicButton.interactable = characteristicButton != activeButton;
     }
 
     private void ToggleHUD()
@@ -104,6 +100,7 @@ public class HUDUtilsView : MonoBehaviour
         customizeCharacterButton.gameObject.SetActive(visible);
         settingButton.gameObject.SetActive(visible);
         inventoryViewButton.gameObject.SetActive(visible);
+        characteristicButton.gameObject.SetActive(visible);
     }
 
     private bool IsTyping()

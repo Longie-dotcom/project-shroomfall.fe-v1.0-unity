@@ -37,11 +37,7 @@ public class ManualNineSliceFrame : MonoBehaviour
     #endregion
 
     #region Methods
-    private void Awake()
-    {
-        BuildFrameFromSerialized();
-    }
-
+    [ContextMenu("Rebuild Frame")]
     private void BuildFrameFromSerialized()
     {
         Sprite[] sprites = new Sprite[]

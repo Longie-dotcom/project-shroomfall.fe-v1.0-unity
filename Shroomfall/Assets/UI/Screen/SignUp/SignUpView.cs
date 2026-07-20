@@ -1,6 +1,5 @@
 ﻿using Assets.Utility;
 using System;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,32 +10,26 @@ public class SignUpView : MonoBehaviour
     [Header("Icons")]
     [SerializeField] private Sprite tickIcon;
     [SerializeField] private Sprite crossIcon;
-
     [SerializeField] private Image emailWarnIcon;
     [SerializeField] private Image passwordWarnIcon;
     [SerializeField] private Image nameWarnIcon;
-    [SerializeField] private Image preferredLocaleWarnIcon;
 
     [Header("Buttons")]
     [SerializeField] private Button backButton;
     [SerializeField] private TextButton signUpButton;
 
-    [Header("Scroll")]
-    [SerializeField] private ScrollCollector preferredLocaleScroll;
-
-    [Header("Headers")]
-    [SerializeField] private TMP_Text viewHeader;
-    [SerializeField] private TMP_Text emailHeader;
-    [SerializeField] private TMP_Text passwordHeader;
-    [SerializeField] private TMP_Text nameHeader;
-    [SerializeField] private TMP_Text preferredLocaleHeader;
+    [Header("Labels")]
+    [SerializeField] private TMP_Text viewLabel;
+    [SerializeField] private TMP_Text emailLabel;
+    [SerializeField] private TMP_Text passwordLabel;
+    [SerializeField] private TMP_Text nameLabel;
 
     [Header("Placeholders")]
     [SerializeField] private TMP_Text emailPlaceholder;
     [SerializeField] private TMP_Text passwordPlaceholder;
     [SerializeField] private TMP_Text namePlaceholder;
 
-    [Header("Inputs")]
+    [Header("Text Fields")]
     [SerializeField] private TMP_InputField emailTextField;
     [SerializeField] private TMP_InputField passwordTextField;
     [SerializeField] private TMP_InputField nameTextField;
@@ -45,11 +38,9 @@ public class SignUpView : MonoBehaviour
     #region Properties
     public event Action OnBackClicked;
     public event Action OnSignUpClicked;
-
     public event Action<string> OnEmailChanged;
     public event Action<string> OnPasswordChanged;
     public event Action<string> OnNameChanged;
-    public event Action<string> OnPreferredLocaleChanged;
     #endregion
 
     #region Methods
@@ -63,14 +54,12 @@ public class SignUpView : MonoBehaviour
         emailTextField.onValueChanged.AddListener(v => OnEmailChanged?.Invoke(v));
         passwordTextField.onValueChanged.AddListener(v => OnPasswordChanged?.Invoke(v));
         nameTextField.onValueChanged.AddListener(v => OnNameChanged?.Invoke(v));
-        preferredLocaleScroll.OnValueChanged += v => OnPreferredLocaleChanged?.Invoke(v); 
     }
 
     public void SetVisible(
         bool visible)
     {
         gameObject.SetActive(visible);
-
         if (visible) RefreshLocalizedText();
     }
 
@@ -101,16 +90,14 @@ public class SignUpView : MonoBehaviour
         nameWarnIcon.sprite = isValid ? tickIcon : crossIcon;
     }
 
-    public void SetPreferredLocaleValid(
-        bool isValid)
+    public void SetInteractable(
+        bool interactable)
     {
-        preferredLocaleWarnIcon.enabled = true;
-        preferredLocaleWarnIcon.sprite = isValid ? tickIcon : crossIcon;
-    }
-
-    public void SetLocaleValues(List<ScrollValue> values)
-    {
-        preferredLocaleScroll.SetValues(values);
+        backButton.interactable = interactable;
+        signUpButton.interactable = interactable;
+        emailTextField.interactable = interactable;
+        passwordTextField.interactable = interactable;
+        nameTextField.interactable = interactable;
     }
 
     private void RefreshLocalizedText()
@@ -118,17 +105,16 @@ public class SignUpView : MonoBehaviour
         // Buttons
         signUpButton.SetText(UILocalizationTable.Get("sign-up.btn-signup"));
 
-        // Inputs
+        // Placeholders
         emailPlaceholder.text = UILocalizationTable.Get("sign-up.placeholder-email");
         passwordPlaceholder.text = UILocalizationTable.Get("sign-up.placeholder-password");
         namePlaceholder.text = UILocalizationTable.Get("sign-up.placeholder-name");
 
-        // Headers
-        viewHeader.text = UILocalizationTable.Get("sign-up.header");
-        emailHeader.text = UILocalizationTable.Get("sign-up.header-email");
-        passwordHeader.text = UILocalizationTable.Get("sign-up.header-password");
-        nameHeader.text = UILocalizationTable.Get("sign-up.header-name");
-        preferredLocaleHeader.text = UILocalizationTable.Get("sign-up.header-preferred-locale");
+        // Labels
+        viewLabel.text = UILocalizationTable.Get("sign-up.label-view");
+        emailLabel.text = UILocalizationTable.Get("sign-up.label-email");
+        passwordLabel.text = UILocalizationTable.Get("sign-up.label-password");
+        nameLabel.text = UILocalizationTable.Get("sign-up.label-name");
     }
     #endregion
 }

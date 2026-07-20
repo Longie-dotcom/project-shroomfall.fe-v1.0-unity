@@ -9,7 +9,5 @@ namespace Assets.Network.Interface.Command
             string name,
             string gender,
             DateTime? dob);
-        Task UpdatePreferredLocale(
-            string preferredLocale);
     }
 }

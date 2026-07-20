@@ -39,16 +39,6 @@ public class ScrollCollector : MonoBehaviour
         rightButton.onClick.AddListener(ScrollRight);
     }
 
-    void Start()
-    {
-
-    }
-
-    void Update()
-    {
-
-    }
-
     public void SetCurrentByID(string id)
     {
         if (values == null || values.Count == 0) return;
@@ -81,6 +71,13 @@ public class ScrollCollector : MonoBehaviour
         return values != null && values.Count > 0
             ? values[currentIndex].ID
             : string.Empty;
+    }
+
+    public void SetInteractable(
+        bool interactable)
+    {
+        leftButton.interactable = interactable;
+        rightButton.interactable = interactable;
     }
 
     private void ScrollLeft()
