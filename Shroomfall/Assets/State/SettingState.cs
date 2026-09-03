@@ -15,9 +15,7 @@ namespace Assets.State
         public float MoveSendRate { get; private set; }
 
         // Screen
-        public int ScreenWidth { get; private set; }
-        public int ScreenHeight { get; private set; }
-        public bool Fullscreen { get; private set; }
+        public ScreenPreset ScreenPreset { get; private set; }
 
         // Events
         public event Action<ISettingState> OnChanged;
@@ -35,42 +33,43 @@ namespace Assets.State
         }
 
         #region Methods
-        public void SetAnimationSpeedMultiplier(float value)
+        public void SetAnimationSpeedMultiplier(
+            float value)
         {
             AnimationSpeedMultiplier = Mathf.Max(0.1f, value);
             OnChanged?.Invoke(this);
         }
 
-        public void SetMoveSendRate(float value)
+        public void SetMoveSendRate(
+            float value)
         {
             MoveSendRate = Mathf.Clamp(value, 0.005f, 0.1f);
             OnChanged?.Invoke(this);
         }
 
-        public void SetScreenPreset(ScreenPreset preset)
+        public void SetScreenPreset(
+            ScreenPreset preset)
         {
+            // Apply resolution
             switch (preset)
             {
                 case ScreenPreset.Small:
-                    ScreenWidth = 1280;
-                    ScreenHeight = 720;
-                    Fullscreen = false;
+                    Screen.SetResolution(1280, 720, false);
                     break;
 
                 case ScreenPreset.Medium:
-                    ScreenWidth = 1600;
-                    ScreenHeight = 900;
-                    Fullscreen = false;
+                    Screen.SetResolution(1600, 900, false);
                     break;
 
                 case ScreenPreset.Full:
-                    var res = Screen.currentResolution;
-                    ScreenWidth = res.width;
-                    ScreenHeight = res.height;
-                    Fullscreen = true;
+                    Screen.SetResolution(Screen.currentResolution.width, Screen.currentResolution.height, true);
                     break;
             }
 
+            // Update UI reference resolution
+            Canvas.ForceUpdateCanvases();
+
+            ScreenPreset = preset;
             OnChanged?.Invoke(this);
         }
 

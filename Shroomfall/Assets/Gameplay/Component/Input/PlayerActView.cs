@@ -1,4 +1,3 @@
-using Assets.State.Interface;
 using Contract.Enum.EntityDomain;
 using System;
 using TMPro;
@@ -8,20 +7,17 @@ using UnityEngine.EventSystems;
 public class PlayerActView : MonoBehaviour
 {
     #region Attributes
-    private const float DIR_EPSILON = 0.01f;
+    [Header("UI References")]
+    [SerializeField] private HUDUtilsView hudUtilsView;
 
+    [Header("Movement Settings")]
     private float moveSendTimer = 0f;
     private float moveSendRate;
-    
-    private Vector2 lastSentDir = Vector2.zero;
+    private Vector2 lastSentDir;
     private bool lastWasMoving = false;
-    private EntityDirection currentDirection = EntityDirection.DOWN;
     #endregion
 
     #region Properties
-    // Local Visual Prediction (Zero-latency responsiveness)
-    public event Action<EntityDirection, EntityAction> OnUpdatePredictedVisual;
-
     // HIGH-FREQUENCY ROUTE: Handled by your WebSocket/Real-time Movement System
     public event Action<Vector2> OnMoved;
 
@@ -37,7 +33,29 @@ public class PlayerActView : MonoBehaviour
         if (IsTyping())
             return;
 
+        // ========================================================
+        // 0. HUD TOGGLE & BLOCKER
+        // ========================================================
+        if (Input.GetKeyDown(KeyCode.E) && hudUtilsView != null)
+        {
+            hudUtilsView.ToggleHUD();
+        }
+
+        // If the HUD is open, block all interactions/movement
+        if (hudUtilsView != null && hudUtilsView.IsHUDOpen)
+        {
+            if (lastWasMoving)
+            {
+                lastWasMoving = false;
+                lastSentDir = Vector2.zero;
+                OnMoved?.Invoke(Vector2.zero);
+            }
+            return;
+        }
+
+        // ========================================================
         // 1. Gather Raw Input States
+        // ========================================================
         Vector2 dir = new Vector2(
             Input.GetAxisRaw("Horizontal"),
             Input.GetAxisRaw("Vertical")
@@ -45,12 +63,7 @@ public class PlayerActView : MonoBehaviour
 
         bool isClicked = Input.GetMouseButtonDown(0);
         bool isMoving = dir != Vector2.zero;
-        bool isInteract = Input.GetKeyDown(KeyCode.E);
-
-        if (isMoving)
-        {
-            currentDirection = Vector2ToDirection(dir, currentDirection);
-        }
+        bool isInteract = Input.GetKeyDown(KeyCode.Space);
 
         if (isInteract)
         {
@@ -63,21 +76,11 @@ public class PlayerActView : MonoBehaviour
         // ========================================================
         if (isClicked)
         {
-            Vector3 mouse =
-                Camera.main.ScreenToWorldPoint(
-                    Input.mousePosition);
+            Vector3 screenMouse = Input.mousePosition;
+            screenMouse.z = Mathf.Abs(Camera.main.transform.position.z);
+            Vector3 worldMouse = Camera.main.ScreenToWorldPoint(screenMouse);
 
-            mouse.z = 0;
-
-            Vector2 attackDirection =
-                (
-                    (Vector2)mouse -
-                    (Vector2)transform.position
-                ).normalized;
-
-            OnItemUsed?.Invoke(
-                attackDirection);
-
+            OnItemUsed?.Invoke((Vector2)worldMouse);
             return;
         }
 
@@ -85,22 +88,13 @@ public class PlayerActView : MonoBehaviour
         // 3. HIGH-FREQUENCY UNRELIABLE CHANNEL (WebSockets / Movement)
         // ========================================================
         EntityAction action = isMoving ? EntityAction.RUN : EntityAction.IDLE;
-
-        // Drive local animation loops
-        OnUpdatePredictedVisual?.Invoke(currentDirection, action);
-
         moveSendTimer += Time.deltaTime;
 
-        bool directionChanged =
-            isMoving &&
-            Vector2.SqrMagnitude(dir - lastSentDir) > DIR_EPSILON * DIR_EPSILON;
+        // Triggers instantly if the player changes direction (e.g. Up -> UpRight)
+        bool directionChanged = isMoving && Vector2.SqrMagnitude(dir - lastSentDir) > 0.01f;
+        bool stateChanged = isMoving != lastWasMoving;
 
-        bool stateChanged =
-            isMoving != lastWasMoving;
-
-        bool shouldSend =
-            stateChanged ||
-            (isMoving && moveSendTimer >= moveSendRate);
+        bool shouldSend = stateChanged || directionChanged || (isMoving && moveSendTimer >= moveSendRate);
 
         if (shouldSend)
         {
@@ -108,27 +102,8 @@ public class PlayerActView : MonoBehaviour
             lastSentDir = dir;
             lastWasMoving = isMoving;
 
-            // Fire the movement update across the high-frequency network bridge
+            // Fire movement update (sends normalized direction while moving, Vector2.zero ONCE when stopping)
             OnMoved?.Invoke(dir);
-        }
-    }
-
-    public void ApplySettings(ISettingState settings)
-    {
-        moveSendRate = settings.MoveSendRate;
-    }
-
-    private EntityDirection Vector2ToDirection(Vector2 moveVector, EntityDirection fallback)
-    {
-        if (moveVector == Vector2.zero) return fallback;
-
-        if (Mathf.Abs(moveVector.y) >= Mathf.Abs(moveVector.x))
-        {
-            return moveVector.y > 0 ? EntityDirection.UP : EntityDirection.DOWN;
-        }
-        else
-        {
-            return moveVector.x > 0 ? EntityDirection.RIGHT : EntityDirection.LEFT;
         }
     }
 

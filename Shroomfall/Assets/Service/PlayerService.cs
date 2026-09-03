@@ -5,8 +5,10 @@ using Assets.State.Interface;
 using Assets.Utility;
 using Contract.DTO.Feature.Connection.Response;
 using Contract.DTO.Feature.Game.Command;
+using Contract.DTO.Feature.Game.Response;
 using Contract.DTO.Runtime.EntityDomain;
-using Contract.DTO.Runtime.WorldDomain;
+using Contract.DTO.Runtime.EntityDomain.Component;
+using Contract.Enum.MetaDomain.Item;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -88,23 +90,37 @@ namespace Assets.Service
         public async Task UseItem(
             Vector2 targetDirection)
         {
-            var itemInstanceId =
-                playerState.SelectedInventoryItemID;
+            var itemInstanceId = playerState.SelectedInventoryItemID;
 
             if (string.IsNullOrEmpty(itemInstanceId))
-            {
-                GameLogger.Warning(
-                    Channel.Service,
-                    "[UseItem] No item selected.");
-
                 return;
-            }
 
             var dto = new UseItemDTO
             {
                 ItemInstanceID = itemInstanceId,
+                ItemUsageAction = ItemUsageAction.Use,
+                UnequippedSlot = null,
                 TargetPositionX = targetDirection.x,
                 TargetPositionY = targetDirection.y
+            };
+
+            await playerNetworkCommand.UseItem(dto);
+        }
+
+        public async Task UseEquipmentItem(
+            string itemInstanceId,
+            EquipmentSlot? unequippedSlot)
+        {
+            if (string.IsNullOrEmpty(itemInstanceId))
+                return;
+
+            var dto = new UseItemDTO
+            {
+                ItemInstanceID = itemInstanceId,
+                ItemUsageAction = unequippedSlot != null ? ItemUsageAction.Unequip : ItemUsageAction.Use,
+                UnequippedSlot = unequippedSlot,
+                TargetPositionX = 0f,
+                TargetPositionY = 0f
             };
 
             await playerNetworkCommand.UseItem(dto);
@@ -120,9 +136,33 @@ namespace Assets.Service
         {
             return await playerNetworkCommand.EnterHub(hubRoomSpatialId);
         }
+
+        public async Task<CombatRunDTO> EnterCombatAsync(
+            string combatRunDefinitionId)
+        {
+            var dto = new CreateCombatRunDTO() { CombatDefinitionID = combatRunDefinitionId };
+            
+            return await playerNetworkCommand.EnterCombat(dto);
+        }
         #endregion
 
         #region Receivers
+        public void OnPlayerCharacteristicSync(
+            CharacteristicInstanceDTO dto)
+        {
+            playerState.SyncCharacteristic(dto);
+        }
+
+        public void OnInventoryItemChanged(
+            InventoryItemChangedDTO dto)
+        {
+            playerState.UpdateInventoryItem(dto);
+        }
+
+        public void OnInventoryCleared()
+        {
+            playerState.ClearInventory();
+        }
         #endregion
         #endregion
     }

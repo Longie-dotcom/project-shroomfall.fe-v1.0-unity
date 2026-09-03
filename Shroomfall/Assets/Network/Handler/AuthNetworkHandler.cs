@@ -6,6 +6,7 @@ using Assets.Service;
 using Assets.Utility;
 using Contract.DTO.Feature.Identity.Command;
 using Contract.DTO.Feature.Identity.Response;
+using UnityEngine.Analytics;
 
 namespace Assets.Network.Handler
 {
@@ -111,6 +112,23 @@ namespace Assets.Network.Handler
             ValidateToken(result);
 
             return result;
+        }
+
+        public async Task UpdateProfile(
+            string name,
+            DateTime dob)
+        {
+            var dto = new UpdateProfileDTO
+            {
+                Dob = dob,
+                Gender = Gender.Unknown.ToString(),
+                Name = name
+            };
+
+            await HttpCaller.PutAsync<object, TokenDTO>(
+                $"{Configuration.IDENTITY_CONTROLLER}profile",
+                dto
+            );
         }
 
         private static void ValidateToken(

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Arrow
+  m_Controller: {fileID: 9100000, guid: d8a1140b5290619468f6ba1f6e6edaa6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: a4e104c79051d444297652fdc247d921, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ba2d2ba5844b6d94a98f0c14d1fb5910, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2543162b9747a434e94899800d740444, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0366efb6d41bc764caeb26660967e08e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f3eb9643369c54e44b1d8a7563b28b17, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ba2d2ba5844b6d94a98f0c14d1fb5910, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b8d1c15be55d59948a9635bdb83936e5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 18b6f7241ac4556419d49db2ccbaffad, type: 2}

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.Service.Enum;
+using System;
 
 namespace Assets.State.Interface
 {
@@ -11,9 +12,7 @@ namespace Assets.State.Interface
         float MoveSendRate { get; }
 
         // Screen
-        int ScreenWidth { get; }
-        int ScreenHeight { get; }
-        bool Fullscreen { get; }
+        ScreenPreset ScreenPreset { get; }
 
         event Action<ISettingState> OnChanged;
 

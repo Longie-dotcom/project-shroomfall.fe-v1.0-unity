@@ -45,8 +45,10 @@ public class SignInView : MonoBehaviour
         backButton.onClick.AddListener(() => { OnBackClicked?.Invoke(); });
         signInButton.onClick.AddListener(() => { OnSignInClicked?.Invoke(); });
 
-        // Inputs
+        // Text Fields
         emailTextField.onValueChanged.AddListener(v => OnEmailChanged?.Invoke(v));
+        passwordTextField.contentType = TMP_InputField.ContentType.Password;
+        passwordTextField.ForceLabelUpdate();
         passwordTextField.onValueChanged.AddListener(v => OnPasswordChanged?.Invoke(v));
     }
 

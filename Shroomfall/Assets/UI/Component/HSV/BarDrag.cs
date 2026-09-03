@@ -14,6 +14,9 @@ public class BarDrag :
     [SerializeField] private RectTransform bar;
     [SerializeField] private RawImage barImage;
     [SerializeField] private RectTransform target;
+
+    private const int GRADIENT_WIDTH = 18;
+    private const int GRADIENT_HEIGHT = 7;
     #endregion
 
     #region Properties
@@ -23,32 +26,25 @@ public class BarDrag :
     #endregion
 
     #region Methods
-    void Awake()
+    private void Awake()
     {
-
+        UpdateGradient(0f, 1f, 1f);
     }
 
-    void Start()
-    {
-
-    }
-
-    void Update()
-    {
-
-    }
-
-    public void OnPointerDown(PointerEventData eventData)
+    public void OnPointerDown(
+        PointerEventData eventData)
     {
         UpdateDrag(eventData);
     }
 
-    public void OnDrag(PointerEventData eventData)
+    public void OnDrag(
+        PointerEventData eventData)
     {
         UpdateDrag(eventData);
     }
 
-    private void UpdateDrag(PointerEventData eventData)
+    private void UpdateDrag(
+        PointerEventData eventData)
     {
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             bar,
@@ -71,7 +67,8 @@ public class BarDrag :
         }
     }
 
-    public void UpdateGradient(float h, float s, float v)
+    public void UpdateGradient(
+        float h, float s, float v)
     {
         barImage.texture = channel switch
         {
@@ -82,7 +79,8 @@ public class BarDrag :
         };
     }
 
-    public void SetValue(float value)
+    public void SetValue(
+        float value)
     {
         Value = Mathf.Clamp01(value);
 
@@ -94,31 +92,46 @@ public class BarDrag :
     #endregion
 
     #region Private Helpers
-    private Texture2D GenerateHue(int width = 256)
+    private Texture2D GenerateHue()
     {
-        var tex = new Texture2D(width, 1, TextureFormat.RGBA32, false);
-        for (int x = 0; x < width; x++)
-            tex.SetPixel(x, 0, Color.HSVToRGB(x / (width - 1f), 1, 1));
-        tex.Apply();
-        return tex;
+        return CreateGradient(t => Color.HSVToRGB(t, 1f, 1f));
     }
 
-    private Texture2D GenerateSaturation(float h, float v, int width = 256)
+    private Texture2D GenerateSaturation(
+        float h, float v)
     {
-        var tex = new Texture2D(width, 1, TextureFormat.RGBA32, false);
-        for (int x = 0; x < width; x++)
-            tex.SetPixel(x, 0, Color.HSVToRGB(h, x / (width - 1f), v));
-        tex.Apply();
-        return tex;
+        return CreateGradient(t => Color.HSVToRGB(h, t, v));
     }
 
-    private Texture2D GenerateValue(float h, float s, int width = 256)
+    private Texture2D GenerateValue(
+        float h, float s)
     {
-        var tex = new Texture2D(width, 1, TextureFormat.RGBA32, false);
-        for (int x = 0; x < width; x++)
-            tex.SetPixel(x, 0, Color.HSVToRGB(h, s, x / (width - 1f)));
-        tex.Apply();
-        return tex;
+        return CreateGradient(t => Color.HSVToRGB(h, s, t));
+    }
+
+    private Texture2D CreateGradient(
+        Func<float, Color> colorFunc)
+    {
+        var texture = new Texture2D(
+            GRADIENT_WIDTH,
+            GRADIENT_HEIGHT,
+            TextureFormat.RGBA32,
+            false);
+
+        texture.filterMode = FilterMode.Point;
+        texture.wrapMode = TextureWrapMode.Clamp;
+
+        for (int x = 0; x < GRADIENT_WIDTH; x++)
+        {
+            float t = x / (GRADIENT_WIDTH - 1f);
+            Color color = colorFunc(t);
+
+            for (int y = 0; y < GRADIENT_HEIGHT; y++)
+                texture.SetPixel(x, y, color);
+        }
+
+        texture.Apply();
+        return texture;
     }
     #endregion
 }

@@ -33,7 +33,8 @@ namespace Assets.Gameplay.Helper
 
         #region Methods
         public EntityView Create(
-            EntityInstanceDTO instance)
+            EntityInstanceDTO instance,
+            Vector2? direction)
         {
             // Unpack Required Components
             var transformComp = instance.Components
@@ -82,7 +83,8 @@ namespace Assets.Gameplay.Helper
                     action: transformComp.CurrentAction,
                     entity: appearanceComp != null ? entity : null,
                     color: appearanceComp != null ? ColorHelper.ToColor(appearanceComp.SkinColor) : Color.white,
-                    name: isAuthorizedOwner ? ownershipComp.UserID : string.Empty
+                    name: isAuthorizedOwner ? ownershipComp.UserID : string.Empty,
+                    direction: direction
                 );
                 return view;
             }

@@ -19264,7 +19264,7 @@
   ],
   "entitySpawnRules": [
     {
-      "ID": "b161f89c-c82a-4ef9-9a54-504c7023218c",
+      "ID": "3d92f4df-e2f4-403b-90ef-46786c693370",
       "Type": 0,
       "MinX": 22,
       "MinY": -3,
@@ -19273,10 +19273,10 @@
       "MinCount": 1,
       "MaxCount": 1,
       "RoomDefinitionID": "island",
-      "EntityDefinitionID": "archer"
+      "EntityDefinitionID": "warrior"
     },
     {
-      "ID": "85c1baef-0f7b-48b5-96c4-eeff23f34319",
+      "ID": "b50dec25-4567-4a00-be98-452ac4a56278",
       "Type": 1,
       "MinX": 21,
       "MinY": 32,
@@ -19285,7 +19285,7 @@
       "MinCount": 1,
       "MaxCount": 30,
       "RoomDefinitionID": "island",
-      "EntityDefinitionID": "gray-shroom"
+      "EntityDefinitionID": "ice-shroom"
     }
   ]
 }

@@ -96,9 +96,7 @@ public class WorldBuilder : MonoBehaviour
 
         collisionLayer.CompressBounds();
         BoundsInt bounds = collisionLayer.cellBounds;
-        Debug.Log(collisionLayer.transform.position);
-        Debug.Log(collisionLayer.origin);
-        Debug.Log(collisionLayer.cellBounds);
+
         for (int x = bounds.xMin; x < bounds.xMax; x++)
         {
             for (int y = bounds.yMin; y < bounds.yMax; y++)

@@ -75,34 +75,6 @@ namespace Assets.Utility
             },
 
             {
-                ApplicationCode.DesignHandlerCode.MandatorySchemaElementsMissing, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Upload rejected: Blueprint configuration is missing required mandatory elements." },
-                    { Constraint.VIETNAMESE_LOCALE, "Từ chối tải lên: Cấu hình bản thiết kế thiếu các thành phần bắt buộc." }
-                }
-            },
-            {
-                ApplicationCode.DesignHandlerCode.ComponentSignatureMappingFailed, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Structural validation failed: Component signature mismatch." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xác thực cấu trúc thất bại: Chữ ký thành phần không khớp." }
-                }
-            },
-            {
-                ApplicationCode.DesignHandlerCode.ComponentDTOMappingFailed, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Data compilation failed: Component DTO conversion error." },
-                    { Constraint.VIETNAMESE_LOCALE, "Biên dịch dữ liệu thất bại: Lỗi chuyển đổi DTO thành phần." }
-                }
-            },
-            {
-                ApplicationCode.DesignHandlerCode.ComponentSignatureNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Required component layout signature is missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Thiếu chữ ký bố cục thành phần bắt buộc." }
-                }
-            },
-            {
                 ApplicationCode.DesignHandlerCode.EntityDefinitionNotFound, new Dictionary<string, string>
                 {
                     { Constraint.DEFAULT_LOCALE, "Specified entity template configuration could not be found." },
@@ -315,27 +287,6 @@ namespace Assets.Utility
                     { Constraint.VIETNAMESE_LOCALE, "Xóa vật phẩm thất bại: Thiếu thực thể thùng chứa trích xuất." }
                 }
             },
-            {
-                ApplicationCode.InventoryServiceCode.CanAddTargetInventoryMissing, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Capacity evaluation sequence aborted: Target layout unassigned." },
-                    { Constraint.VIETNAMESE_LOCALE, "Hủy chuỗi đánh giá dung lượng: Bố cục đích chưa được gán." }
-                }
-            },
-            {
-                ApplicationCode.InventoryServiceCode.CanAddInventoryDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Capacity evaluation failed: Target container schema missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Đánh giá dung lượng thất bại: Thiếu sơ đồ thùng chứa đích." }
-                }
-            },
-            {
-                ApplicationCode.InventoryServiceCode.CanAddItemDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Capacity evaluation failed: Evaluated item structure key missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Đánh giá dung lượng thất bại: Thiếu khóa cấu trúc vật phẩm được đánh giá." }
-                }
-            },
 
             {
                 ApplicationCode.RoomSpatialFactoryCode.RehydrateDefinitionNotFound, new Dictionary<string, string>
@@ -367,42 +318,6 @@ namespace Assets.Utility
             },
 
             {
-                ApplicationCode.SnapshotComponentFactoryCode.SnapshotTypeNotSupported, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "State serialization failed: Provided snapshot type signature is unmapped." },
-                    { Constraint.VIETNAMESE_LOCALE, "Tuần tự hóa trạng thái lỗi: Chữ ký loại ảnh chụp trạng thái chưa được ánh xạ." }
-                }
-            },
-            {
-                ApplicationCode.SnapshotComponentFactoryCode.AIDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Failed to compile snapshot: Behavior tree structural parameters missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Biên dịch ảnh chụp trạng thái lỗi: Thiếu tham số cấu trúc cây hành vi." }
-                }
-            },
-            {
-                ApplicationCode.SnapshotComponentFactoryCode.CollisionDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Failed to compile snapshot: Boundary collider layout metrics missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Biên dịch ảnh chụp trạng thái lỗi: Thiếu số đo bố cục va chạm ranh giới." }
-                }
-            },
-            {
-                ApplicationCode.SnapshotComponentFactoryCode.ProjectileDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Failed to compile snapshot: Kinematic ballistic coefficient data missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Biên dịch ảnh chụp trạng thái lỗi: Thiếu dữ liệu hệ số đạn động lực học." }
-                }
-            },
-
-            {
-                ApplicationCode.EntityInstanceFactoryCode.InvalidContextType, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Instance generation failed: Context container type mismatch." },
-                    { Constraint.VIETNAMESE_LOCALE, "Tạo thực thể thất bại: Không khớp loại thùng chứa ngữ cảnh." }
-                }
-            },
-            {
                 ApplicationCode.EntityInstanceFactoryCode.EntityTypeNotSupported, new Dictionary<string, string>
                 {
                     { Constraint.DEFAULT_LOCALE, "Factory compilation error: Entity structure class mapping not supported." },
@@ -414,62 +329,6 @@ namespace Assets.Utility
                 {
                     { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Archetype blueprint metadata missing." },
                     { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu dữ liệu bản thiết kế nguyên mẫu." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.LifetimeDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Active decay timeline parameters missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu tham số dòng thời gian phân rã." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.ProjectileDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Physics vector configuration missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu cấu hình vectơ vật lý." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.TriggeredEffectDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Status effect payload lookup missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu tra cứu dữ liệu hiệu ứng trạng thái." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.CharacteristicDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Core stat attribution schema missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu sơ đồ thuộc tính chỉ số cốt lõi." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.InventoryDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Internal storage structural key missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu khóa cấu trúc lưu trữ nội bộ." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.AppearanceDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Material sprite map missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu bản đồ sprite chất liệu." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.AIDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Runtime AI brain file missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu tệp não bộ AI runtime." }
-                }
-            },
-            {
-                ApplicationCode.EntityInstanceFactoryCode.CollisionDefinitionNotFound, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Simulation unit construction failed: Physics bounding mesh metrics missing." },
-                    { Constraint.VIETNAMESE_LOCALE, "Xây dựng đơn vị mô phỏng thất bại: Thiếu số đo lưới giới hạn vật lý." }
                 }
             },
 
@@ -761,13 +620,6 @@ namespace Assets.Utility
                 }
             },
 
-            {
-                DomainCode.EntityDefinitionSchemaCode.EntityTypeNotConfigured, new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Schema evaluation failed: Entity type has no valid configuration definition." },
-                    { Constraint.VIETNAMESE_LOCALE, "Lỗi sơ đồ cấu trúc: Loại thực thể chưa được thiết lập cấu hình định nghĩa." }
-                }
-            },
             #endregion
             #endregion
 
@@ -881,7 +733,7 @@ namespace Assets.Utility
             },
 
             {
-                "setting-menu.label-screen-size", new Dictionary<string, string>
+                "setting-menu.label-screen", new Dictionary<string, string>
                 {
                     { Constraint.DEFAULT_LOCALE, "Screen Size" },
                     { Constraint.VIETNAMESE_LOCALE, "Kích thước màn hình" }
@@ -896,24 +748,17 @@ namespace Assets.Utility
             },
 
             {
-                "session-registry.label-view", new Dictionary<string, string>
+                "session-list.label-list", new Dictionary<string, string>
                 {
                     { Constraint.DEFAULT_LOCALE, "Session Registry" },
                     { Constraint.VIETNAMESE_LOCALE, "Danh sách phiên chơi" }
                 }
             },
             {
-                "session-registry.btn-list", new Dictionary<string, string>
+                "session-list.btn-create", new Dictionary<string, string>
                 {
-                    { Constraint.DEFAULT_LOCALE, "Sessions" },
-                    { Constraint.VIETNAMESE_LOCALE, "Phiên chơi" }
-                }
-            },
-            {
-                "session-registry.btn-create", new Dictionary<string, string>
-                {
-                    { Constraint.DEFAULT_LOCALE, "Create" },
-                    { Constraint.VIETNAMESE_LOCALE, "Tạo mới" }
+                    { Constraint.DEFAULT_LOCALE, "Create New Session" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tạo phiên chơi mới" }
                 }
             },
             {
@@ -923,12 +768,25 @@ namespace Assets.Utility
                     { Constraint.VIETNAMESE_LOCALE, "Tải" }
                 }
             },
-
+            {
+                "session-create.label-create", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Session Registry" },
+                    { Constraint.VIETNAMESE_LOCALE, "Danh sách phiên chơi" }
+                }
+            },
             {
                 "session-create.btn-create", new Dictionary<string, string>
                 {
                     { Constraint.DEFAULT_LOCALE, "Create Session" },
                     { Constraint.VIETNAMESE_LOCALE, "Tạo phiên chơi" }
+                }
+            },
+            {
+                "session-create.btn-cancel", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Cancel (Back to list)" },
+                    { Constraint.VIETNAMESE_LOCALE, "Hủy (Thoát ra danh sách)" }
                 }
             },
 
@@ -968,6 +826,158 @@ namespace Assets.Utility
                 }
             },
 
+            {
+                "hud-setting.label-screen", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Screen Size" },
+                    { Constraint.VIETNAMESE_LOCALE, "Độ lớn màn hình" }
+                }
+            },
+            {
+                "hud-setting.label-locale", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Locale" },
+                    { Constraint.VIETNAMESE_LOCALE, "Ngôn ngữ" }
+                }
+            },
+
+            // HUD Utils
+            {
+                "hud-utils.btn-quit", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Exit" },
+                    { Constraint.VIETNAMESE_LOCALE, "Thoát" }
+                }
+            },
+
+            // CUSTOMIZE VIEW
+            {
+                "customize.btn-submit", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Save" },
+                    { Constraint.VIETNAMESE_LOCALE, "Lưu" }
+                }
+            },
+            {
+                "customize.placeholder-name", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Name" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tên" }
+                }
+            },
+            {
+                "customize.placeholder-dob-day", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Day" },
+                    { Constraint.VIETNAMESE_LOCALE, "Ngày" }
+                }
+            },
+            {
+                "customize.placeholder-dob-month", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Month" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tháng" }
+                }
+            },
+            {
+                "customize.placeholder-dob-year", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Year" },
+                    { Constraint.VIETNAMESE_LOCALE, "Năm" }
+                }
+            },
+            {
+                "customize.label-name", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Name" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tên" }
+                }
+            },
+            {
+                "customize.label-dob", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Birthdate" },
+                    { Constraint.VIETNAMESE_LOCALE, "Ngày sinh" }
+                }
+            },
+
+            // CHARACTERISTIC VIEW
+            {
+                "characteristic.label-power", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Power" },
+                    { Constraint.VIETNAMESE_LOCALE, "Sức Mạnh" }
+                }
+            },
+            {
+                "characteristic.label-resistance", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Resistance" },
+                    { Constraint.VIETNAMESE_LOCALE, "Sức Kháng" }
+                }
+            },
+            {
+                "characteristic.label-penetration", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Penetration" },
+                    { Constraint.VIETNAMESE_LOCALE, "Xuyên Thấu" }
+                }
+            },
+            {
+                "characteristic.label-utility", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Utility" },
+                    { Constraint.VIETNAMESE_LOCALE, "Hỗ Trợ" }
+                }
+            },
+
+            // HOST COMBAT
+            {
+                "host-combat.label-host", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Leading Combat (Host)" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tạo phòng" }
+                }
+            },
+
+            // JOIN COMBAT
+            {
+                "join-combat.label-join", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Join Combat (Join)" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tham gia phòng" }
+                }
+            },
+            {
+                "join-combat.btn-join", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Join" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tham gia" }
+                }
+            },
+            {
+                "join-combat.btn-host", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Host" },
+                    { Constraint.VIETNAMESE_LOCALE, "Tạo phòng" }
+                }
+            },
+            {
+                "join-combat.label-code", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Join Code" },
+                    { Constraint.VIETNAMESE_LOCALE, "Mã phòng" }
+                }
+            },
+                        {
+                "join-combat.placeholder-code", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Join Code" },
+                    { Constraint.VIETNAMESE_LOCALE, "Mã Phòng" }
+                }
+            },
+
+            // BINDERS
             {
                 "sign-up-binder.step-name", new Dictionary<string, string>
                 {
@@ -1009,6 +1019,30 @@ namespace Assets.Utility
             },
 
             {
+                "host-combat-binder.step-name", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Combat Host UI" },
+                    { Constraint.VIETNAMESE_LOCALE, "Giao diện tạo phòng đấu" }
+                }
+            },
+
+            {
+                "join-combat-binder.step-name", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "Combat Join UI" },
+                    { Constraint.VIETNAMESE_LOCALE, "Giao diện tham gia phòng đấu" }
+                }
+            },
+
+            {
+                "characteristic-binder.step-name", new Dictionary<string, string>
+                {
+                    { Constraint.DEFAULT_LOCALE, "HUD: Characteristic UI" },
+                    { Constraint.VIETNAMESE_LOCALE, "HUD: Giao diện Thông Số" }
+                }
+            },
+
+            {
                 "inventory-binder.step-name", new Dictionary<string, string>
                 {
                     { Constraint.DEFAULT_LOCALE, "HUD: Inventory UI" },
@@ -1025,7 +1059,7 @@ namespace Assets.Utility
             },
 
             {
-                "customize-character-binder.step-name", new Dictionary<string, string>
+                "customize-binder.step-name", new Dictionary<string, string>
                 {
                     { Constraint.DEFAULT_LOCALE, "Customize Character UI" },
                     { Constraint.VIETNAMESE_LOCALE, "Giao diện Tùy chỉnh Nhân vật" }
@@ -1086,7 +1120,7 @@ namespace Assets.Utility
             {
                 var settingService = ServiceLocator.Get<SettingService>();
 
-                if (localized.TryGetValue(settingService.GetCurrentLocale(), out var value))
+                if (settingService != null && localized.TryGetValue(settingService.GetCurrentLocale(), out var value))
                     return value;
 
                 if (localized.TryGetValue(Constraint.DEFAULT_LOCALE, out var fallback))

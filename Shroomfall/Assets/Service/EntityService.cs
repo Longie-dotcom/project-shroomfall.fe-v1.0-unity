@@ -64,7 +64,7 @@ namespace Assets.Service
 
         #region Receivers
         public void OnEntityAdded(
-            EntityInstanceDTO dto)
+            EntitySpawnedDTO dto)
         {
             CoroutineRunner.Instance.Schedule(() =>
                 entityState.AddEntity(dto)
@@ -87,7 +87,8 @@ namespace Assets.Service
                     dto.EntityInstanceID,
                     new Vector2(dto.X, dto.Y),
                     dto.Direction,
-                    dto.Action);
+                    dto.Action,
+                    dto.UsedItemDefinitionID);
             });
         }
 

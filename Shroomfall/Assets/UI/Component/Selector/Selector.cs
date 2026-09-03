@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.UI.Model;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,14 +7,6 @@ public enum SelectionMode
 {
     Single,
     Multiple
-}
-
-public class IconSelectModel
-{
-    public string Id;
-    public Sprite Icon;
-    public string Name;
-    public string Description;
 }
 
 public class Selector : MonoBehaviour
@@ -35,12 +28,12 @@ public class Selector : MonoBehaviour
         get => selectionMode;
         set => selectionMode = value;
     }
-    public event Action<IconSelectModel, bool> OnItemToggled;
+    public event Action<IconModel, bool> OnItemToggled;
     #endregion
 
     #region Methods
     public void Bind(
-        List<IconSelectModel> items,
+        List<IconModel> items,
         string currentValueId = null)
     {
         // Cleanup existing instances
@@ -83,7 +76,7 @@ public class Selector : MonoBehaviour
 
     private void HandleSelect(
         SelectorItem view,
-        IconSelectModel model)
+        IconModel model)
     {
         if (selectionMode == SelectionMode.Single)
         {
@@ -97,7 +90,7 @@ public class Selector : MonoBehaviour
 
     private void HandleSingleSelect(
         SelectorItem view,
-        IconSelectModel model)
+        IconModel model)
     {
         if (singleSelectedView == view)
             return;
@@ -116,8 +109,8 @@ public class Selector : MonoBehaviour
     }
 
     private void HandleMultipleSelect(
-        SelectorItem view, 
-        IconSelectModel model)
+        SelectorItem view,
+        IconModel model)
     {
         bool isNowSelected;
 

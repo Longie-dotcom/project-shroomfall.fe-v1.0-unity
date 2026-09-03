@@ -7,8 +7,8 @@ namespace Assets.UI.HUD.HUDUtils
     public class HUDUtilsPresenter : IDisposable
     {
         #region Attributes
-        private readonly GameService gameService;
         private readonly UIService uiService;
+        private readonly GameService gameService;
         private readonly HUDUtilsView hudUtilsView;
 
         private bool disposed;
@@ -18,12 +18,12 @@ namespace Assets.UI.HUD.HUDUtils
         #endregion
 
         public HUDUtilsPresenter(
-            GameService gameService,
             UIService uiService,
+            GameService gameService,
             HUDUtilsView hudUtilsView)
         {
-            this.gameService = gameService;
             this.uiService = uiService;
+            this.gameService = gameService;
             this.hudUtilsView = hudUtilsView;
 
             Bind();
@@ -35,11 +35,11 @@ namespace Assets.UI.HUD.HUDUtils
             if (disposed) return;
             disposed = true;
 
-            // Inbound
-            hudUtilsView.OnLogoutClicked -= OnLogoutClicked;
-
             // Outbound
             uiService.UIState.OnUIStateChanged -= hudUtilsView.HandleUIState;
+
+            // Inbound
+            hudUtilsView.OnQuitClicked -= OnQuitClicked;
         }
 
         private void Bind()
@@ -47,18 +47,18 @@ namespace Assets.UI.HUD.HUDUtils
             if (disposed)
                 throw new ObjectDisposedException(nameof(HUDUtilsPresenter));
 
-            // Inbound
-            hudUtilsView.OnLogoutClicked += OnLogoutClicked;
-
             // Outbound
             uiService.UIState.OnUIStateChanged += hudUtilsView.HandleUIState;
+
+            // Inbound
+            hudUtilsView.OnQuitClicked += OnQuitClicked;
         }
 
-        private void OnLogoutClicked()
+        private void OnQuitClicked()
         {
             AsyncHelper.Run(uiService, async () =>
             {
-                await gameService.PlayerLogout();
+                await gameService.QuitGame();
             });
         }
         #endregion

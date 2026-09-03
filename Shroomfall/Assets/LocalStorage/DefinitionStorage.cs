@@ -20,7 +20,7 @@ namespace Assets.LocalStorage
         {
             path = Path.Combine(
                 Application.persistentDataPath,
-                Configuration.SECURE_FILE_NAME);
+                Configuration.DEFINITION_CACHE_FILE_NAME);
         }
 
         public static void Save(

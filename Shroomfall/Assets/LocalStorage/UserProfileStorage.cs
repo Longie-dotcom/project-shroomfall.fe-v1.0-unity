@@ -20,7 +20,7 @@ namespace Assets.LocalStorage
         {
             path = Path.Combine(
                 Application.persistentDataPath,
-                Configuration.SECURE_FILE_NAME);
+                Configuration.USER_PROFILE_FILE_NAME);
         }
 
         public static void Save(UserProfileDTO profile)
@@ -60,5 +60,6 @@ namespace Assets.LocalStorage
     public class UserProfileDTO
     {
         public string PreferredLocale;
+        public string ScreenPresent;
     }
 }

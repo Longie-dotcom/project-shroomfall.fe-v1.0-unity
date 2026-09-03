@@ -11,8 +11,8 @@ public class HUDUtilsBinder : ComponentBinder
     private HUDUtilsView hudUtilsView;
     private HUDUtilsPresenter hudUtilsPresenter;
 
-    private GameService gameService;
     private UIService uiService;
+    private GameService gameService;
     #endregion
 
     #region Properties
@@ -25,13 +25,13 @@ public class HUDUtilsBinder : ComponentBinder
     #region Methods
     public override IEnumerator BindAllServices()
     {
-        yield return BindWhenReady<GameService>(game => { gameService = game; });
         yield return BindWhenReady<UIService>(ui => { uiService = ui; });
+        yield return BindWhenReady<GameService>(game => { gameService = game; });
 
         // Resolve dependencies
         hudUtilsPresenter = new HUDUtilsPresenter(
-            gameService,
             uiService,
+            gameService,
             hudUtilsView);
 
         GameLogger.Info(Channel.System, "HUD: Utils UI components binded successfully");

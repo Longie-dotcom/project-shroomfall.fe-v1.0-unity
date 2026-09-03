@@ -9,7 +9,10 @@
         SignUp,
 
         // --- Game Scene ---
-        SessionRegistry,
+        HostCombat,
+        JoinCombat,
+        CreateSession,
+        ListSession,
         InGame,
 
         // --- Global ---

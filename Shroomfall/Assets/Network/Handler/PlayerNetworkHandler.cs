@@ -67,6 +67,15 @@ namespace Assets.Network.Handler
             );
         }
 
+        public Task<CombatRunDTO> EnterCombat(
+            CreateCombatRunDTO dto)
+        {
+            return HttpCaller.PostAsync<CreateCombatRunDTO, CombatRunDTO>(
+                $"{Configuration.GAME_CONTROLLER}combat-run",
+                dto
+            );
+        }
+
         public Task UseItem(
             UseItemDTO dto)
         {
@@ -79,18 +88,18 @@ namespace Assets.Network.Handler
         public void OnPlayerCharacteristicSync(
             CharacteristicInstanceDTO dto)
         {
-            throw new System.NotImplementedException();
+            playerService.OnPlayerCharacteristicSync(dto);
         }
 
         public void OnInventoryItemChanged(
             InventoryItemChangedDTO dto)
         {
-            throw new System.NotImplementedException();
+            playerService.OnInventoryItemChanged(dto);
         }
 
         public void OnInventoryCleared()
         {
-            throw new System.NotImplementedException();
+            playerService.OnInventoryCleared();
         }
         #endregion
     }

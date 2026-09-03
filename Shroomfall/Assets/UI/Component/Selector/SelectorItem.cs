@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.UI.Model;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,12 +18,12 @@ public class SelectorItem : MonoBehaviour
     #region Properties
     public event Action OnSelect;
     public bool IsSelected { get; private set; }
-    public IconSelectModel Model { get; private set; }
+    public IconModel Model { get; private set; }
     #endregion
 
     #region Methods
     public void Bind(
-        IconSelectModel model)
+        IconModel model)
     {
         Model = model;
         icon.sprite = model.Icon;

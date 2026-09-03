@@ -41,7 +41,13 @@ public class VisualView : MonoBehaviour
         itemBlock = new MaterialPropertyBlock();
     }
 
-    public void ApplyAppearance(EntityAsset entity, Color skinColor, string name)
+    private void Update()
+    {
+    }
+    public void ApplyAppearance(
+        EntityAsset entity, 
+        Color skinColor, 
+        string name)
     {
         if (entity != null && skinAnimator != null)
             skinAnimator.runtimeAnimatorController = entity.animatorOverride;
@@ -53,13 +59,15 @@ public class VisualView : MonoBehaviour
             nameText.text = name;
     }
 
-    public void HoldItem(ItemAsset item)
+    public void HoldItem(
+        ItemAsset item)
     {
         if (itemAnimator != null)
             itemAnimator.runtimeAnimatorController = item != null ? item.animatorOverride : null;
     }
 
-    public void SetAction(EntityAction action)
+    public void SetAction(
+        EntityAction action)
     {
         if (action == EntityAction.DAMAGED)
         {
@@ -72,14 +80,14 @@ public class VisualView : MonoBehaviour
 
         if (currentAction == action)
             return;
-
         currentAction = action;
 
         SetAnimatorAction(skinAnimator, action);
         SetAnimatorAction(itemAnimator, action);
     }
 
-    public void SetDirection(EntityDirection direction)
+    public void SetDirection(
+        EntityDirection direction)
     {
         if (currentDirection == direction)
             return;
@@ -90,15 +98,21 @@ public class VisualView : MonoBehaviour
         SetAnimatorDirection(itemAnimator, value);
     }
 
-    private void SetAnimatorAction(Animator animator, EntityAction action)
+    private void SetAnimatorAction(
+        Animator animator, 
+        EntityAction action)
     {
         if (animator == null)
             return;
 
-        animator.SetFloat("Action", (int)action);
+        int actionInt = (int)action;
+
+        animator.SetFloat("Action", actionInt);
     }
 
-    private void SetAnimatorDirection(Animator animator, Vector2 direction)
+    private void SetAnimatorDirection(
+        Animator animator, 
+        Vector2 direction)
     {
         if (animator == null)
             return;
@@ -134,7 +148,11 @@ public class VisualView : MonoBehaviour
         damageRoutine = null;
     }
 
-    private void SetFlash(SpriteRenderer renderer, MaterialPropertyBlock block, float amount, Color flashColor)
+    private void SetFlash(
+        SpriteRenderer renderer,
+        MaterialPropertyBlock block,
+        float amount,
+        Color flashColor)
     {
         if (renderer == null)
             return;

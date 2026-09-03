@@ -29,7 +29,8 @@ public class HSVCollector : MonoBehaviour
 
     }
 
-    public void SetCurrentByColor(Color color)
+    public void SetCurrentByColor(
+        Color color)
     {
         suppressEvents = true;
 

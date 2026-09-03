@@ -7,6 +7,9 @@ using UnityEngine;
 public class HUDSettingBinder : ComponentBinder
 {
     #region Attributes
+    [Header("Asset Catalogs")]
+    [SerializeField] private LocaleCatalogSO localeCatalog;
+
     [SerializeField]
     private HUDSettingView hudSettingView;
     private HUDSettingPresenter hudSettingPresenter;
@@ -29,7 +32,8 @@ public class HUDSettingBinder : ComponentBinder
         // Resolve dependencies
         hudSettingPresenter = new HUDSettingPresenter(
             settingService, 
-            hudSettingView);
+            hudSettingView,
+            localeCatalog);
 
         GameLogger.Info( Channel.System, "HUD: Setting UI components binded successfully");
     }

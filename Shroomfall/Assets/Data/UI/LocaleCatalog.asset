@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   locales:
   - id: en-US
-    icon: {fileID: 1113752691, guid: d3c378fd1653d4e4386a58c0af2909ca, type: 3}
+    icon: {fileID: 238397949, guid: 821bff993de3f424a93281b8e938f870, type: 3}
     animatorOverride: {fileID: 0}
   - id: vi-VN
-    icon: {fileID: -5348474635341501660, guid: d3c378fd1653d4e4386a58c0af2909ca, type: 3}
+    icon: {fileID: -5348474635341501660, guid: 821bff993de3f424a93281b8e938f870, type: 3}
     animatorOverride: {fileID: 0}

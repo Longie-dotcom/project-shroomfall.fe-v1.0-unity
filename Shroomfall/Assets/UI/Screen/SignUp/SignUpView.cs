@@ -52,6 +52,8 @@ public class SignUpView : MonoBehaviour
 
         // Inputs
         emailTextField.onValueChanged.AddListener(v => OnEmailChanged?.Invoke(v));
+        passwordTextField.contentType = TMP_InputField.ContentType.Password;
+        passwordTextField.ForceLabelUpdate();
         passwordTextField.onValueChanged.AddListener(v => OnPasswordChanged?.Invoke(v));
         nameTextField.onValueChanged.AddListener(v => OnNameChanged?.Invoke(v));
     }

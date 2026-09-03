@@ -1,4 +1,5 @@
-﻿using Assets.LocalStorage;
+﻿using Assets.Core;
+using Assets.LocalStorage;
 using Assets.Network.Interface.Command;
 using Assets.Service.Enum;
 using Assets.Service.Interface;
@@ -6,7 +7,6 @@ using Assets.State;
 using Assets.State.Interface;
 using Contract;
 using System.Threading.Tasks;
-using UnityEngine;
 
 namespace Assets.Service
 {
@@ -15,6 +15,7 @@ namespace Assets.Service
         #region Attributes
         private readonly SettingState settingState;
 
+        private DefinitionService definitionService;
         private ISettingNetworkCommand settingNetworkCommand;
         #endregion
 
@@ -26,11 +27,10 @@ namespace Assets.Service
         public SettingService()
         {
             settingState = new SettingState();
-            SetScreenPreset(ScreenPreset.Full);
 
             var profile = UserProfileStorage.Load();
 
-            // Set the locale
+            // Locale
             if (profile != null && !string.IsNullOrEmpty(profile.PreferredLocale))
             {
                 settingState.SetCurrentLocale(profile.PreferredLocale);
@@ -38,6 +38,16 @@ namespace Assets.Service
             else
             {
                 settingState.SetCurrentLocale(Constraint.DEFAULT_LOCALE);
+            }
+
+            // Screen preset
+            if (profile != null && !string.IsNullOrEmpty(profile.ScreenPresent) && System.Enum.TryParse<ScreenPreset>(profile.ScreenPresent, ignoreCase: true, out var screenPreset))
+            {
+                settingState.SetScreenPreset(screenPreset);
+            }
+            else
+            {
+                settingState.SetScreenPreset(ScreenPreset.Full);
             }
         }
 
@@ -50,6 +60,9 @@ namespace Assets.Service
 
         public Task InitializeAsync()
         {
+            // Resolve setting service
+            definitionService = ServiceLocator.Get<DefinitionService>();
+
             IsInitialized = true;
             return Task.CompletedTask;
         }
@@ -63,34 +76,32 @@ namespace Assets.Service
             ScreenPreset screenPreset)
         {
             settingState.SetScreenPreset(screenPreset);
+            SaveToStorage();
 
-            // Apply resolution
-            Screen.SetResolution(
-                SettingState.ScreenWidth,
-                SettingState.ScreenHeight,
-                SettingState.Fullscreen
-            );
-
-            // Update UI reference resolution
-            Canvas.ForceUpdateCanvases();
         }
 
         public void ChangeLocale(
             string locale)
         {
-            // Save to storage first
-            UserProfileStorage.Save(new UserProfileDTO
-            {
-                PreferredLocale = locale
-            });
-
-            // Change runtime
             settingState.SetCurrentLocale(locale);
+            SaveToStorage();
+
+            // Clear locale cache
+            definitionService.ClearLocaleCache();
         }
 
         public string GetCurrentLocale()
         {
             return settingState.CurrentLocale;
+        }
+
+        private void SaveToStorage()
+        {
+            UserProfileStorage.Save(new UserProfileDTO
+            {
+                PreferredLocale = settingState.CurrentLocale,
+                ScreenPresent = settingState.ScreenPreset.ToString(),
+            });
         }
         #endregion
     }

@@ -1,10 +1,10 @@
-﻿using Assets.LocalStorage;
-using Assets.Network.Interface.Command;
+﻿using Assets.Network.Interface.Command;
 using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
 using Assets.Utility;
 using Contract.DTO.Feature.Identity.Response;
+using System;
 using System.Threading.Tasks;
 
 namespace Assets.Service
@@ -87,6 +87,15 @@ namespace Assets.Service
             {
                 return false;
             }
+        }
+
+        public async Task UpdateProfile(
+            string name,
+            DateTime dob)
+        {
+            await authNetworkCommand.UpdateProfile(
+                name: name,
+                dob: dob);
         }
 
         public async Task SteamAuth()

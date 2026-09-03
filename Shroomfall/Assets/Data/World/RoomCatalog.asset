@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rooms:
   - id: forest
-    icon: {fileID: 8870926279964906482, guid: 547cf475fa3017f439ee0a1879185ce3, type: 3}
+    icon: {fileID: 873734619, guid: dc6170fd53fcea342a8b7ea2c13bb54a, type: 3}
     roomPrefab: {fileID: 2674681089124376134, guid: e330664a3c8e70644b0d54ac06677ec7, type: 3}
   - id: island
-    icon: {fileID: 488459130, guid: 547cf475fa3017f439ee0a1879185ce3, type: 3}
+    icon: {fileID: 743027255, guid: dc6170fd53fcea342a8b7ea2c13bb54a, type: 3}
     roomPrefab: {fileID: 7197862487767745562, guid: a5ae1fa17419c7347b5442f18849db04, type: 3}
   - id: village
     icon: {fileID: 488459130, guid: 547cf475fa3017f439ee0a1879185ce3, type: 3}

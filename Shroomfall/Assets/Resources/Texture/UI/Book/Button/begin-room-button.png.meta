@@ -1,0 +1,1651 @@
+fileFormatVersion: 2
+guid: 25e98620e64726d48bb2628826a73805
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3305035569847072009
+    second: begin-room-button_0
+  - first:
+      213: 2139288658386617283
+    second: begin-room-button_1
+  - first:
+      213: -2688335197181653004
+    second: begin-room-button_2
+  - first:
+      213: 352158030303797092
+    second: begin-room-button_3
+  - first:
+      213: -4845617180678341066
+    second: begin-room-button_4
+  - first:
+      213: -5441061260088558743
+    second: begin-room-button_5
+  - first:
+      213: -637753982785044842
+    second: begin-room-button_6
+  - first:
+      213: 645921602626974641
+    second: begin-room-button_7
+  - first:
+      213: -5082580148627125333
+    second: begin-room-button_8
+  - first:
+      213: 2280286700581433916
+    second: begin-room-button_9
+  - first:
+      213: -4185118919228346626
+    second: begin-room-button_10
+  - first:
+      213: -6837628704959723201
+    second: begin-room-button_11
+  - first:
+      213: 5843958849797065672
+    second: begin-room-button_12
+  - first:
+      213: -7369085527745808561
+    second: begin-room-button_13
+  - first:
+      213: 794141891548317598
+    second: begin-room-button_14
+  - first:
+      213: -1260861628241560287
+    second: begin-room-button_15
+  - first:
+      213: 758917878509433773
+    second: begin-room-button_16
+  - first:
+      213: 3114342869209730141
+    second: begin-room-button_17
+  - first:
+      213: 6169567287599515666
+    second: begin-room-button_18
+  - first:
+      213: 2073305223065514158
+    second: begin-room-button_19
+  - first:
+      213: 615298176080675689
+    second: begin-room-button_20
+  - first:
+      213: -7751609316098019299
+    second: begin-room-button_21
+  - first:
+      213: 5054842854651002481
+    second: begin-room-button_22
+  - first:
+      213: -4698288811374855099
+    second: begin-room-button_23
+  - first:
+      213: 2314746757587852235
+    second: begin-room-button_24
+  - first:
+      213: 3414998247894874321
+    second: begin-room-button_25
+  - first:
+      213: 8185631164958111414
+    second: begin-room-button_26
+  - first:
+      213: 3791535202867118431
+    second: begin-room-button_27
+  - first:
+      213: 5658952636480573136
+    second: begin-room-button_28
+  - first:
+      213: -1072631613022330246
+    second: begin-room-button_29
+  - first:
+      213: -8157368333812979231
+    second: begin-room-button_30
+  - first:
+      213: -2004676198956175106
+    second: begin-room-button_31
+  - first:
+      213: 8284012839832786305
+    second: begin-room-button_32
+  - first:
+      213: -2596638130861233861
+    second: begin-room-button_33
+  - first:
+      213: 844172087349612892
+    second: begin-room-button_34
+  - first:
+      213: 7284346502243193087
+    second: begin-room-button_35
+  - first:
+      213: 8888017861497107452
+    second: begin-room-button_36
+  - first:
+      213: -6650932140308832524
+    second: begin-room-button_37
+  - first:
+      213: -6999589323268391385
+    second: begin-room-button_38
+  - first:
+      213: 6643904520472167734
+    second: begin-room-button_39
+  - first:
+      213: -9101044984163685102
+    second: begin-room-button_40
+  - first:
+      213: 5898453744071538809
+    second: begin-room-button_41
+  - first:
+      213: -4246855897632538926
+    second: begin-room-button_42
+  - first:
+      213: -2026310289837444637
+    second: begin-room-button_43
+  - first:
+      213: 6353007848632462119
+    second: begin-room-button_44
+  - first:
+      213: 8368484614924447311
+    second: begin-room-button_45
+  - first:
+      213: -8445798786599399820
+    second: begin-room-button_46
+  - first:
+      213: -7944012072994746085
+    second: begin-room-button_47
+  - first:
+      213: -7231588990571854928
+    second: begin-room-button_48
+  - first:
+      213: 9037025204272261642
+    second: begin-room-button_49
+  - first:
+      213: 2485345875587611504
+    second: begin-room-button_50
+  - first:
+      213: 4061916646678475408
+    second: begin-room-button_51
+  - first:
+      213: -2019431035102468661
+    second: begin-room-button_52
+  - first:
+      213: 8118598587111461345
+    second: begin-room-button_53
+  - first:
+      213: -5514971545931335467
+    second: begin-room-button_54
+  - first:
+      213: 7878866238711152720
+    second: begin-room-button_55
+  - first:
+      213: -4740203674011173060
+    second: begin-room-button_56
+  - first:
+      213: 1210538773478062239
+    second: begin-room-button_57
+  - first:
+      213: -3238164809535689469
+    second: begin-room-button_58
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: begin-room-button_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 125
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa0c39f8a72222d0800000000000000
+      internalID: -3305035569847072009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 127
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3082b43b740bd10800000000000000
+      internalID: 2139288658386617283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_2
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 127
+        width: 46
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ffcecea16d11bad0800000000000000
+      internalID: -2688335197181653004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_3
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f1f0ddcdd13e400800000000000000
+      internalID: 352158030303797092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_4
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e332ce8d8e0ccb0800000000000000
+      internalID: -4845617180678341066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_5
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 127
+        width: 46
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b3847ac977d74b0800000000000000
+      internalID: -5441061260088558743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_6
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 127
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69eb102b12e3627f0800000000000000
+      internalID: -637753982785044842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_7
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 71
+        width: 76
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3f45d7646c6f800800000000000000
+      internalID: 645921602626974641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_8
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babc0a2984c0779b0800000000000000
+      internalID: -5082580148627125333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_9
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3234363ca435af10800000000000000
+      internalID: 2280286700581433916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_10
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 71
+        width: 130
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efea0a444887be5c0800000000000000
+      internalID: -4185118919228346626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_11
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f398cde8becdb11a0800000000000000
+      internalID: -6837628704959723201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_12
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cb872c7c99e91150800000000000000
+      internalID: 5843958849797065672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_13
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 71
+        width: 65
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f473d3f61cfbbb990800000000000000
+      internalID: -7369085527745808561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_14
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 117
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e978ef2c7db550b00800000000000000
+      internalID: 794141891548317598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_15
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 71
+        width: 6
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12dbdb98705808ee0800000000000000
+      internalID: -1260861628241560287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_16
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da37f322ac7388a00800000000000000
+      internalID: 758917878509433773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_17
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 19
+        width: 6
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c440cc65e583b20800000000000000
+      internalID: 3114342869209730141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_18
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 59
+        width: 116
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2184d33a2c4be9550800000000000000
+      internalID: 6169567287599515666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_19
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 0
+        width: 76
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea038c39d1cd5cc10800000000000000
+      internalID: 2073305223065514158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_20
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9630c306e6af98800800000000000000
+      internalID: 615298176080675689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_21
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d107e549560cc6490800000000000000
+      internalID: -7751609316098019299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_22
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 59
+        width: 116
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ef4ea6bc8662640800000000000000
+      internalID: 5054842854651002481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_23
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 0
+        width: 130
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c3fc9f7335cceb0800000000000000
+      internalID: -4698288811374855099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_24
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcbd20779e1af1020800000000000000
+      internalID: 2314746757587852235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_25
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8fa5220d2846f20800000000000000
+      internalID: 3414998247894874321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_26
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 59
+        width: 116
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6f1b9dc24399170800000000000000
+      internalID: 8185631164958111414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_27
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 0
+        width: 65
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f518848bd2d3e9430800000000000000
+      internalID: 3791535202867118431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_28
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de4f22c073a88e40800000000000000
+      internalID: 5658952636480573136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_29
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 37
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7223f22b3f3d11f0800000000000000
+      internalID: -1072631613022330246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_30
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 37
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9ae0158b43bce80800000000000000
+      internalID: -8157368333812979231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_31
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 31
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef079874e95fd24e0800000000000000
+      internalID: -2004676198956175106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_32
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185120989c9b6f270800000000000000
+      internalID: 8284012839832786305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_33
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 37
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3928c7a063e6fbd0800000000000000
+      internalID: -2596638130861233861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_34
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 37
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5116c37a0a17bb00800000000000000
+      internalID: 844172087349612892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_35
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 37
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff09017bc82371560800000000000000
+      internalID: 7284346502243193087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_36
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 37
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3bcdf7725985b70800000000000000
+      internalID: 8888017861497107452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_37
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 31
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fed9afd47423b3a0800000000000000
+      internalID: -6650932140308832524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_38
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e78fc88967cde90800000000000000
+      internalID: -6999589323268391385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_39
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 37
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6350b50e5f3e33c50800000000000000
+      internalID: 6643904520472167734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_40
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 37
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21da21a6ec792b180800000000000000
+      internalID: -9101044984163685102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_41
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 37
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 978f47bcd648bd150800000000000000
+      internalID: 5898453744071538809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_42
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 37
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2def659df032015c0800000000000000
+      internalID: -4246855897632538926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_43
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 31
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e13589f68911e3e0800000000000000
+      internalID: -2026310289837444637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_44
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ba1098afa6a2850800000000000000
+      internalID: 6353007848632462119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_45
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 37
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ea4ec4b64d22470800000000000000
+      internalID: 8368484614924447311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_46
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 37
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e415850ce7aca80800000000000000
+      internalID: -8445798786599399820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11dbb9db1331c190800000000000000
+      internalID: -7944012072994746085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_48
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3c65fa02c34ab90800000000000000
+      internalID: -7231588990571854928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_49
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 1
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a66e60b86f96d70800000000000000
+      internalID: 9037025204272261642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_50
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 3
+        width: 46
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07bb16ae7e8bd7220800000000000000
+      internalID: 2485345875587611504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_51
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 3
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09234805ba3de5830800000000000000
+      internalID: 4061916646678475408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_52
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 3
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc561584c2a89f3e0800000000000000
+      internalID: -2019431035102468661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_53
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 3
+        width: 46
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e154ca966e0ba070800000000000000
+      internalID: 8118598587111461345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_54
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d8306a3992e673b0800000000000000
+      internalID: -5514971545931335467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_55
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 3
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050423f991b575d60800000000000000
+      internalID: 7878866238711152720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_56
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 3
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fff878fd9673eb0800000000000000
+      internalID: -4740203674011173060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_57
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 3
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f983ffbc992bcc010800000000000000
+      internalID: 1210538773478062239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: begin-room-button_58
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 3
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d6473234abf03d0800000000000000
+      internalID: -3238164809535689469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      begin-room-button_0: -3305035569847072009
+      begin-room-button_1: 2139288658386617283
+      begin-room-button_10: -4185118919228346626
+      begin-room-button_11: -6837628704959723201
+      begin-room-button_12: 5843958849797065672
+      begin-room-button_13: -7369085527745808561
+      begin-room-button_14: 794141891548317598
+      begin-room-button_15: -1260861628241560287
+      begin-room-button_16: 758917878509433773
+      begin-room-button_17: 3114342869209730141
+      begin-room-button_18: 6169567287599515666
+      begin-room-button_19: 2073305223065514158
+      begin-room-button_2: -2688335197181653004
+      begin-room-button_20: 615298176080675689
+      begin-room-button_21: -7751609316098019299
+      begin-room-button_22: 5054842854651002481
+      begin-room-button_23: -4698288811374855099
+      begin-room-button_24: 2314746757587852235
+      begin-room-button_25: 3414998247894874321
+      begin-room-button_26: 8185631164958111414
+      begin-room-button_27: 3791535202867118431
+      begin-room-button_28: 5658952636480573136
+      begin-room-button_29: -1072631613022330246
+      begin-room-button_3: 352158030303797092
+      begin-room-button_30: -8157368333812979231
+      begin-room-button_31: -2004676198956175106
+      begin-room-button_32: 8284012839832786305
+      begin-room-button_33: -2596638130861233861
+      begin-room-button_34: 844172087349612892
+      begin-room-button_35: 7284346502243193087
+      begin-room-button_36: 8888017861497107452
+      begin-room-button_37: -6650932140308832524
+      begin-room-button_38: -6999589323268391385
+      begin-room-button_39: 6643904520472167734
+      begin-room-button_4: -4845617180678341066
+      begin-room-button_40: -9101044984163685102
+      begin-room-button_41: 5898453744071538809
+      begin-room-button_42: -4246855897632538926
+      begin-room-button_43: -2026310289837444637
+      begin-room-button_44: 6353007848632462119
+      begin-room-button_45: 8368484614924447311
+      begin-room-button_46: -8445798786599399820
+      begin-room-button_47: -7944012072994746085
+      begin-room-button_48: -7231588990571854928
+      begin-room-button_49: 9037025204272261642
+      begin-room-button_5: -5441061260088558743
+      begin-room-button_50: 2485345875587611504
+      begin-room-button_51: 4061916646678475408
+      begin-room-button_52: -2019431035102468661
+      begin-room-button_53: 8118598587111461345
+      begin-room-button_54: -5514971545931335467
+      begin-room-button_55: 7878866238711152720
+      begin-room-button_56: -4740203674011173060
+      begin-room-button_57: 1210538773478062239
+      begin-room-button_58: -3238164809535689469
+      begin-room-button_6: -637753982785044842
+      begin-room-button_7: 645921602626974641
+      begin-room-button_8: -5082580148627125333
+      begin-room-button_9: 2280286700581433916
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

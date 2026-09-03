@@ -4,5 +4,6 @@
     {
         BackHome,
         EnterHub,
+        EnterCombat,
     }
 }

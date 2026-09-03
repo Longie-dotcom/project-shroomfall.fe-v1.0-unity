@@ -8,9 +8,9 @@ namespace Assets.State.Interface
 {
     public interface IEntityState
     {
-        event Action<EntityInstanceDTO> OnEntityAdded;
+        event Action<EntityInstanceDTO, Vector2?> OnEntityAdded;
         event Action<string, EntityInstanceDTO> OnEntityRemoved;
-        event Action<string, Vector2, EntityDirection, EntityAction> OnEntityActed;
+        event Action<string, Vector2, EntityDirection, EntityAction, string> OnEntityActed;
         event Action<string, AppearanceInstanceDTO> OnEntityAppearanceChanged;
     }
 }

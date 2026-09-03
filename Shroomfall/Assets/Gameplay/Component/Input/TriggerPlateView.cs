@@ -1,8 +1,8 @@
 ﻿using Assets.Core;
 using Assets.Gameplay.Enum;
 using Assets.Service;
+using Assets.Service.Enum;
 using UnityEngine;
-using static System.TimeZoneInfo;
 
 namespace Assets.Gameplay.Component.Input
 {
@@ -34,6 +34,10 @@ namespace Assets.Gameplay.Component.Input
 
                 case TriggerPlateType.EnterHub:
                     await gameService.EnterHub(hubRoomSpatialId);
+                    break;
+
+                case TriggerPlateType.EnterCombat:
+                    gameService.PushPhase(GamePhase.JoinCombat);
                     break;
             }
         }

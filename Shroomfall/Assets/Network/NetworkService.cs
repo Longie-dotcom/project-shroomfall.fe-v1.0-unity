@@ -206,10 +206,10 @@ namespace Assets.Network
             if (IsBinded) return;
 
             // --- Entity Service ---
-            connection.On<EntityInstanceDTO>(
+            connection.On<EntitySpawnedDTO>(
                 NetworkMethod.OnEntitySpawned, dto =>
                 {
-                    Dispatch<IEntityNetworkReceiver, EntityInstanceDTO>(
+                    Dispatch<IEntityNetworkReceiver, EntitySpawnedDTO>(
                         dto, (r, d) => r.OnEntitySpawned(d));
                 });
 
@@ -282,39 +282,42 @@ namespace Assets.Network
             string group = null)
             where TReceiver : class
         {
-            bool calledAny = false;
-
-            foreach (var receiver in handlers.Values)
+            CoroutineRunner.Instance.Schedule(() =>
             {
-                // Call methods
-                if (receiver is TReceiver r)
+                bool calledAny = false;
+
+                foreach (var receiver in handlers.Values)
                 {
-                    if (group == null || (r is INetworkBase gr && gr.Group == group))
+                    // Call methods
+                    if (receiver is TReceiver r)
                     {
-                        call(r, data);
-                        calledAny = true;
+                        if (group == null || (r is INetworkBase gr && gr.Group == group))
+                        {
+                            call(r, data);
+                            calledAny = true;
+                        }
                     }
                 }
-            }
 
-            if (!calledAny)
-            {
-                // Fallback for pending events
-                var type = typeof(TReceiver);
-                if (!pendingHandlers.TryGetValue(type, out var queue))
-                    queue = new Queue<Action>();
-
-                queue.Enqueue(() =>
+                if (!calledAny)
                 {
-                    if (handlers.TryGetValue(type, out var later))
-                        call((TReceiver)later, data);
-                    else
-                        GameLogger.Warning(
-                            Channel.Network, $"Pending event for {type} dropped, receiver still not registered");
-                });
+                    // Fallback for pending events
+                    var type = typeof(TReceiver);
+                    if (!pendingHandlers.TryGetValue(type, out var queue))
+                        queue = new Queue<Action>();
 
-                pendingHandlers[type] = queue;
-            }
+                    queue.Enqueue(() =>
+                    {
+                        if (handlers.TryGetValue(type, out var later))
+                            call((TReceiver)later, data);
+                        else
+                            GameLogger.Warning(
+                                Channel.Network, $"Pending event for {type} dropped, receiver still not registered");
+                    });
+
+                    pendingHandlers[type] = queue;
+                }
+            });
         }
         #endregion
     }

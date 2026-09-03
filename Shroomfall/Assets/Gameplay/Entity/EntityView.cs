@@ -19,7 +19,8 @@ public class EntityView : MonoBehaviour
         EntityAction action,
         EntityAsset entity,
         Color color,
-        string name = null)
+        string name = null,
+        Vector2? direction = null)
     {
         ID = id;
 
@@ -29,6 +30,11 @@ public class EntityView : MonoBehaviour
 
         SetDirection(dir);
         SetAction(action);
+
+        if (direction.HasValue && direction.Value != Vector2.zero)
+        {
+            ApplyRotation(direction.Value);
+        }
     }
 
     public void SetDirection(
@@ -62,6 +68,13 @@ public class EntityView : MonoBehaviour
         string name)
     {
         visualView.ApplyAppearance(entity, color, name);
+    }
+
+    private void ApplyRotation(
+        Vector2 dir)
+    {
+        float angleInDegrees = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angleInDegrees);
     }
     #endregion
 }

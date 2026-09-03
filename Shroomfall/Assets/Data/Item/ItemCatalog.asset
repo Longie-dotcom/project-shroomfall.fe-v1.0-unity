@@ -13,12 +13,24 @@ MonoBehaviour:
   m_Name: ItemCatalog
   m_EditorClassIdentifier: 
   items:
-  - itemID: wooden-sword
+  - id: wooden-bow
+    icon: {fileID: 21300000, guid: b65b1f5a8b7b6fb4facd690018e29851, type: 3}
+    animatorOverride: {fileID: 22100000, guid: d42ee619a0889d54eb469c6c011a6d47, type: 2}
+  - id: iron-sword
+    icon: {fileID: 21300000, guid: c363b51142d3804408d6c16ba92aac6c, type: 3}
+    animatorOverride: {fileID: 22100000, guid: be24f1f641d44f44bb2410cb01b8b63c, type: 2}
+  - id: lightning-staff
     icon: {fileID: 0}
     animatorOverride: {fileID: 0}
-  - itemID: iron-sword
-    icon: {fileID: 0}
+  - id: iron-helmet
+    icon: {fileID: 21300000, guid: 41a191cc53ce24a4ea96aa173ccea537, type: 3}
     animatorOverride: {fileID: 0}
-  - itemID: wooden-bow
-    icon: {fileID: 0}
+  - id: iron-chestplate
+    icon: {fileID: 21300000, guid: fcf67fca3879bd84b97b3a0c52e9daab, type: 3}
+    animatorOverride: {fileID: 0}
+  - id: iron-boots
+    icon: {fileID: 21300000, guid: 989bbe3764043a84580608d1ce56cb33, type: 3}
+    animatorOverride: {fileID: 0}
+  - id: steel-gauntlets
+    icon: {fileID: 21300000, guid: 267065b006a295d489174f8e94e32e25, type: 3}
     animatorOverride: {fileID: 0}

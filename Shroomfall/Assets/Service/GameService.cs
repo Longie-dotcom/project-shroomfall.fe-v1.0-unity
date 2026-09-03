@@ -6,7 +6,6 @@ using Assets.State;
 using Assets.State.Interface;
 using Assets.Utility;
 using Contract.DTO.Feature.Connection.Response;
-using Contract.DTO.Runtime.WorldDomain;
 using System;
 using System.Threading.Tasks;
 
@@ -160,6 +159,13 @@ namespace Assets.Service
             var room = await playerService.EnterHubAsync(hubRoomSpatialId);
             LoadSaveGame(room);
         }
+
+        public async Task EnterCombat(
+            string combatRunDefinitionId)
+        {
+            var run = await playerService.EnterCombatAsync(combatRunDefinitionId);
+            LoadSaveGame(run.SaveGame);
+        }
         #endregion
 
         private async Task ExecuteAuthPipeline(
@@ -175,7 +181,7 @@ namespace Assets.Service
                 PopPhase();
             }
 
-            gameState.RequestNewScene(GamePhase.SessionRegistry);
+            gameState.RequestNewScene(GamePhase.ListSession);
         }
 
         private void OnDisconnected(

@@ -1,5 +1,5 @@
 ﻿using Assets.State.Interface;
-using Assets.Utility;
+using Contract.DTO.Feature.Game.Response;
 using Contract.DTO.Runtime.EntityDomain;
 using Contract.DTO.Runtime.EntityDomain.Component;
 using Contract.Enum.EntityDomain;
@@ -17,9 +17,9 @@ namespace Assets.State
         #endregion
 
         #region Properties
-        public event Action<EntityInstanceDTO> OnEntityAdded;
+        public event Action<EntityInstanceDTO, Vector2?> OnEntityAdded;
         public event Action<string, EntityInstanceDTO> OnEntityRemoved;
-        public event Action<string, Vector2, EntityDirection, EntityAction> OnEntityActed;
+        public event Action<string, Vector2, EntityDirection, EntityAction, string> OnEntityActed;
         public event Action<string, AppearanceInstanceDTO> OnEntityAppearanceChanged; 
         #endregion
 
@@ -54,7 +54,7 @@ namespace Assets.State
             // Fire events safely
             foreach (var entity in entities.Values)
             {
-                OnEntityAdded?.Invoke(entity);
+                OnEntityAdded?.Invoke(entity, null);
             }
         }
 
@@ -64,12 +64,16 @@ namespace Assets.State
         }
 
         public void AddEntity(
-            EntityInstanceDTO entity)
+            EntitySpawnedDTO payload)
         {
-            if (entities.ContainsKey(entity.Id)) return;
-            entities[entity.Id] = entity;
+            if (entities.ContainsKey(payload.EntityInstance.Id)) return;
+            entities[payload.EntityInstance.Id] = payload.EntityInstance;
 
-            OnEntityAdded?.Invoke(entity);
+            Vector2? direction = null;
+            if (payload.Direction != null)
+                direction = new Vector2(payload.Direction.X, payload.Direction.Y);
+
+            OnEntityAdded?.Invoke(payload.EntityInstance, direction);
         }
 
         public void RemoveEntity(
@@ -85,12 +89,13 @@ namespace Assets.State
             string id,
             Vector2 position,
             EntityDirection dir,
-            EntityAction action)
+            EntityAction action,
+            string itemDefinitionId = null)
         {
             if (TryGetEntity(id, out var entity))
             {
                 // Update visual
-                OnEntityActed?.Invoke(id, position, dir, action);
+                OnEntityActed?.Invoke(id, position, dir, action, itemDefinitionId);
 
                 var transformComp = entity.Components.OfType<TransformInstanceDTO>().FirstOrDefault();
 

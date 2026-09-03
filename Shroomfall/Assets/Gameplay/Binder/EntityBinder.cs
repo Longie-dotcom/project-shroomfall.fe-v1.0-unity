@@ -9,7 +9,7 @@ public class EntityBinder : ComponentBinder
     #region Attributes
     [Header("Asset Catalogs")]
     [SerializeField] private EntityCatalogSO skinCatalog;
-    [SerializeField] private EntityCatalogSO itemCatalog;
+    [SerializeField] private ItemCatalogSO itemCatalog;
 
     [SerializeField] private LocalView localView;
     [SerializeField] private EntityView entityPrefab;

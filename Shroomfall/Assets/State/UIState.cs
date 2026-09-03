@@ -12,7 +12,10 @@ namespace Assets.State
 
         #region Properites
         public bool ShowMainMenu { get; private set; }
-        public bool ShowSessionRegistry { get; private set; }
+        public bool ShowHostCombat { get; private set; }
+        public bool ShowJoinCombat { get; private set; }
+        public bool ShowCreateSession { get; private set; }
+        public bool ShowListSession { get; private set; }
         public bool ShowSettingMenu { get; private set; }
         public bool ShowSignIn { get; private set; }
         public bool ShowSignUp { get; private set; }
@@ -36,7 +39,10 @@ namespace Assets.State
             IGameState game)
         {
             ShowMainMenu = game.Phase == GamePhase.MainMenu;
-            ShowSessionRegistry = game.Phase == GamePhase.SessionRegistry;
+            ShowHostCombat = game.Phase == GamePhase.HostCombat;
+            ShowJoinCombat = game.Phase == GamePhase.JoinCombat;
+            ShowCreateSession = game.Phase == GamePhase.CreateSession;
+            ShowListSession = game.Phase == GamePhase.ListSession;
             ShowSettingMenu = game.Phase == GamePhase.SettingMenu;
             ShowSignIn = game.Phase == GamePhase.SignIn;
             ShowSignUp = game.Phase == GamePhase.SignUp;

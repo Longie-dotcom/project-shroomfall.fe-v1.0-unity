@@ -16,5 +16,8 @@ namespace Assets.Network.Interface.Command
         Task<TokenDTO> SteamAuth();
         Task<TokenDTO> RefreshToken(
             string refreshToken);
+        Task UpdateProfile(
+            string name,
+            DateTime dob);
     }
 }

@@ -10,7 +10,6 @@
         public const string IDENTITY_CONTROLLER = "api/Identity/";
 
         public const string DEFINITION_CACHE_FILE_NAME = "definition-cache.json";
-        public const string SECURE_FILE_NAME = "secure.json";
         public const string USER_PROFILE_FILE_NAME = "user-profile.json";
 
         public const string FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61590855021143";

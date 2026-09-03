@@ -1,7 +1,4 @@
 using Assets.Gameplay.Component.Input;
-using Assets.Gameplay.Component.Visual;
-using Assets.State.Interface;
-using Contract.Enum.EntityDomain;
 using System;
 using UnityEngine;
 
@@ -11,7 +8,6 @@ public class LocalView : EntityView
     [Header("Sub Views")]
     [SerializeField] private PlayerActView playerActView;
     [SerializeField] private Camera mainCamera;
-    [SerializeField] private CameraBounds cameraBounds;
 
     private TriggerPlateView currentTrigger;
     #endregion
@@ -25,7 +21,6 @@ public class LocalView : EntityView
     private void Awake()
     {
         gameObject.SetActive(false);
-        playerActView.OnUpdatePredictedVisual += HandlePrediction;
         playerActView.OnMoved += dir => OnMoved?.Invoke(dir);
         playerActView.OnItemUsed += dir => OnItemUsed?.Invoke(dir); 
     }
@@ -39,16 +34,10 @@ public class LocalView : EntityView
         FollowCamera(targetPos);
     }
 
-    public void ApplySettings(
-        ISettingState settings)
-    {
-        playerActView.ApplySettings(settings);
-    }
-
     private void FollowCamera(
         Vector3 playerPos)
     {
-        if (mainCamera == null || cameraBounds == null) return;
+        if (mainCamera == null) return;
 
         float camHeight = mainCamera.orthographicSize;
         float camWidth = camHeight * mainCamera.aspect;
@@ -57,14 +46,6 @@ public class LocalView : EntityView
 
         // Immediate stop at boundary
         mainCamera.transform.position = clamped;
-    }
-
-    private void HandlePrediction(
-        EntityDirection dir,
-        EntityAction action)
-    {
-        SetDirection(dir);
-        SetAction(action);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

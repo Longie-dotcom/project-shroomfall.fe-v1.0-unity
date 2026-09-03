@@ -57,7 +57,6 @@ public class ManualNineSliceFrame : MonoBehaviour
         {
             if (sprites[i] == null)
             {
-                Debug.LogWarning($"[ManualNineSliceFrame] Missing sprite assignment for segment: {names[i]}");
                 continue;
             }
 

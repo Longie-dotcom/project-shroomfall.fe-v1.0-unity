@@ -12,7 +12,8 @@ namespace Assets.Gameplay.Component.Visual
 
         private SortingGroup group;
         private SpriteRenderer spriteRenderer;
-        private const int SORT_MULTIPLIER = 2;
+        private const float SORT_STEP = 0.5f;
+        private const int SORT_MULTIPLIER = 100;
 
         #endregion
 
@@ -29,12 +30,13 @@ namespace Assets.Gameplay.Component.Visual
             if (group == null || spriteRenderer == null)
                 return;
 
-            // Grab the absolute bottom edge of the sprite's current visual boundary
             float bottomY = spriteRenderer.bounds.min.y;
 
-            group.sortingOrder = Mathf.RoundToInt(-bottomY * SORT_MULTIPLIER);
-        }
+            // Round to nearest 0.5 unit
+            float snappedBottomY = Mathf.Round(bottomY / SORT_STEP) * SORT_STEP;
 
+            group.sortingOrder = Mathf.RoundToInt(-snappedBottomY * SORT_MULTIPLIER);
+        }
         #endregion
     }
 }

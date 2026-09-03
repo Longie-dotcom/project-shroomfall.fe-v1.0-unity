@@ -52,7 +52,7 @@ public class SceneOrchestrator : MonoBehaviour
                 StartCoroutine(LoadLobby());
                 break;
 
-            case GamePhase.SessionRegistry:
+            case GamePhase.ListSession:
                 StartCoroutine(LoadGame());
                 break;
         }

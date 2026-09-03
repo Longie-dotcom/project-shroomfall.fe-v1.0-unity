@@ -5,6 +5,7 @@ using Assets.Service.Interface;
 using Assets.State;
 using Assets.State.Interface;
 using Assets.Utility;
+using Contract.DTO.Definition.MetaDomain;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -18,7 +19,7 @@ namespace Assets.Service
         
         public IDefinitionNetworkCommand definitionNetworkCommand;
         private SettingService settingService;
-        private Dictionary<string, string> cache = new();
+        private Dictionary<string, string> localeCache = new();
         #endregion
 
         #region Properties
@@ -66,7 +67,7 @@ namespace Assets.Service
                 return string.Empty;
 
             // fast path (cached)
-            if (cache.TryGetValue(key, out var cached))
+            if (localeCache.TryGetValue(key, out var cached))
                 return cached;
 
             var locale = DefinitionState.Snapshot.Locales
@@ -80,13 +81,22 @@ namespace Assets.Service
 
             if (entry != null)
             {
-                cache[key] = entry.Value;
+                localeCache[key] = entry.Value;
                 return entry.Value;
             }
 
             return key;
         }
 
+        public void ClearLocaleCache()
+        {
+            localeCache.Clear();
+        }
+
+        public List<ItemDefinitionDTO> GetItemDefinitions()
+        {
+            return DefinitionState.Snapshot.Items;
+        }
         #region Senders
         public async Task RefreshDefinitions()
         {

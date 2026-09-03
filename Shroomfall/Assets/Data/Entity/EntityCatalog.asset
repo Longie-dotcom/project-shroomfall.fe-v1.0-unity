@@ -22,6 +22,21 @@ MonoBehaviour:
   - id: witch
     icon: {fileID: 0}
     animatorOverride: {fileID: 22100000, guid: bb1b1ca48fa19b946b2e4c0b3ed07320, type: 2}
-  - id: gray-shroom
+  - id: earth-shroom
     icon: {fileID: 0}
     animatorOverride: {fileID: 22100000, guid: 2fbe948d81f5850448649a165dcc4eda, type: 2}
+  - id: ice-shroom
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: 5a6ca0bf5cadf994589dd8bccd62ab95, type: 2}
+  - id: projectile.earth-rock
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: 85fc5b4e0984f2e48a2923f29174c484, type: 2}
+  - id: projectile.ice-bolt
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: ff6c3964fd7906646b4cc9723c5d35a1, type: 2}
+  - id: projectile.arrow
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: b27230ac9f7d2564e9b13d19eb42613b, type: 2}
+  - id: projectile.sword-slash
+    icon: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: ff6c3964fd7906646b4cc9723c5d35a1, type: 2}

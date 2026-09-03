@@ -1,3 +1,5 @@
+using Assets.Service.Enum;
+using Assets.UI.Model;
 using Assets.Utility;
 using System;
 using System.Collections.Generic;
@@ -10,23 +12,24 @@ public class SettingMenuView : MonoBehaviour
     #region Attributes
     [Header("Selector")]
     [SerializeField] private Selector localeSelector;
+    [SerializeField] private Selector screenSelector;
+
+    [Header("Screen Icons")]
+    [SerializeField] private Sprite smallScreenIcon;
+    [SerializeField] private Sprite mediumScreenIcon;
+    [SerializeField] private Sprite fullScreenIcon;
 
     [Header("Buttons")]
     [SerializeField] private Button backButton;
-    [SerializeField] private Button smallScreenButton;
-    [SerializeField] private Button mediumScreenButton;
-    [SerializeField] private Button fullScreenButton;
 
     [Header("Labels")]
-    [SerializeField] private TMP_Text screenSizeLabel;
+    [SerializeField] private TMP_Text screenLabel;
     [SerializeField] private TMP_Text localeLabel;
     #endregion
 
     #region Properties
     public event Action OnBackClicked;
-    public event Action OnSmallScreenClicked;
-    public event Action OnMediumScreenClicked;
-    public event Action OnFullScreenClicked;
+    public event Action<string, bool> OnScreenSelectionChanged;
     public event Action<string, bool> OnLocaleSelectionChanged;
     public event Action OnSettingMenuShown;
     #endregion
@@ -36,9 +39,6 @@ public class SettingMenuView : MonoBehaviour
     {
         // Buttons
         backButton.onClick.AddListener(() => { OnBackClicked?.Invoke(); });
-        smallScreenButton.onClick.AddListener(() => { OnSmallScreenClicked?.Invoke(); });
-        mediumScreenButton.onClick.AddListener(() => { OnMediumScreenClicked?.Invoke(); });
-        fullScreenButton.onClick.AddListener(() => { OnFullScreenClicked?.Invoke(); });
     }
 
     public void SetVisible(
@@ -53,27 +53,64 @@ public class SettingMenuView : MonoBehaviour
         }
     }
 
+    public void BindScreenSelector(
+        string currentScreen)
+    {
+        var screens = new List<IconModel>
+        {
+            new()
+            {
+                Id = ScreenPreset.Small.ToString(),
+                Icon = smallScreenIcon,
+                Name = "Small Screen",
+                Description = "1280 x 720"
+            },
+
+            new()
+            {
+                Id = ScreenPreset.Medium.ToString(),
+                Icon = mediumScreenIcon,
+                Name = "Medium Screen",
+                Description = "1600 x 900"
+            },
+
+            new()
+            {
+                Id = ScreenPreset.Full.ToString(),
+                Icon = fullScreenIcon,
+                Name = "Fullscreen",
+                Description = "1920 x 1080"
+            }
+        };
+
+
+        screenSelector.Bind(
+            screens,
+            currentScreen
+        );
+
+
+        screenSelector.OnItemToggled += (model, isSelected) => OnScreenSelectionChanged?.Invoke(model.Id, isSelected);
+    }
+
     public void BindLocaleIcons(
-        List<IconSelectModel> locale,
+        List<IconModel> locale,
         string currentLocale)
     {
         localeSelector.Bind(locale, currentLocale);
-        localeSelector.OnItemToggled += (model, isSelected) => OnLocaleSelectionChanged?.Invoke(model.Id, isSelected);
+        localeSelector.OnItemToggled += (model, isSelected) => { OnLocaleSelectionChanged?.Invoke(model.Id, isSelected); RefreshLocalizedText(); };
     }
 
     public void SetInteractable(
         bool interactable)
     {
         backButton.interactable = interactable;
-        smallScreenButton.interactable = interactable;
-        mediumScreenButton.interactable = interactable;
-        fullScreenButton.interactable = interactable;
     }
 
     private void RefreshLocalizedText()
     {
         // Labels
-        screenSizeLabel.text = UILocalizationTable.Get("setting-menu.label-screen-size");
+        screenLabel.text = UILocalizationTable.Get("setting-menu.label-screen");
         localeLabel.text = UILocalizationTable.Get("setting-menu.label-locale");
     }
     #endregion

@@ -1,6 +1,7 @@
 ﻿using Assets.Service;
 using Assets.Service.Enum;
 using Assets.State;
+using Assets.UI.Model;
 using Contract;
 using System;
 using System.Collections.Generic;
@@ -53,9 +54,7 @@ namespace Assets.UI.Screen.SettingMenu
 
             // Inbound
             settingMenuView.OnBackClicked -= OnBackClicked;
-            settingMenuView.OnSmallScreenClicked -= OnSmallScreenClicked;
-            settingMenuView.OnMediumScreenClicked -= OnMediumScreenClicked;
-            settingMenuView.OnFullScreenClicked -= OnFullScreenClicked;
+            settingMenuView.OnScreenSelectionChanged -= OnScreenSelectionChanged;
             settingMenuView.OnLocaleSelectionChanged -= OnLocaleSelectionChanged;
             settingMenuView.OnSettingMenuShown -= OnSettingMenuShown;
         }
@@ -71,9 +70,7 @@ namespace Assets.UI.Screen.SettingMenu
 
             // Inbound
             settingMenuView.OnBackClicked += OnBackClicked;
-            settingMenuView.OnSmallScreenClicked += OnSmallScreenClicked;
-            settingMenuView.OnMediumScreenClicked += OnMediumScreenClicked;
-            settingMenuView.OnFullScreenClicked += OnFullScreenClicked;
+            settingMenuView.OnScreenSelectionChanged += OnScreenSelectionChanged;
             settingMenuView.OnLocaleSelectionChanged += OnLocaleSelectionChanged;
             settingMenuView.OnSettingMenuShown += OnSettingMenuShown;
         }
@@ -89,19 +86,12 @@ namespace Assets.UI.Screen.SettingMenu
             gameService.PopPhase();
         }
 
-        private void OnSmallScreenClicked()
+        private void OnScreenSelectionChanged(
+            string value,
+            bool isSelected)
         {
-            settingService.SetScreenPreset(ScreenPreset.Small);
-        }
-
-        private void OnMediumScreenClicked()
-        {
-            settingService.SetScreenPreset(ScreenPreset.Medium);
-        }
-
-        private void OnFullScreenClicked()
-        {
-            settingService.SetScreenPreset(ScreenPreset.Full);
+            if (!isSelected) return;
+            if (System.Enum.TryParse<ScreenPreset>(value, true, out var preset)) settingService.SetScreenPreset(preset);
         }
 
         private void OnLocaleSelectionChanged(
@@ -114,14 +104,14 @@ namespace Assets.UI.Screen.SettingMenu
 
         private void OnSettingMenuShown()
         {
-            List<IconSelectModel> selectorItems = new List<IconSelectModel>();
+            List<IconModel> selectorItems = new List<IconModel>();
 
             foreach (var locale in Constraint.SUPPORTED_LOCALES)
             {
                 if (localeCatalog.TryGet(locale.code, out var asset))
                 {
                     selectorItems.Add(
-                        new IconSelectModel()
+                        new IconModel()
                         {
                             Description = locale.name,
                             Id = locale.code,
@@ -132,6 +122,7 @@ namespace Assets.UI.Screen.SettingMenu
             }
 
             settingMenuView.BindLocaleIcons(selectorItems, settingService.SettingState.CurrentLocale);
+            settingMenuView.BindScreenSelector(settingService.SettingState.ScreenPreset.ToString());
         }
         #endregion
     }

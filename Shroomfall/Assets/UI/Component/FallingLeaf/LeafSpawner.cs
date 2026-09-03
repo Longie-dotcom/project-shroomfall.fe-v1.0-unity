@@ -41,10 +41,7 @@ public class LeafSpawner : MonoBehaviour
     private void SpawnLeaf()
     {
         if (leafPrefabs == null || leafPrefabs.Length == 0)
-        {
-            Debug.LogError($"[{gameObject.name}] Cannot spawn leaf! The leafPrefabs array is empty or unassigned.", this);
             return;
-        }
 
         // Calculate parent Canvas dimensions bounds
         float halfWidth = canvasRect.rect.width / 2f;

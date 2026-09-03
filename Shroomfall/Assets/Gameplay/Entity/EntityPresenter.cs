@@ -33,7 +33,7 @@ namespace Assets.Gameplay.Entity
             PlayerService playerService,
             
             EntityCatalogSO entityCatalog,
-            EntityCatalogSO itemCatalog,
+            ItemCatalogSO itemCatalog,
 
             LocalView localView,
             EntityView entityPrefab)
@@ -50,6 +50,7 @@ namespace Assets.Gameplay.Entity
                 playerService);
 
             this.entityCatalog = entityCatalog;
+            this.itemCatalog = itemCatalog;
 
             Bind();
         }
@@ -61,8 +62,8 @@ namespace Assets.Gameplay.Entity
             disposed = true;
 
             // Outbound
-            entityService.EntityState.OnEntityAdded -= SpawnEntity;
-            entityService.EntityState.OnEntityRemoved -= RemoveEntity;
+            entityService.EntityState.OnEntityAdded -= OnEntityAdded;
+            entityService.EntityState.OnEntityRemoved -= OnEntityRemoved;
             entityService.EntityState.OnEntityActed -= OnEntityActed;
             entityService.EntityState.OnEntityAppearanceChanged -= OnEntityAppearanceChanged;
 
@@ -75,20 +76,24 @@ namespace Assets.Gameplay.Entity
                 throw new ObjectDisposedException(nameof(EntityPresenter));
 
             // Outbound
-            entityService.EntityState.OnEntityAdded += SpawnEntity;
-            entityService.EntityState.OnEntityRemoved += RemoveEntity;
+            entityService.EntityState.OnEntityAdded += OnEntityAdded;
+            entityService.EntityState.OnEntityRemoved += OnEntityRemoved;
             entityService.EntityState.OnEntityActed += OnEntityActed;
             entityService.EntityState.OnEntityAppearanceChanged += OnEntityAppearanceChanged;
         }
 
-        public bool TryGetView(string id, out EntityView view)
+        public bool TryGetView(
+            string id, 
+            out EntityView view)
         {
             return entityViews.TryGetValue(id, out view);
         }
 
-        private void SpawnEntity(EntityInstanceDTO runtime)
+        private void OnEntityAdded(
+            EntityInstanceDTO runtime,
+            Vector2? direction)
         {
-            var view = entityViewFactory.Create(runtime);
+            var view = entityViewFactory.Create(runtime, direction);
 
             entityViews[runtime.Id] = view;
 
@@ -96,7 +101,7 @@ namespace Assets.Gameplay.Entity
                 inputBinder.Bind(localView);
         }
 
-        private void RemoveEntity(
+        private void OnEntityRemoved(
             string id,
             EntityInstanceDTO runtime)
         {
@@ -120,19 +125,17 @@ namespace Assets.Gameplay.Entity
             string id,
             Vector2 newPosition,
             EntityDirection dir,
-            EntityAction action)
+            EntityAction action,
+            string itemDefinitionId = null)
         {
-            // If the entity doesn't exist on our client frontend, ignore the update
             if (!TryGetView(id, out var view))
                 return;
 
-            // Set action
+            if (!string.IsNullOrEmpty(itemDefinitionId) && itemCatalog.TryGet(itemDefinitionId, out var item))
+                view.HoldItem(item);
+
             view.SetAction(action);
-
-            // Direct Ground Truth Mapping
             view.SetDirection(dir);
-
-            // Pass the network coordinates down to your positioning/interpolation logic
             view.ApplyPosition(newPosition);
         }
 
@@ -149,8 +152,7 @@ namespace Assets.Gameplay.Entity
             view.ApplyAppearance(
                 entity: entity,
                 color: ColorHelper.ToColor(dto.SkinColor),
-                name: null
-            );
+                name: null);
         }
         #endregion
     }

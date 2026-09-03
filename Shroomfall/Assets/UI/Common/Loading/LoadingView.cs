@@ -3,6 +3,7 @@
 public class LoadingView : MonoBehaviour
 {
     #region Attributes
+    [SerializeField] private GameObject canvas;
     #endregion
 
     #region Properties
@@ -17,7 +18,7 @@ public class LoadingView : MonoBehaviour
     public void SetActive(
         bool active)
     {
-        gameObject.SetActive(active);
+        canvas.SetActive(active);
     }
     #endregion
 }

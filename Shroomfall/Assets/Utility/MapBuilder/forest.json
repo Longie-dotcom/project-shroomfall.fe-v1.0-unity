@@ -17864,7 +17864,7 @@
   ],
   "entitySpawnRules": [
     {
-      "ID": "9ba71272-6af9-46e9-a81e-4b2a413e99d3",
+      "ID": "53ae5838-6d3c-4059-97eb-cd5b8ba4e0e5",
       "Type": 0,
       "MinX": 22,
       "MinY": 2,
@@ -17873,10 +17873,10 @@
       "MinCount": 1,
       "MaxCount": 1,
       "RoomDefinitionID": "forest",
-      "EntityDefinitionID": "warrior"
+      "EntityDefinitionID": "archer"
     },
     {
-      "ID": "44781af0-1984-409a-b420-52cce7cdba13",
+      "ID": "cb45bb9c-b195-4ca8-9dfd-e79703904e49",
       "Type": 1,
       "MinX": 21,
       "MinY": 32,
@@ -17885,7 +17885,7 @@
       "MinCount": 1,
       "MaxCount": 30,
       "RoomDefinitionID": "forest",
-      "EntityDefinitionID": "gray-shroom"
+      "EntityDefinitionID": "earth-shroom"
     }
   ]
 }

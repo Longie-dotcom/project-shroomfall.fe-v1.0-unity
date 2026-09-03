@@ -1,13 +1,12 @@
 ﻿using Assets.Network.Interface.Base;
 using Contract.DTO.Feature.Game.Response;
-using Contract.DTO.Runtime.EntityDomain;
 
 namespace Assets.Network.Interface.Receiver
 {
     public interface IEntityNetworkReceiver : INetworkBase
     {
         void OnEntitySpawned(
-            EntityInstanceDTO dto);
+            EntitySpawnedDTO dto);
         void OnEntityDespawned(
             string id);
         void OnEntityActed(

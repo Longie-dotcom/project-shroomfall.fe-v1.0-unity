@@ -7,14 +7,12 @@ using UnityEngine;
 public class InventoryBinder : ComponentBinder
 {
     #region Attributes
-    [Header("Asset Catalogs")]
-    [SerializeField] private ItemCatalogSO itemCatalogSO;
-
     [SerializeField]
     private InventoryView inventoryView;
     private InventoryPresenter inventoryPresenter;
 
     private PlayerService playerService;
+    private DefinitionService definitionService;
     #endregion
 
     #region Properties
@@ -28,12 +26,13 @@ public class InventoryBinder : ComponentBinder
     public override IEnumerator BindAllServices()
     {
         yield return BindWhenReady<PlayerService>(player => { playerService = player; });
+        yield return BindWhenReady<DefinitionService>(definition => { definitionService = definition; });
 
         // Resolve dependencies
         inventoryPresenter = new InventoryPresenter(
             playerService,
-            inventoryView,
-            itemCatalogSO);
+            definitionService,
+            inventoryView);
 
         GameLogger.Info(Channel.System, "HUD: Inventory UI components binded successfully");
     }

@@ -1,6 +1,6 @@
 ﻿using Contract.DTO.Feature.Connection.Response;
 using Contract.DTO.Feature.Game.Command;
-using Contract.DTO.Runtime.WorldDomain;
+using Contract.DTO.Feature.Game.Response;
 using System.Threading.Tasks;
 
 namespace Assets.Network.Interface.Command
@@ -16,5 +16,7 @@ namespace Assets.Network.Interface.Command
         Task<SaveGameDTO> BackHome();
         Task<SaveGameDTO> EnterHub(
             string hubRoomSpatialId);
+        Task<CombatRunDTO> EnterCombat(
+            CreateCombatRunDTO dto);
     }
 }

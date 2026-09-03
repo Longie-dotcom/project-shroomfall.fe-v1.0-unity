@@ -1,6 +1,10 @@
 ﻿using Assets.Service;
 using Assets.Service.Enum;
+using Assets.UI.Model;
+using Assets.UI.Screen.SettingMenu;
+using Contract;
 using System;
+using System.Collections.Generic;
 
 namespace Assets.UI.HUD.HUDSetting
 {
@@ -8,7 +12,9 @@ namespace Assets.UI.HUD.HUDSetting
     {
         #region Attributes
         private readonly SettingService settingService;
-        private readonly HUDSettingView settingView;
+        private readonly HUDSettingView hudSettingView;
+
+        private readonly LocaleCatalogSO localeCatalog;
 
         private bool disposed;
         #endregion
@@ -18,10 +24,14 @@ namespace Assets.UI.HUD.HUDSetting
 
         public HUDSettingPresenter(
             SettingService settingService,
-            HUDSettingView settingView)
+            HUDSettingView hudSettingView,
+
+            LocaleCatalogSO localeCatalog)
         {
             this.settingService = settingService;
-            this.settingView = settingView;
+            this.hudSettingView = hudSettingView;
+
+            this.localeCatalog = localeCatalog;
 
             Bind();
         }
@@ -33,35 +43,59 @@ namespace Assets.UI.HUD.HUDSetting
             disposed = true;
 
             // Inbound
-            settingView.OnSmallScreenClicked -= OnSmallScreenClicked;
-            settingView.OnMediumScreenClicked -= OnMediumScreenClicked;
-            settingView.OnFullScreenClicked -= OnFullScreenClicked;
+            hudSettingView.OnScreenSelectionChanged -= OnScreenSelectionChanged;
+            hudSettingView.OnLocaleSelectionChanged -= OnLocaleSelectionChanged;
+            hudSettingView.OnShown -= OnShown;
         }
 
         private void Bind()
         {
             if (disposed)
-                throw new ObjectDisposedException(nameof(HUDSettingPresenter));
+                throw new ObjectDisposedException(nameof(SettingMenuPresenter));
 
             // Inbound
-            settingView.OnSmallScreenClicked += OnSmallScreenClicked;
-            settingView.OnMediumScreenClicked += OnMediumScreenClicked;
-            settingView.OnFullScreenClicked += OnFullScreenClicked;
+            hudSettingView.OnScreenSelectionChanged += OnScreenSelectionChanged;
+            hudSettingView.OnLocaleSelectionChanged += OnLocaleSelectionChanged;
+            hudSettingView.OnShown += OnShown;
         }
 
-        private void OnSmallScreenClicked()
+        private void OnScreenSelectionChanged(
+            string value,
+            bool isSelected)
         {
-            settingService.SetScreenPreset(ScreenPreset.Small);
+            if (!isSelected) return;
+            if (System.Enum.TryParse<ScreenPreset>(value, true, out var preset)) settingService.SetScreenPreset(preset);
         }
 
-        private void OnMediumScreenClicked()
+        private void OnLocaleSelectionChanged(
+            string value,
+            bool isSelected)
         {
-            settingService.SetScreenPreset(ScreenPreset.Medium);
+            if (!isSelected) return;
+            settingService.ChangeLocale(value);
         }
 
-        private void OnFullScreenClicked()
+        private void OnShown()
         {
-            settingService.SetScreenPreset(ScreenPreset.Full);
+            List<IconModel> selectorItems = new List<IconModel>();
+
+            foreach (var locale in Constraint.SUPPORTED_LOCALES)
+            {
+                if (localeCatalog.TryGet(locale.code, out var asset))
+                {
+                    selectorItems.Add(
+                        new IconModel()
+                        {
+                            Description = locale.name,
+                            Id = locale.code,
+                            Name = locale.name,
+                            Icon = asset.icon
+                        });
+                }
+            }
+
+            hudSettingView.BindLocaleIcons(selectorItems, settingService.SettingState.CurrentLocale);
+            hudSettingView.BindScreenSelector(settingService.SettingState.ScreenPreset.ToString());
         }
         #endregion
     }

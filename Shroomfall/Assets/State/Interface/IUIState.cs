@@ -6,7 +6,10 @@ namespace Assets.State.Interface
     public interface IUIState
     {
         bool ShowMainMenu { get; }
-        bool ShowSessionRegistry { get; }
+        bool ShowHostCombat { get; }
+        bool ShowJoinCombat { get; }
+        bool ShowCreateSession { get; }
+        bool ShowListSession { get; }
         bool ShowSettingMenu { get; }
         bool ShowSignIn { get; }
         bool ShowSignUp { get; }

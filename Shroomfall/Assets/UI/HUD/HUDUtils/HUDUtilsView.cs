@@ -1,118 +1,120 @@
 using Assets.State;
+using Assets.UI.Abstract;
 using Assets.UI.HUD.Characteristic;
+using Assets.Utility;
 using System;
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class HUDUtilsView : MonoBehaviour
 {
     #region Attributes
     [Header("Buttons")]
-    [SerializeField] private Button logoutButton;
-    [SerializeField] private Button customizeCharacterButton;
+    [SerializeField] private TextButton quitButton;
+    [SerializeField] private Button closeButton;
+    [SerializeField] private Button customizeButton;
     [SerializeField] private Button settingButton;
     [SerializeField] private Button inventoryViewButton;
     [SerializeField] private Button characteristicButton;
 
     [Header("Panels")]
-    [SerializeField] private CustomizeCharacterView customizeCharacterView;
+    [SerializeField] private CustomizeView customizeView;
     [SerializeField] private HUDSettingView settingView;
     [SerializeField] private InventoryView inventoryView;
     [SerializeField] private CharacteristicView characteristicView;
+
+    private IHUDView currentView;
     #endregion
 
     #region Properties
-    public event Action OnLogoutClicked;
+    public bool IsHUDOpen => closeButton.gameObject.activeSelf;
+
+    public event Action OnQuitClicked;
     #endregion
 
     #region Methods
-    void Awake()
+    private void Awake()
     {
-        logoutButton.onClick.AddListener(() => OnLogoutClicked?.Invoke());
-        customizeCharacterButton.onClick.AddListener(() => Open(customizeCharacterView, customizeCharacterButton));
+        quitButton.onClick.AddListener(() => OnQuitClicked?.Invoke());
+        closeButton.onClick.AddListener(() => Close());
+        customizeButton.onClick.AddListener(() => Open(customizeView, customizeButton));
         settingButton.onClick.AddListener(() => Open(settingView, settingButton));
         inventoryViewButton.onClick.AddListener(() => Open(inventoryView, inventoryViewButton));
         characteristicButton.onClick.AddListener(() => Open(characteristicView, characteristicButton));
     }
 
-    void Update()
+    private void OnEnable()
     {
-        if (Input.GetKeyDown(KeyCode.E) && !IsTyping())
-        {
-            ToggleHUD();
-        }
+        RefreshLocalizedText();
     }
 
-    public void HandleUIState(UIState state)
+    public void HandleUIState(
+        UIState state)
     {
         gameObject.SetActive(state.ShowHUD);
     }
 
-    private void Open(MonoBehaviour view, Button activeButton)
+    private void Open(
+        IHUDView view,
+        Button activeButton)
     {
-        CloseAll();
-        view.gameObject.SetActive(true);
+        Close();
+
+        currentView = view;
+        currentView.Show();
+
         UpdateButtons(activeButton);
+        SetButtonsVisible(true);
     }
 
-    private void CloseAll()
+    private void Close()
     {
-        customizeCharacterView.gameObject.SetActive(false);
-        settingView.gameObject.SetActive(false);
-        inventoryView.gameObject.SetActive(false);
-        characteristicView.gameObject.SetActive(false);
+        currentView?.Hide();
+        currentView = null;
 
-        customizeCharacterButton.interactable = true;
+        customizeButton.interactable = true;
         settingButton.interactable = true;
         inventoryViewButton.interactable = true;
-        characteristicButton.interactable = true; 
+        characteristicButton.interactable = true;
+
+        SetButtonsVisible(false);
     }
 
-    private void UpdateButtons(Button activeButton)
+    private void UpdateButtons(
+        Button activeButton)
     {
-        customizeCharacterButton.interactable = customizeCharacterButton != activeButton;
+        customizeButton.interactable = customizeButton != activeButton;
         settingButton.interactable = settingButton != activeButton;
         inventoryViewButton.interactable = inventoryViewButton != activeButton;
         characteristicButton.interactable = characteristicButton != activeButton;
     }
 
-    private void ToggleHUD()
+    public void ToggleHUD()
     {
-        bool isVisible = logoutButton.gameObject.activeSelf;
-
-        if (isVisible)
+        if (closeButton.gameObject.activeSelf)
         {
-            CloseAll();
-            SetButtonsVisible(false);
+            Close();
         }
         else
         {
             Open(inventoryView, inventoryViewButton);
-            SetButtonsVisible(true);
         }
     }
 
-    private void SetButtonsVisible(bool visible)
+    private void SetButtonsVisible(
+        bool visible)
     {
-        logoutButton.gameObject.SetActive(visible);
-        customizeCharacterButton.gameObject.SetActive(visible);
+        closeButton.gameObject.SetActive(visible);
+        customizeButton.gameObject.SetActive(visible);
         settingButton.gameObject.SetActive(visible);
         inventoryViewButton.gameObject.SetActive(visible);
         characteristicButton.gameObject.SetActive(visible);
     }
 
-    private bool IsTyping()
+    private void RefreshLocalizedText()
     {
-        if (EventSystem.current == null)
-            return false;
-
-        var selected = EventSystem.current.currentSelectedGameObject;
-        if (selected == null)
-            return false;
-
-        return selected.GetComponent<TMP_InputField>() != null;
+        // Button
+        quitButton.SetText(UILocalizationTable.Get("hud-utils.btn-quit"));
     }
     #endregion
 }

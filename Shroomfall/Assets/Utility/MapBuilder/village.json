@@ -38717,28 +38717,16 @@
   ],
   "entitySpawnRules": [
     {
-      "ID": "47f1d006-cd3f-4520-b678-8a9e14ba73aa",
+      "ID": "6a0de662-b8a7-4a8a-b694-38975ac9ed00",
       "Type": 0,
       "MinX": -15,
-      "MinY": -20,
+      "MinY": -16,
       "MaxX": -15,
-      "MaxY": -20,
+      "MaxY": -16,
       "MinCount": 1,
       "MaxCount": 1,
       "RoomDefinitionID": "village",
       "EntityDefinitionID": "player"
-    },
-    {
-      "ID": "9daa99a9-19a2-4cc8-ad65-5c4f74650028",
-      "Type": 1,
-      "MinX": -21,
-      "MinY": 4,
-      "MaxX": -20,
-      "MaxY": 5,
-      "MinCount": 1,
-      "MaxCount": 30,
-      "RoomDefinitionID": "village",
-      "EntityDefinitionID": "gray-shroom"
     }
   ]
 }
